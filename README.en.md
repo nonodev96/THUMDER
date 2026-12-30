@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://thumder.netlify.app"><strong>Open in the browser</strong></a> |
+  <a href="https://nonodev96.github.io/THUMDER/"><strong>Open in the browser</strong></a> |
   <a href="https://github.com/nonodev96/THUMDER/releases">Download the desktop application</a> |
-  <a href="https://thumder.netlify.app/auth/documentation">Documentation</a>
+  <a href="https://nonodev96.github.io/THUMDER/auth/documentation">Documentation</a>
 </p>
 
 <!-- github-only -->
@@ -81,7 +81,7 @@ to the home screen.
 
 ## Start in a minute
 
-1. Open <https://thumder.netlify.app>. On a phone, the menu of the browser offers "Add to home screen".
+1. Open <https://nonodev96.github.io/THUMDER/>. On a phone, the menu of the browser offers "Add to home screen".
 2. In **File manager → ejemplos**, open for example `19-riesgos.s`.
 3. Press **Load** (<kbd>Ctrl</kbd>+<kbd>F9</kbd>) and go on with **Step** (<kbd>F8</kbd>), looking at the **Pipeline** and the **Cycle Clock Diagram**.
 
