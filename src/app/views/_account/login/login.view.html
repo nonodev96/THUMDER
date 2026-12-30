@@ -1,11 +1,11 @@
-@if (authService.isGuest()) {
+@if (authService.isGuest() || phase() === 'success') {
   <div class="login-page" style="justify-content: center !important">
     <div class="login-box">
       <div class="login-logo">
-        <img src="assets/icons/favicon.256x256.png" alt="THUMDER" class="img-fluid mb-4">
         <h2>{{ 'TITLE' | translate }}</h2>
       </div>
       <div class="card">
+        <thumder-login-board [phase]="phase()" [email]="email()" [password]="password()"></thumder-login-board>
         <div class="card-body login-card-body">
           <p class="login-box-msg">{{ 'ACCOUNT.SIGN_IN_TO_START_YOUR_SESSION' | translate }}</p>
           <form [formGroup]="loginForm">
@@ -14,7 +14,7 @@
                 autocomplete="email" name="email"
                 [class.is-valid]="loginForm.get('email')?.valid"
                 [class.is-invalid]="!loginForm.get('email')?.valid"
-                formControlName="email" #userEmail>
+                formControlName="email" #userEmail (input)="write(email, userEmail.value)">
               <div class="input-group-text">
                 <span class="fas fa-envelope"></span>
               </div>
@@ -28,14 +28,18 @@
               }
             }
             <div class="input-group mb-3">
-              <input type="password" class="form-control" [placeholder]="'ACCOUNT.PASSWORD' | translate" id="userPassword"
+              <input [type]="passwordShown() ? 'text' : 'password'" class="form-control" [placeholder]="'ACCOUNT.PASSWORD' | translate" id="userPassword"
                 autocomplete="current-password" name="current-password"
                 [class.is-valid]="loginForm.get('password')?.valid"
                 [class.is-invalid]="!loginForm.get('password')?.valid"
-                formControlName="password" #userPassword>
-              <div class="input-group-text">
-                <span class="fas fa-lock"></span>
-              </div>
+                formControlName="password" #userPassword (input)="write(password, userPassword.value)">
+              <!-- Without taking the focus from the password: the keyboard of the phone stays -->
+              <button type="button" class="input-group-text" id="togglePassword"
+                [title]="(passwordShown() ? 'ACCOUNT.HIDE_PASSWORD' : 'ACCOUNT.SHOW_PASSWORD') | translate"
+                [attr.aria-label]="(passwordShown() ? 'ACCOUNT.HIDE_PASSWORD' : 'ACCOUNT.SHOW_PASSWORD') | translate"
+                (mousedown)="$event.preventDefault()" (click)="passwordShown.set(!passwordShown())">
+                <span class="fas fa-fw" [class.fa-eye]="!passwordShown()" [class.fa-eye-slash]="passwordShown()" aria-hidden="true"></span>
+              </button>
             </div>
             @for (error of error_messages.password; track error) {
               @if (loginForm.get('password')?.hasError(error.type) && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)) {
@@ -51,9 +55,9 @@
               <div class="col-6">
                 <button type="submit" class="btn btn-primary w-100"
                   id="buttonSignInID"
-                  [disabled]="!loginForm.valid"
+                  [disabled]="!loginForm.valid || busy()"
                   (click)="SignIn(userEmail.value, userPassword.value)">
-                  {{ 'ACCOUNT.SIGN_IN' | translate }}
+                  {{ (phase() === 'checking' ? 'ACCOUNT.CHECKING' : 'ACCOUNT.SIGN_IN') | translate }}
                 </button>
               </div>
             </div>
@@ -62,17 +66,17 @@
             <div class="social-auth-links text-center mb-3">
               <p>-</p>
               @if (authService.providers.includes('google')) {
-                <button type="button" class="btn w-100 btn-danger" (click)="GoogleAuth()">
+                <button type="button" class="btn w-100 btn-danger" [disabled]="busy()" (click)="GoogleAuth()">
                   <i class="fab fa-google-plus me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GOOGLE' | translate }}
                 </button>
               }
               @if (authService.providers.includes('github')) {
-                <button type="button" class="btn w-100 btn-primary" (click)="GithubAuth()">
+                <button type="button" class="btn w-100 btn-primary" [disabled]="busy()" (click)="GithubAuth()">
                   <i class="fab fa-github me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GITHUB' | translate }}
                 </button>
               }
               @if (authService.providers.includes('apple')) {
-                <button type="button" class="btn w-100 btn-dark" (click)="AppleAuth()">
+                <button type="button" class="btn w-100 btn-dark" [disabled]="busy()" (click)="AppleAuth()">
                   <i class="fab fa-apple me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_APPLE' | translate }}
                 </button>
               }
@@ -109,11 +113,6 @@
             </div>
           }
         </div>
-        @if (showSpinner) {
-          <div class="overlay">
-            <i class="fas fa-2x fa-sync-alt fa-spin" aria-hidden="true"></i>
-          </div>
-        }
       </div>
     </div>
   </div>

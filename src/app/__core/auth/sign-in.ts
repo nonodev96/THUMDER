@@ -2,6 +2,9 @@
 
 export type SignInProvider = "google" | "github" | "apple";
 
+/** How signing in ended (the person may close the window of the provider: it is not an error) */
+export type SignInResult = "signed-in" | "cancelled" | "failed";
+
 export type SignInPlace = {
   platform: "web" | "desktop" | "android" | "ios";
   /** Android and iOS: the native sign-in is there (the application has the configuration of Firebase) */

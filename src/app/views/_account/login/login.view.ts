@@ -1,5 +1,5 @@
 import { DOCUMENT } from "@angular/common";
-import { Component, DestroyRef, inject, type OnInit } from "@angular/core";
+import { Component, computed, DestroyRef, inject, signal, type WritableSignal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
   FormsModule,
@@ -12,16 +12,22 @@ import {
 import { Router, RouterLink } from "@angular/router";
 import { AppComponent } from "@app/app.component";
 import { AuthService } from "@core/auth/auth.service";
+import type { SignInResult } from "@core/auth/sign-in";
 import { logger } from "@core/logger/logger";
 import { TranslatePipe } from "@ngx-translate/core";
 import { DropdownDirective } from "../../../__shared/directives/bootstrap/dropdown.directive";
+import { LoginBoardComponent, type LoginPhase } from "../../../components/login-board/login-board.component";
+
+/** How long the board shows the right answer before going in, and an error (writing ends it before) */
+const SUCCESS_MS = 900;
+const ERROR_MS = 2_200;
 
 @Component({
   selector: "app-login",
   templateUrl: "./login.view.html",
-  imports: [FormsModule, ReactiveFormsModule, RouterLink, DropdownDirective, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, DropdownDirective, LoginBoardComponent, TranslatePipe],
 })
-export class LoginView implements OnInit {
+export class LoginView {
   private destroyRef = inject(DestroyRef);
   private _document = inject<Document>(DOCUMENT);
   authService = inject(AuthService);
@@ -30,7 +36,14 @@ export class LoginView implements OnInit {
   formBuilder = inject(UntypedFormBuilder);
 
   public loginForm: UntypedFormGroup;
-  public showSpinner: boolean = false;
+
+  // What the board shows: how signing in goes, and how many characters each field has
+  public readonly phase = signal<LoginPhase>("idle");
+  public readonly email = signal(0);
+  public readonly password = signal(0);
+  public readonly passwordShown = signal(false);
+  public readonly busy = computed(() => this.phase() === "checking" || this.phase() === "success");
+  private errorTimer: ReturnType<typeof setTimeout> | undefined;
 
   public error_messages = {
     email: [
@@ -56,68 +69,69 @@ export class LoginView implements OnInit {
     this.authService
       .getIsLoggingObservable()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(async (isLogging) => {
-        if (isLogging) {
-          await this.router.navigateByUrl("/");
-        }
+      .subscribe((isLogging) => {
+        if (isLogging) void this.enter();
       });
+    this.destroyRef.onDestroy(() => clearTimeout(this.errorTimer));
   }
 
-  ngOnInit(): void {}
+  public write(field: WritableSignal<number>, value: string): void {
+    field.set(value.length);
+    this.forgetError();
+  }
 
   public async SignIn(email: string, password: string): Promise<void> {
-    this.showSpinner = true;
-    try {
-      // =====
-      const userData = await this.authService.SignIn(email, password);
-      if (userData) {
-        await this.router.navigateByUrl("/");
-      }
-      // =====
-    } catch (e) {
-      logger.error(e);
-    } finally {
-      this.showSpinner = false;
-    }
-    return Promise.resolve();
+    await this.attempt(async () => ((await this.authService.SignIn(email, password)) ? "signed-in" : "failed"));
   }
 
   public async GoogleAuth(): Promise<void> {
-    this.showSpinner = true;
-    try {
-      // =====
-      await this.authService.GoogleAuth();
-      // =====
-    } catch (e) {
-      logger.error(e);
-    } finally {
-      this.showSpinner = false;
-    }
-    return Promise.resolve();
+    await this.attempt(() => this.authService.GoogleAuth());
   }
 
   public async GithubAuth(): Promise<void> {
-    this.showSpinner = true;
-    try {
-      // =====
-      await this.authService.GithubAuth();
-      // =====
-    } catch (e) {
-      logger.error(e);
-    } finally {
-      this.showSpinner = false;
-    }
-    return Promise.resolve();
+    await this.attempt(() => this.authService.GithubAuth());
   }
 
   public async AppleAuth(): Promise<void> {
-    this.showSpinner = true;
+    await this.attempt(() => this.authService.AppleAuth());
+  }
+
+  /** Signs in, and the board shows how it goes */
+  private async attempt(signIn: () => Promise<SignInResult>): Promise<void> {
+    this.forgetError();
+    this.phase.set("checking");
+    let result: SignInResult = "failed";
     try {
-      await this.authService.AppleAuth();
+      result = await signIn();
     } catch (e) {
       logger.error(e);
-    } finally {
-      this.showSpinner = false;
     }
+    if (result === "signed-in") {
+      await this.enter();
+    } else if (result === "cancelled") {
+      this.phase.set("idle");
+    } else if (this.phase() !== "success") {
+      // Already in when only saving the person failed: the notice says it
+      this.phase.set("error");
+      this.errorTimer = setTimeout(() => this.forgetError(), ERROR_MS);
+    }
+  }
+
+  private forgetError(): void {
+    clearTimeout(this.errorTimer);
+    if (this.phase() === "error") this.phase.set("idle");
+  }
+
+  /**
+   * To the home page, after the board shows for a moment that it is right. Only when signing in here: a session that Firebase had kept
+   * goes in at once
+   */
+  private async enter(): Promise<void> {
+    if (this.phase() === "success") return;
+    if (this.phase() === "checking") {
+      this.phase.set("success");
+      await new Promise((resolve) => setTimeout(resolve, SUCCESS_MS));
+    }
+    await this.router.navigateByUrl("/");
   }
 }
