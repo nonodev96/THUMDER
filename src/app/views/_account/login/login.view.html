@@ -5,16 +5,16 @@
         <h2>{{ 'TITLE' | translate }}</h2>
       </div>
       <div class="card">
-        <thumder-login-chip [phase]="phase()" [field]="field()" [email]="email()" [passwordShown]="passwordShown()"></thumder-login-chip>
+        <thumder-login-board [phase]="phase()" [email]="email()" [password]="password()"></thumder-login-board>
         <div class="card-body login-card-body">
           <p class="login-box-msg">{{ 'ACCOUNT.SIGN_IN_TO_START_YOUR_SESSION' | translate }}</p>
           <form [formGroup]="loginForm">
-            <div class="input-group mb-3" (focusin)="focusField('email')" (focusout)="field.set(null)">
+            <div class="input-group mb-3">
               <input type="email" class="form-control" [placeholder]="'ACCOUNT.EMAIL' | translate" id="userEmail"
                 autocomplete="email" name="email"
                 [class.is-valid]="loginForm.get('email')?.valid"
                 [class.is-invalid]="!loginForm.get('email')?.valid"
-                formControlName="email" #userEmail (input)="write(userEmail.value)">
+                formControlName="email" #userEmail (input)="write(email, userEmail.value)">
               <div class="input-group-text">
                 <span class="fas fa-envelope"></span>
               </div>
@@ -27,12 +27,12 @@
                 </div>
               }
             }
-            <div class="input-group mb-3" (focusin)="focusField('password')" (focusout)="field.set(null)">
+            <div class="input-group mb-3">
               <input [type]="passwordShown() ? 'text' : 'password'" class="form-control" [placeholder]="'ACCOUNT.PASSWORD' | translate" id="userPassword"
                 autocomplete="current-password" name="current-password"
                 [class.is-valid]="loginForm.get('password')?.valid"
                 [class.is-invalid]="!loginForm.get('password')?.valid"
-                formControlName="password" #userPassword (input)="write(userEmail.value)">
+                formControlName="password" #userPassword (input)="write(password, userPassword.value)">
               <!-- Without taking the focus from the password: the keyboard of the phone stays -->
               <button type="button" class="input-group-text" id="togglePassword"
                 [title]="(passwordShown() ? 'ACCOUNT.HIDE_PASSWORD' : 'ACCOUNT.SHOW_PASSWORD') | translate"

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 360 204" preserveAspectRatio="xMidYMid slice">
+  <path class="track" d="M160 60V20H120V0M200 60V20H240V0M160 144V184H130V204M200 144V184H230V204" />
+
+  <!-- The side of the password is the one of the email in a mirror -->
+  @for (side of sides; track side) {
+    <g [class]="side" [class.active]="length(side) > 0" [attr.transform]="side === 'password' ? 'matrix(-1 0 0 1 360 0)' : null">
+      @for (path of tracks; track path) {
+        <path class="track" [attr.d]="path" />
+      }
+      @for (pulse of pulses(); track pulse.id) {
+        @if (pulse.side === side) {
+          <path class="pulse" pathLength="100" [attr.d]="pulse.path" (animationend)="arrived(pulse.id)" />
+        }
+      }
+      @for (pad of pads; track $index) {
+        <circle class="pad" [attr.cx]="pad[0]" [attr.cy]="pad[1]" r="7" />
+      }
+    </g>
+  }
+
+  <g class="processor">
+    <path class="pins" d="M134 70H128M134 90H128M134 110H128M134 130H128M226 70H232M226 90H232M226 110H232M226 130H232" />
+    <rect class="body" x="134" y="56" width="92" height="92" rx="14" />
+    @for (cell of cells(); track $index) {
+      <rect
+        class="cell"
+        [class]="cell.side"
+        [class.lit]="cell.lit"
+        [style.animation-delay]="cell.delay"
+        [attr.x]="cell.x"
+        [attr.y]="cell.y"
+        width="14"
+        height="14"
+        rx="3"
+      />
+    }
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 import { DOCUMENT } from "@angular/common";
-import { Component, computed, DestroyRef, inject, signal } from "@angular/core";
+import { Component, computed, DestroyRef, inject, signal, type WritableSignal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
   FormsModule,
@@ -16,16 +16,16 @@ import type { SignInResult } from "@core/auth/sign-in";
 import { logger } from "@core/logger/logger";
 import { TranslatePipe } from "@ngx-translate/core";
 import { DropdownDirective } from "../../../__shared/directives/bootstrap/dropdown.directive";
-import { LoginChipComponent, type LoginField, type LoginPhase } from "../../../components/login-chip/login-chip.component";
+import { LoginBoardComponent, type LoginPhase } from "../../../components/login-board/login-board.component";
 
-/** How long the chip is glad before going in, and sad after an error (writing ends it before) */
+/** How long the board shows the right answer before going in, and an error (writing ends it before) */
 const SUCCESS_MS = 900;
 const ERROR_MS = 2_200;
 
 @Component({
   selector: "app-login",
   templateUrl: "./login.view.html",
-  imports: [FormsModule, ReactiveFormsModule, RouterLink, DropdownDirective, LoginChipComponent, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, DropdownDirective, LoginBoardComponent, TranslatePipe],
 })
 export class LoginView {
   private destroyRef = inject(DestroyRef);
@@ -37,10 +37,10 @@ export class LoginView {
 
   public loginForm: UntypedFormGroup;
 
-  // What the chip shows
+  // What the board shows: how signing in goes, and how many characters each field has
   public readonly phase = signal<LoginPhase>("idle");
-  public readonly field = signal<LoginField>(null);
-  public readonly email = signal("");
+  public readonly email = signal(0);
+  public readonly password = signal(0);
   public readonly passwordShown = signal(false);
   public readonly busy = computed(() => this.phase() === "checking" || this.phase() === "success");
   private errorTimer: ReturnType<typeof setTimeout> | undefined;
@@ -75,13 +75,8 @@ export class LoginView {
     this.destroyRef.onDestroy(() => clearTimeout(this.errorTimer));
   }
 
-  public focusField(field: LoginField): void {
-    this.field.set(field);
-    this.forgetError();
-  }
-
-  public write(email: string): void {
-    this.email.set(email);
+  public write(field: WritableSignal<number>, value: string): void {
+    field.set(value.length);
     this.forgetError();
   }
 
@@ -101,7 +96,7 @@ export class LoginView {
     await this.attempt(() => this.authService.AppleAuth());
   }
 
-  /** Signs in, and the chip shows how it goes */
+  /** Signs in, and the board shows how it goes */
   private async attempt(signIn: () => Promise<SignInResult>): Promise<void> {
     this.forgetError();
     this.phase.set("checking");
@@ -128,7 +123,7 @@ export class LoginView {
   }
 
   /**
-   * To the home page, after the chip is glad for a moment. Only when signing in here: a session that Firebase had kept
+   * To the home page, after the board shows for a moment that it is right. Only when signing in here: a session that Firebase had kept
    * goes in at once
    */
   private async enter(): Promise<void> {
