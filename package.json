@@ -101,7 +101,7 @@
     "@firebase/rules-unit-testing": "^4.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "22.20.8",
-    "electron": "44.7.2",
+    "electron": "44.9.1",
     "electron-builder": "26.18.0",
     "fake-indexeddb": "^6.2.5",
     "firebase-tools": "15.34.0",
