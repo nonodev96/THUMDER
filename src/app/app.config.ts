@@ -4,7 +4,7 @@ import { getApp, initializeApp, provideFirebaseApp } from "@angular/fire/app";
 import { getAuth, indexedDBLocalPersistence, initializeAuth, provideAuth } from "@angular/fire/auth";
 import { getFirestore, provideFirestore } from "@angular/fire/firestore";
 import { getRemoteConfig, provideRemoteConfig } from "@angular/fire/remote-config";
-import { provideRouter } from "@angular/router";
+import { type NavigationError, provideRouter, withNavigationErrorHandler } from "@angular/router";
 import { routes } from "@app/app.routes";
 import { FIREBASE_ENABLED } from "@app/CONSTANTS";
 import { ErrorReporter, listenToWindowErrors, ThumderErrorHandler } from "@core/errors/error-reporter.service";
@@ -64,10 +64,19 @@ const FIREBASE_PROVIDERS = FIREBASE_ENABLED
     ]
   : [];
 
+/**
+ * A view that is not in the server any more: there was a deployment after this page was loaded. The browser goes to its
+ * address, which loads the new version (assets/boot.js)
+ */
+function onNavigationError({ error, url }: NavigationError): void {
+  const missing = /dynamically imported module|importing a module script failed/i.test(String(error?.message ?? error));
+  if (missing) (window as { thumderReload?: (url: string) => boolean }).thumderReload?.(new URL(`.${url}`, document.baseURI).href);
+}
+
 /** The providers of THUMDER (main.ts) */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(routes),
+    provideRouter(routes, withNavigationErrorHandler(onNavigationError)),
     provideHttpClient(withInterceptorsFromDi()),
     provideMarkdown({
       sanitize: SecurityContext.HTML,
