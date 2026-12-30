@@ -1,5 +1,6 @@
-// The editor without the languages of Monaco (THUMDER has its own: DLX)
-import * as monaco from "monaco-editor/esm/vs/editor/edcore.main.js";
+// The editor and its features, without the 80 languages of Monaco nor their workers (REN-02): THUMDER has its own, DLX
+import * as monaco from "monaco-editor/editor";
+import "monaco-editor/features/register.all";
 import { AppConfig } from "../environments/_environment";
 import { DLX_DOCUMENTATION } from "./__core/DLX/Documentation";
 import { INSTRUCTIONS } from "./__core/engine/isa";

@@ -40,7 +40,7 @@ const fromBase64Url = (text: string) => {
 };
 
 async function transform(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
-  const body = new Response(bytes as BodyInit).body as ReadableStream<Uint8Array>;
+  const body = new Response(bytes as BodyInit).body as ReadableStream<BufferSource>;
   return new Uint8Array(await new Response(body.pipeThrough(stream)).arrayBuffer());
 }
 
