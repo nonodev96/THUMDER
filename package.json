@@ -58,16 +58,16 @@
     "mobile:ios": "pnpm run mobile:build && cap open ios"
   },
   "dependencies": {
-    "@angular/build": "20.3.40",
+    "@angular/build": "20.3.43",
     "@angular/cdk": "20.2.14",
-    "@angular/common": "20.3.34",
-    "@angular/compiler": "20.3.34",
-    "@angular/compiler-cli": "20.3.34",
-    "@angular/core": "20.3.34",
+    "@angular/common": "20.3.36",
+    "@angular/compiler": "20.3.36",
+    "@angular/compiler-cli": "20.3.36",
+    "@angular/core": "20.3.36",
     "@angular/fire": "20.1.1",
-    "@angular/forms": "20.3.34",
-    "@angular/platform-browser": "20.3.34",
-    "@angular/router": "20.3.34",
+    "@angular/forms": "20.3.36",
+    "@angular/platform-browser": "20.3.36",
+    "@angular/router": "20.3.36",
     "@capacitor-firebase/authentication": "8.5.2",
     "@capacitor/android": "8.5.3",
     "@capacitor/app": "8.1.2",
@@ -93,8 +93,8 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular/cli": "20.3.40",
-    "@angular/language-service": "20.3.34",
+    "@angular/cli": "20.3.43",
+    "@angular/language-service": "20.3.36",
     "@axe-core/playwright": "4.14.0",
     "@biomejs/biome": "2.4.12",
     "@capacitor/cli": "8.5.3",
@@ -107,7 +107,7 @@
     "firebase-tools": "15.34.0",
     "jsdom": "30.1.3",
     "tslib": "^2.0.0",
-    "typescript": "5.8.3",
+    "typescript": "5.9.3",
     "vitest": "4.1.12"
   },
   "engines": {
