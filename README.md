@@ -160,6 +160,7 @@ convencionales y crea la etiqueta, y luego con `git push --follow-tags`. Los flu
 | `ci.yaml`             | cada push a `dev` y `master` y cada PR    | lint, compilación, pruebas unitarias, reglas de Firestore, e2e (Chromium, WebKit y la aplicación de escritorio) y la compilación de las aplicaciones de Android e iOS |
 | `deploy-netlify.yaml` | etiqueta `v*` o a mano (*Run workflow*)   | pruebas unitarias, compilación, atestaciones y SBOM de la web, y despliegue en producción en Netlify      |
 |                       | cada PR y cada push a `dev`               | vista previa en `https://pr-<número>--<sitio>.netlify.app` y `https://dev--<sitio>.netlify.app`          |
+| `deploy-pages.yaml`   | cada push a `dev` o a mano                | la web de `dev` en GitHub Pages, en `https://nonodev96.github.io/<repositorio>/`                          |
 | `create-release.yaml` | etiqueta `v*`                             | un borrador de versión con los ejecutables de Linux, Windows y macOS (y el AAB y el APK de Android, si está su clave), los `latest*.yml`, las notas del CHANGELOG, el SBOM y las atestaciones de cada ejecutable |
 
 Las acciones de los flujos están fijadas por su commit (una etiqueta se puede mover; un commit, no), y Dependabot propone cada
@@ -220,6 +221,10 @@ Para desplegar en Netlify hacen falta dos secretos del repositorio:
 Con el secreto opcional `ANGULAR_ENVIROTMENT_PRODUCTION` (el fichero `src/environments/environment.production.ts` en base64), la
 web lleva las claves de Firebase; sin él se compila en modo local. Los PR de forks y de Dependabot no tienen acceso a los secretos
 y no se despliegan.
+
+En GitHub Pages (*Settings → Pages → Source: GitHub Actions*) la web está en una carpeta con el nombre del repositorio, con las
+mismas mayúsculas y minúsculas, y se compila con `--base-href /<repositorio>/`. Para iniciar sesión en ella, `nonodev96.github.io`
+tiene que estar entre los dominios autorizados de Firebase (*Authentication → Settings → Authorized domains*).
 
 La ventana de escritorio (`src-electron/`) es la de una aplicación del sistema:
 

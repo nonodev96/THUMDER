@@ -1,0 +1,90 @@
+name: Deploy to GitHub Pages
+
+# The web of the dev branch in GitHub Pages (https://<owner>.github.io/<repository>/): each push to dev, and on demand
+# from Actions → Deploy to GitHub Pages → Run workflow. GitHub Pages must be on: Settings → Pages → Source: GitHub Actions.
+#
+# The site is not at the root of its domain but in a folder with the name of the repository, with its same upper and lower
+# case letters: --base-href takes it from the settings of Pages, so it is right if the repository changes its name.
+#
+# Repository secrets:
+#   ANGULAR_ENVIROTMENT_PRODUCTION optional, the one of deploy-netlify.yaml. With it, <owner>.github.io has to be an
+#                                  authorised domain of Firebase (Authentication → Settings → Authorised domains).
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A deployment that has started is left to finish; of the ones that wait, only the last one runs
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Before the install: postinstall only creates the environment files that do not exist
+      - name: Production environment
+        run: |
+          if [ -n "$ENVIRONMENT_PRODUCTION" ]; then
+            echo "$ENVIRONMENT_PRODUCTION" | base64 --decode > src/environments/environment.production.ts
+          else
+            echo "::notice::No ANGULAR_ENVIROTMENT_PRODUCTION secret: THUMDER is built in local mode, without Firebase"
+          fi
+        env:
+          ENVIRONMENT_PRODUCTION: ${{ secrets.ANGULAR_ENVIROTMENT_PRODUCTION }}
+
+      - run: pnpm install --frozen-lockfile
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+      - name: Build
+        run: pnpm run ng:build:production --base-href "$BASE_PATH/"
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NODE_OPTIONS: "--max-old-space-size=4096"
+
+      # GitHub Pages has no _redirects: it answers the addresses that are not files (/auth/editor) with 404.html, and the
+      # router of Angular opens them
+      - name: Single page application
+        run: |
+          cp dist/browser/index.html dist/browser/404.html
+          rm dist/browser/_redirects
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/browser
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

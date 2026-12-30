@@ -76,7 +76,7 @@ describe("the documentation", () => {
       simulator,
       "es",
     );
-    expect(text).toContain("[manual](/auth/documentation?page=windlx#notas)");
+    expect(text).toContain("[manual](auth/documentation?page=windlx#notas)");
     expect(text).toContain('![x](assets/docs/manual-simulador-dlx/01-iconos.png "Iconos")');
     expect(text).toContain("[web](https://example.org)");
     expect(text).toContain("[arriba](#top)");
@@ -85,7 +85,7 @@ describe("the documentation", () => {
     // An image the build does not copy comes from GitHub as it is (not its page)
     expect(prepareMarkdown("![logo](../images/logo.svg)", simulator, "es")).toBe(`![logo](${RAW}images/logo.svg)`);
     expect(prepareMarkdown("[c](CONTRIBUTING.md) [s](docs/simulador.md)", readme, "es")).toBe(
-      "[c](/auth/documentation?page=contributing) [s](/auth/documentation?page=simulator)",
+      "[c](auth/documentation?page=contributing) [s](auth/documentation?page=simulator)",
     );
   });
 
@@ -97,10 +97,10 @@ describe("the documentation", () => {
         "en",
       ),
     ).toBe(
-      "[v](/auth/documentation?page=views#pipeline) [s](/auth/documentation?page=superdlx) [t](/auth/documentation?page=instruction-table) [m](/auth/documentation?page=windlx) ![p](assets/docs/guide/img/pipeline.en.png)",
+      "[v](auth/documentation?page=views#pipeline) [s](auth/documentation?page=superdlx) [t](auth/documentation?page=instruction-table) [m](auth/documentation?page=windlx) ![p](assets/docs/guide/img/pipeline.en.png)",
     );
     expect(prepareMarkdown("[c](CONTRIBUTING.en.md) <img src=\"./docs/guide/img/datapath.en.png\">", readme, "en")).toBe(
-      '[c](/auth/documentation?page=contributing) <img src="assets/docs/guide/img/datapath.en.png">',
+      '[c](auth/documentation?page=contributing) <img src="assets/docs/guide/img/datapath.en.png">',
     );
   });
 

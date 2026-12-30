@@ -161,7 +161,8 @@ const ABSOLUTE = /^([a-z][a-z0-9+.-]*:|\/\/|\/|#)/i;
 
 /**
  * A page ready to show: its images point to where the build serves them, and its links to other pages of the
- * documentation open them (`/auth/documentation?page=…`); the other files of the repository open in GitHub
+ * documentation open them (`auth/documentation?page=…`, relative to `<base href>`: in GitHub Pages the web is in a
+ * folder); the other files of the repository open in GitHub
  */
 export function prepareMarkdown(markdown: string, page: DocPage, lang: string): string {
   const from = pathOf(page, lang);
@@ -174,7 +175,7 @@ export function prepareMarkdown(markdown: string, page: DocPage, lang: string): 
       return asset.startsWith(REPOSITORY) ? `${RAW}${path}` : asset;
     }
     const other = DOC_PAGES.find((candidate) => Object.values(candidate.paths).includes(path));
-    if (other) return `/auth/documentation?page=${other.id}${anchor ? `#${anchor}` : ""}`;
+    if (other) return `auth/documentation?page=${other.id}${anchor ? `#${anchor}` : ""}`;
     return `${REPOSITORY}${path}${anchor ? `#${anchor}` : ""}`;
   };
   return withoutTitle(withoutGitHubOnly(markdown))

@@ -118,7 +118,7 @@ export class AboutView implements OnInit, AfterViewInit {
         const el = e.target as HTMLElement;
         const linkURL = el.getAttribute?.("href");
         // A page of the documentation (the links of the README)
-        if (linkURL?.startsWith("/auth/documentation")) {
+        if (linkURL?.startsWith("auth/documentation")) {
           e.preventDefault();
           void this.router.navigateByUrl(linkURL);
         } else if (linkURL && !REGEX_IS_ABSOLUTE_HREF.test(linkURL)) {
