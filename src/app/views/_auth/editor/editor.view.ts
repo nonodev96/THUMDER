@@ -79,7 +79,7 @@ export class EditorView implements OnInit, AfterViewInit, OnDestroy {
   private exercises = inject(ExerciseService);
   /** The language of the interface: the names of the states of SuperDLX in the editor follow it */
   private readonly lang = toSignal(this.translate.onLangChange.pipe(map((event) => event.lang)), {
-    initialValue: this.translate.getCurrentLang(),
+    initialValue: this.translate.getCurrentLang() ?? "",
   });
   /** The exercise of the file, if it is a shared one (EDU-07) */
   public readonly lock = signal<ExerciseLock | null>(null);
