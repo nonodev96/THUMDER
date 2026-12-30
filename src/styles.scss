@@ -1277,3 +1277,10 @@ body .dropdown-item:active .text-muted {
   color: inherit !important;
   opacity: 0.85;
 }
+
+// The collapsed menu only shows the icons. AdminLTE hides the texts from screen readers too, and the links had no name:
+// they stay transparent and without width. !important, because the animation of AdminLTE sets it as well
+.sidebar-mini.sidebar-collapse .main-sidebar .brand-text,
+.sidebar-mini.sidebar-collapse .main-sidebar .nav-sidebar .nav-link p {
+  visibility: visible !important;
+}
