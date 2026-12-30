@@ -1,8 +1,7 @@
 name: Merge Dependabot updates
 
 # Merges the pull requests of Dependabot for npm that pass CI, when they only have minor versions and patches. The major
-# ones wait for a review, and so do the ones of the actions (this token cannot change the workflows) and the ones of
-# template/ (CI does not test it).
+# ones wait for a review, and so do the ones of the actions (this token cannot change the workflows).
 #
 # It is a workflow of its own because the token of the pull requests of Dependabot is read-only. Nothing of the pull
 # request is downloaded nor run here.
@@ -21,8 +20,7 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
-      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/') &&
-      !startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/template/')
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')
     runs-on: ubuntu-latest
     permissions:
       contents: write
