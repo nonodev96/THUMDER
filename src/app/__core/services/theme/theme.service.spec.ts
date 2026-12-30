@@ -99,6 +99,8 @@ describe("palette", () => {
     expect(cssColourNumber("stage-if")).toBe(0xfacc15);
     expect(cssColour("missing", "#123456")).toBe("#123456");
     document.documentElement.style.setProperty("--thumder-stage-id", "var(--thumder-stage-if)");
-    expect(cssColour("stage-id", "#654321")).toBe("#654321");
+    expect(cssColour("stage-id", "#654321")).toBe("#facc15");
+    document.documentElement.style.setProperty("--thumder-stage-ex", "1rem");
+    expect(cssColour("stage-ex", "#654321")).toBe("#654321");
   });
 });

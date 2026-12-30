@@ -3,7 +3,7 @@ import { FormsModule } from "@angular/forms";
 import { MachineService } from "@core/machine/machine.service";
 import { ToastService } from "@core/services/toast/toast.service";
 import { StorageService } from "@core/storage/storage.service";
-import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { DetailsDirective } from "../../__shared/directives/details/details.directive";
 import { ResizableDirective } from "../../__shared/directives/resizable/resizable.directive";
 
@@ -29,7 +29,7 @@ type TrapRow = { cycle: number; trap: number; call: string; descriptor: number; 
   selector: "THUMDER-dlx-io",
   templateUrl: "./dlx-io.component.html",
   styleUrls: ["./dlx-io.component.scss"],
-  imports: [FormsModule, TranslateModule, ResizableDirective, DetailsDirective],
+  imports: [FormsModule, TranslatePipe, ResizableDirective, DetailsDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DlxIoComponent {
