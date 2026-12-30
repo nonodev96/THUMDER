@@ -13,6 +13,11 @@ html, body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+// The icons are as wide as their drawing, and `fa-fw` makes them all as wide (since version 7 of Font Awesome all are)
+:root {
+  --fa-width: auto;
+}
+
 // What the Layout plugin of AdminLTE did with jQuery: the content fills the screen under the navbar (so the footer stays
 // at the bottom of short pages), and the sidebar scrolls when its menu is longer than the screen
 body .wrapper .content-wrapper {
@@ -668,7 +673,7 @@ details.thumder-details {
 
     &::before {
       content: "\f054";
-      font-family: "Font Awesome 5 Free";
+      font-family: "Font Awesome 7 Free";
       font-size: 0.6rem;
       font-weight: 900;
       transition: transform 0.15s ease;
