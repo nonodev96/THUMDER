@@ -16,8 +16,13 @@ export class StorageService {
     return this.storageSub.asObservable();
   }
 
+  /** What is saved, or null. The other webs of the same domain share the storage: what is not JSON is not of THUMDER */
   public getItem(key: string): any {
-    return JSON.parse(localStorage.getItem(key) ?? "null");
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? "null");
+    } catch {
+      return null;
+    }
   }
 
   public setItem(key: string, data: any): void {
@@ -34,7 +39,7 @@ export class StorageService {
     if (this.getItem("lang") === "sp") {
       this.setItem("lang", "es");
     }
-    if (!this.hasItem("lang")) {
+    if (typeof this.getItem("lang") !== "string") {
       this.setItem("lang", DEFAULT_LANG);
     }
     if (!this.hasItem("interfaceFileItem")) {

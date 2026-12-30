@@ -11,6 +11,7 @@
 /release
 src/**/*.js
 !src/assets/initMainPage.js
+!src/assets/boot.js
 *.js.map
 .angular/
 

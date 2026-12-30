@@ -18,6 +18,8 @@
   <!-- What the page may load (SEG-03): its own code, the services of Firebase and the images of GitHub and Google.
        Styles inline: Angular, Monaco and PixiJS write them. No eval (PixiJS uses pixi.js/unsafe-eval) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.googleusercontent.com https://www.google-analytics.com; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- If the application does not start: it loads the page again or says so -->
+  <script src="assets/boot.js"></script>
   <link rel="icon" type="image/x-icon" href="assets/icons/faviconWhite.ico">
   <style>
     .loader {
@@ -78,6 +80,34 @@
       min-height: 100vh;
     }
 
+    .boot-error {
+      max-width: 30rem;
+      padding: 1.5rem;
+      color: #222;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .boot-error h1 {
+      font-size: 1.4rem;
+    }
+
+    .boot-error code {
+      display: block;
+      margin-bottom: 1rem;
+      color: #555;
+      overflow-wrap: anywhere;
+    }
+
+    .boot-error button {
+      padding: 0.6rem 1.2rem;
+      border: 0;
+      border-radius: 0.4rem;
+      background: #4f46e5;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
   </style>
 </head>
 
