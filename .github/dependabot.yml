@@ -28,6 +28,9 @@ updates:
         versions: [">=6"]
       - dependency-name: zone.js
         versions: [">=0.16"]
+      # Capacitor changes of major version by hand too (npx cap migrate), with its native projects; 9 needs Node 24
+      - dependency-name: "@capacitor*"
+        update-types: ["version-update:semver-major"]
       # The version of Node of the workflows
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
