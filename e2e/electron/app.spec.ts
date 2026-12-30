@@ -20,7 +20,7 @@ test("la aplicación de escritorio arranca segura y su interfaz funciona", async
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await page.waitForLoadState("load");
-  await page.locator(".main-sidebar").waitFor();
+  await page.locator(".app-sidebar").waitFor();
 
   expect(page.url()).toMatch(/^file:/);
   expect(
@@ -28,22 +28,22 @@ test("la aplicación de escritorio arranca segura y su interfaz funciona", async
   ).toEqual({ jQuery: "undefined", bridge: "object", require: "undefined" });
 
   // Sidebar
-  const width = () => page.evaluate(() => Math.round(document.querySelector(".main-sidebar")?.getBoundingClientRect().width ?? 0));
+  const width = () => page.evaluate(() => Math.round(document.querySelector(".app-sidebar")?.getBoundingClientRect().width ?? 0));
   const wide = await width();
-  await page.locator("nav.main-header button:has(.fa-bars)").click();
+  await page.locator("nav.app-header button:has(.fa-bars)").click();
   await expect.poll(width).toBeLessThan(wide);
-  await page.locator("nav.main-header button:has(.fa-bars)").click();
+  await page.locator("nav.app-header button:has(.fa-bars)").click();
   await expect.poll(width).toBe(wide);
 
   // A card, navigating with the sidebar (routes cannot be opened directly with file://)
-  await page.locator(".main-sidebar a", { hasText: /Código|Code/ }).first().click();
+  await page.locator(".app-sidebar a", { hasText: /Código|Code/ }).first().click();
   const card = page.locator("#Code-card");
   await card.locator(".card-tools button:has(.fa-minus)").click();
   await expect(card).toHaveClass(/collapsed-card/);
   await card.locator(".card-tools button:has(.fa-plus)").click();
 
   // A modal and the dropdown of the language
-  await page.locator(".main-sidebar a", { hasText: /Registros|Registers/ }).first().click();
+  await page.locator(".app-sidebar a", { hasText: /Registros|Registers/ }).first().click();
   await page.locator("#modal-EditRegister-Button").click();
   await expect(page.locator("#modal-EditRegister")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -53,7 +53,7 @@ test("la aplicación de escritorio arranca segura y su interfaz funciona", async
   await page.keyboard.press("Escape");
 
   // The file manager keeps the files in IndexedDB, also with file://: the first time, the two classic programs
-  await page.locator(".main-sidebar a", { hasText: /Gestor de ficheros|File manager/ }).first().click();
+  await page.locator(".app-sidebar a", { hasText: /Gestor de ficheros|File manager/ }).first().click();
   await expect(page.locator(".file-name", { hasText: /^prim\.s$/ })).toBeVisible();
   await page.locator("#fileManagerNew").click();
   await page.getByRole("button", { name: /Programa DLX|DLX program/ }).click();
@@ -69,7 +69,7 @@ test("la ventana es de escritorio: la barra de navegación es la de título, con
   const app = await launch(testInfo);
   const page = await app.firstWindow();
   await page.waitForLoadState("load");
-  await page.locator(".main-sidebar").waitFor();
+  await page.locator(".app-sidebar").waitFor();
 
   const main = () =>
     app.evaluate(({ BrowserWindow, Menu, nativeTheme }) => {
@@ -88,11 +88,11 @@ test("la ventana es de escritorio: la barra de navegación es la de título, con
     const overlay = await page.evaluate(() => navigator.windowControlsOverlay?.getTitlebarAreaRect?.());
     expect(overlay?.width).toBeLessThan(await page.evaluate(() => innerWidth));
     // The buttons of the window are as high as the navbar, and nothing of the navbar is under them
-    const navbar = await page.evaluate(() => Math.floor(document.querySelector(".main-header")?.getBoundingClientRect().height ?? 0) - 1);
+    const navbar = await page.evaluate(() => Math.floor(document.querySelector(".app-header")?.getBoundingClientRect().height ?? 0) - 1);
     await expect.poll(() => page.evaluate(() => navigator.windowControlsOverlay?.getTitlebarAreaRect?.().height)).toBe(navbar);
     const hidden = await page.evaluate(() => {
       const limit = navigator.windowControlsOverlay?.getTitlebarAreaRect?.().width ?? innerWidth;
-      return [...document.querySelectorAll<HTMLElement>(".main-header button, .main-header a")]
+      return [...document.querySelectorAll<HTMLElement>(".app-header button, .app-header a")]
         .filter((element) => element.offsetParent !== null && element.getBoundingClientRect().right > limit + 1)
         .map((element) => element.id || element.textContent?.trim());
     });
@@ -100,7 +100,7 @@ test("la ventana es de escritorio: la barra de navegación es la de título, con
 
     // A card that fills the window starts under the navbar: its buttons are not under those of the window, and the
     // navbar is still the title bar, with its menus over the card
-    await page.locator(".main-sidebar a", { hasText: /Registros|Registers/ }).first().click();
+    await page.locator(".app-sidebar a", { hasText: /Registros|Registers/ }).first().click();
     const card = page.locator("#registersCard");
     await card.locator(".card-tools button:has(.fa-expand)").click();
     await expect(card).toHaveClass(/maximized-card/);
@@ -113,12 +113,12 @@ test("la ventana es de escritorio: la barra de navegación es la de título, con
         };
         const tools = [...document.querySelectorAll("#registersCard .card-tools button")].map((button) => button.getBoundingClientRect().top);
         return {
-          navbar: rect(".main-header").bottom,
+          navbar: rect(".app-header").bottom,
           card: rect("#registersCard").top,
           bottom: rect("#registersCard").bottom <= innerHeight + 1,
           tools: Math.min(...tools),
           windowButtons: navigator.windowControlsOverlay?.getTitlebarAreaRect?.().height ?? 0,
-          navbarOnTop: over("#dropdownTheme", ".main-header"),
+          navbarOnTop: over("#dropdownTheme", ".app-header"),
         };
       });
     const maximized = await layout();
@@ -131,7 +131,7 @@ test("la ventana es de escritorio: la barra de navegación es la de título, con
     expect(
       await page.evaluate(() => {
         const { x, y, width, height } = document.querySelector("#theme-dark")?.getBoundingClientRect() ?? new DOMRect();
-        return document.elementFromPoint(x + width / 2, y + height / 2)?.closest(".main-header") !== null;
+        return document.elementFromPoint(x + width / 2, y + height / 2)?.closest(".app-header") !== null;
       }),
     ).toBe(true);
     await page.keyboard.press("Escape");

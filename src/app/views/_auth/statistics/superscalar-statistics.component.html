@@ -13,7 +13,7 @@
 <div class="statistics-panel" role="tabpanel" [id]="'superscalarStatisticsPanel-' + tab()" [attr.aria-labelledby]="'superscalarStatisticsTab-' + tab()">
   @if (!hasData() && tab() !== 'compare') {
     <p class="statistics-empty" id="superscalarStatisticsEmpty">
-      <i class="fas fa-chart-bar mr-2" aria-hidden="true"></i>{{ 'ST.EMPTY' | translate }}
+      <i class="fas fa-chart-bar me-2" aria-hidden="true"></i>{{ 'ST.EMPTY' | translate }}
     </p>
   } @else {
     @let p = parameters();
@@ -112,7 +112,7 @@
             <div><dt>{{ 'SST.BRANCHES.JUMPS' | translate }}</dt><dd>{{ format(b.jumps) }}</dd></div>
           </dl>
           <p class="statistics-conclusion">
-            <i class="fas fa-lightbulb mr-1" aria-hidden="true"></i>
+            <i class="fas fa-lightbulb me-1" aria-hidden="true"></i>
             @if (b.branches === 0) {
               {{ 'ST.BRANCHES.NONE' | translate }}
             } @else if (b.mispredicted === 0) {
@@ -128,13 +128,13 @@
         <p class="statistics-help">{{ 'SST.UNITS.HELP' | translate }}</p>
         <div class="table-responsive">
           <table class="table table-sm mb-3" id="superscalarUnitsTable">
-            <caption class="sr-only">{{ 'SST.TABS.UNITS' | translate }}</caption>
+            <caption class="visually-hidden">{{ 'SST.TABS.UNITS' | translate }}</caption>
             <thead>
               <tr>
                 <th scope="col">{{ 'SUPERSCALAR.UNIT' | translate }}</th>
-                <th scope="col" class="text-right">{{ 'CONFIG.COUNT' | translate }}</th>
-                <th scope="col" class="text-right">{{ 'SST.UNITS.LATENCY' | translate }}</th>
-                <th scope="col" class="text-right">{{ 'SST.UNITS.INSTRUCTIONS' | translate }}</th>
+                <th scope="col" class="text-end">{{ 'CONFIG.COUNT' | translate }}</th>
+                <th scope="col" class="text-end">{{ 'SST.UNITS.LATENCY' | translate }}</th>
+                <th scope="col" class="text-end">{{ 'SST.UNITS.INSTRUCTIONS' | translate }}</th>
                 <th scope="col">{{ 'SST.UNITS.USE' | translate }}</th>
               </tr>
             </thead>
@@ -142,9 +142,9 @@
               @for (unit of units(); track unit.pool) {
                 <tr>
                   <th scope="row">{{ poolLabel(unit.pool) | translate }}</th>
-                  <td class="text-right">{{ unit.count }}</td>
-                  <td class="text-right">{{ unit.latency }}</td>
-                  <td class="text-right">{{ format(unit.instructions) }}</td>
+                  <td class="text-end">{{ unit.count }}</td>
+                  <td class="text-end">{{ unit.latency }}</td>
+                  <td class="text-end">{{ format(unit.instructions) }}</td>
                   <td>
                     <div class="statistics-compare-row mt-0">
                       <div class="statistics-bar" aria-hidden="true"><span class="chart-2" [style.width.%]="unit.use"></span></div>
@@ -182,7 +182,7 @@
         }
         @if (comparison(); as result) {
           <p class="statistics-conclusion" id="superscalarSpeedup">
-            <i class="fas fa-lightbulb mr-1" aria-hidden="true"></i>
+            <i class="fas fa-lightbulb me-1" aria-hidden="true"></i>
             {{ 'SST.COMPARE.SPEEDUP' | translate: { times: format(speedup(), 2), dlx: format(result.dlx.cycles), superdlx: format(result.superdlx.cycles) } }}
           </p>
           <ul class="statistics-bars">
@@ -206,20 +206,20 @@
           </ul>
           <div class="table-responsive">
             <table class="table table-sm table-bordered mb-1" id="superscalarComparison">
-              <caption class="sr-only">{{ 'SST.COMPARE.BUTTON' | translate }}</caption>
+              <caption class="visually-hidden">{{ 'SST.COMPARE.BUTTON' | translate }}</caption>
               <thead>
                 <tr>
                   <th scope="col"></th>
-                  <th scope="col" class="text-right">DLX</th>
-                  <th scope="col" class="text-right">SuperDLX</th>
+                  <th scope="col" class="text-end">DLX</th>
+                  <th scope="col" class="text-end">SuperDLX</th>
                 </tr>
               </thead>
               <tbody>
                 @for (row of compared; track row.key) {
                   <tr>
                     <th scope="row">{{ row.label | translate }}</th>
-                    <td class="text-right">{{ format(comparedValue(row.key, 'dlx'), row.digits) }}</td>
-                    <td class="text-right">{{ format(comparedValue(row.key, 'superdlx'), row.digits) }}</td>
+                    <td class="text-end">{{ format(comparedValue(row.key, 'dlx'), row.digits) }}</td>
+                    <td class="text-end">{{ format(comparedValue(row.key, 'superdlx'), row.digits) }}</td>
                   </tr>
                 }
               </tbody>

@@ -21,7 +21,7 @@ export class CollapseGroups {
 }
 
 /**
- * A panel of Bootstrap 4 that opens and closes (the class `show` of `.collapse`), what its JavaScript did with jQuery.
+ * A panel of Bootstrap that opens and closes (the class `show` of `.collapse`), what its JavaScript did with jQuery.
  * Panels with the same `thumderCollapseGroup` are an accordion. It is opened by an element with `thumderCollapseToggle`.
  */
 @Directive({

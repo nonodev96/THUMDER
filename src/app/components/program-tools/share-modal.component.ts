@@ -23,7 +23,7 @@ export const SHARE_MODAL = "programShareModal";
         <div class="modal-content">
           <div class="modal-header">
             <h2 class="modal-title h5" id="programShareTitle">{{ 'SHARE.TITLE' | translate }}</h2>
-            <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
           </div>
           <div class="modal-body">
             <p class="small text-muted">{{ 'SHARE.HELP' | translate }}</p>
@@ -32,9 +32,9 @@ export const SHARE_MODAL = "programShareModal";
             <fieldset class="mb-2">
               <legend class="h6">{{ 'SHARE.LOCK' | translate }}</legend>
               @for (key of lockable; track key) {
-                <div class="custom-control custom-checkbox">
-                  <input type="checkbox" class="custom-control-input" [id]="'shareLock-' + key" [checked]="locked().includes(key)" (change)="toggle(key)">
-                  <label class="custom-control-label" [for]="'shareLock-' + key">{{ 'SHARE.LOCK_' + key.toUpperCase() | translate }}</label>
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [id]="'shareLock-' + key" [checked]="locked().includes(key)" (change)="toggle(key)">
+                  <label class="form-check-label" [for]="'shareLock-' + key">{{ 'SHARE.LOCK_' + key.toUpperCase() | translate }}</label>
                 </div>
               }
             </fieldset>
@@ -44,9 +44,7 @@ export const SHARE_MODAL = "programShareModal";
               <label for="shareLink">{{ 'SHARE.LINK' | translate }}</label>
               <div class="input-group input-group-sm">
                 <input type="text" class="form-control text-monospace" id="shareLink" readonly [value]="link()">
-                <div class="input-group-append">
-                  <button type="button" class="btn btn-outline-primary" id="shareCopy" (click)="copy()" [disabled]="!link()">{{ 'SHARE.COPY' | translate }}</button>
-                </div>
+                <button type="button" class="btn btn-outline-primary" id="shareCopy" (click)="copy()" [disabled]="!link()">{{ 'SHARE.COPY' | translate }}</button>
               </div>
               <p class="small mt-1 mb-0" aria-live="polite">{{ copied() ? ('SHARE.COPIED' | translate) : '' }}</p>
             }

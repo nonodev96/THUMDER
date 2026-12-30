@@ -1,4 +1,4 @@
-<button type="button" class="btn btn-default {{buttonSize}}" [thumderModalOpen]="modalID">
+<button type="button" class="btn btn-secondary {{buttonSize}}" [thumderModalOpen]="modalID">
   {{ buttonText | translate }}
 </button>
 
@@ -8,15 +8,13 @@
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">{{ modalTitle | translate }}</h4>
-        <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate">
-          <span aria-hidden="true">×</span>
-        </button>
+        <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
       </div>
       <div class="modal-body">
         <ng-content></ng-content>
       </div>
       <div class="modal-footer justify-content-between">
-        <button type="button" class="btn btn-default" thumderModalDismiss>
+        <button type="button" class="btn btn-secondary" thumderModalDismiss>
           {{ buttonCloseText | translate }}
         </button>
         <button type="button" class="btn btn-primary">

@@ -38,7 +38,7 @@
     <div class="statistics-panel" role="tabpanel" [id]="'statisticsPanel-' + tab()" [attr.aria-labelledby]="'statisticsTab-' + tab()">
       @if (!hasData() && tab() !== 'compare') {
         <p class="statistics-empty" id="statisticsEmpty">
-          <i class="fas fa-chart-bar mr-2" aria-hidden="true"></i>{{ 'ST.EMPTY' | translate }}
+          <i class="fas fa-chart-bar me-2" aria-hidden="true"></i>{{ 'ST.EMPTY' | translate }}
         </p>
       } @else {
         @let s = summary();
@@ -86,7 +86,7 @@
               }
             </ul>
             <p class="statistics-conclusion" id="statisticsConclusion">
-              <i class="fas fa-lightbulb mr-1" aria-hidden="true"></i>
+              <i class="fas fa-lightbulb me-1" aria-hidden="true"></i>
               @if (s.mainCause; as cause) {
                 {{ 'ST.CYCLES.MAIN_CAUSE' | translate: { cause: (('ST.STALL.' + cause.key + '.NAME') | translate), per: format(cause.per, 1) } }}
               } @else {
@@ -209,7 +209,7 @@
             }
             @if (comparison(); as result) {
               <p class="statistics-conclusion" id="statisticsSpeedup">
-                <i class="fas fa-lightbulb mr-1" aria-hidden="true"></i>
+                <i class="fas fa-lightbulb me-1" aria-hidden="true"></i>
                 @if (difference('cycles') > 0) {
                   {{ 'ST.COMPARE.FASTER' | translate: { cycles: format(difference('cycles')), times: format(speedup(), 2) } }}
                 } @else {
@@ -235,22 +235,22 @@
               </ul>
               <div class="table-responsive">
                 <table class="table table-sm table-bordered mb-1" id="statisticsComparison">
-                  <caption class="sr-only">{{ 'ST.COMPARE.BUTTON' | translate }}</caption>
+                  <caption class="visually-hidden">{{ 'ST.COMPARE.BUTTON' | translate }}</caption>
                   <thead>
                     <tr>
                       <th scope="col"></th>
-                      <th scope="col" class="text-right">{{ 'ST.COMPARE.WITH' | translate }}</th>
-                      <th scope="col" class="text-right">{{ 'ST.COMPARE.WITHOUT' | translate }}</th>
-                      <th scope="col" class="text-right">{{ 'ST.COMPARE.DIFFERENCE' | translate }}</th>
+                      <th scope="col" class="text-end">{{ 'ST.COMPARE.WITH' | translate }}</th>
+                      <th scope="col" class="text-end">{{ 'ST.COMPARE.WITHOUT' | translate }}</th>
+                      <th scope="col" class="text-end">{{ 'ST.COMPARE.DIFFERENCE' | translate }}</th>
                     </tr>
                   </thead>
                   <tbody>
                     @for (row of compared; track row.key) {
                       <tr>
                         <th scope="row">{{ row.label | translate }}</th>
-                        <td class="text-right">{{ format(comparedValue(row.key, 'withForwarding'), 2) }}</td>
-                        <td class="text-right">{{ format(comparedValue(row.key, 'withoutForwarding'), 2) }}</td>
-                        <td class="text-right">{{ format(difference(row.key), 2) }}</td>
+                        <td class="text-end">{{ format(comparedValue(row.key, 'withForwarding'), 2) }}</td>
+                        <td class="text-end">{{ format(comparedValue(row.key, 'withoutForwarding'), 2) }}</td>
+                        <td class="text-end">{{ format(difference(row.key), 2) }}</td>
                       </tr>
                     }
                   </tbody>

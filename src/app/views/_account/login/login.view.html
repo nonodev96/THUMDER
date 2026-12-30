@@ -15,10 +15,8 @@
                 [class.is-valid]="loginForm.get('email')?.valid"
                 [class.is-invalid]="!loginForm.get('email')?.valid"
                 formControlName="email" #userEmail>
-              <div class="input-group-append">
-                <div class="input-group-text">
-                  <span class="fas fa-envelope"></span>
-                </div>
+              <div class="input-group-text">
+                <span class="fas fa-envelope"></span>
               </div>
             </div>
             @for (error of error_messages.email; track error) {
@@ -35,10 +33,8 @@
                 [class.is-valid]="loginForm.get('password')?.valid"
                 [class.is-invalid]="!loginForm.get('password')?.valid"
                 formControlName="password" #userPassword>
-              <div class="input-group-append">
-                <div class="input-group-text">
-                  <span class="fas fa-lock"></span>
-                </div>
+              <div class="input-group-text">
+                <span class="fas fa-lock"></span>
               </div>
             </div>
             @for (error of error_messages.password; track error) {
@@ -53,7 +49,7 @@
               <div class="col-6">
               </div>
               <div class="col-6">
-                <button type="submit" class="btn btn-primary btn-block"
+                <button type="submit" class="btn btn-primary w-100"
                   id="buttonSignInID"
                   [disabled]="!loginForm.valid"
                   (click)="SignIn(userEmail.value, userPassword.value)">
@@ -66,18 +62,18 @@
             <div class="social-auth-links text-center mb-3">
               <p>-</p>
               @if (authService.providers.includes('google')) {
-                <button type="button" class="btn btn-block btn-danger" (click)="GoogleAuth()">
-                  <i class="fab fa-google-plus mr-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GOOGLE' | translate }}
+                <button type="button" class="btn w-100 btn-danger" (click)="GoogleAuth()">
+                  <i class="fab fa-google-plus me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GOOGLE' | translate }}
                 </button>
               }
               @if (authService.providers.includes('github')) {
-                <button type="button" class="btn btn-block btn-primary" (click)="GithubAuth()">
-                  <i class="fab fa-github mr-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GITHUB' | translate }}
+                <button type="button" class="btn w-100 btn-primary" (click)="GithubAuth()">
+                  <i class="fab fa-github me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GITHUB' | translate }}
                 </button>
               }
               @if (authService.providers.includes('apple')) {
-                <button type="button" class="btn btn-block btn-dark" (click)="AppleAuth()">
-                  <i class="fab fa-apple mr-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_APPLE' | translate }}
+                <button type="button" class="btn w-100 btn-dark" (click)="AppleAuth()">
+                  <i class="fab fa-apple me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_APPLE' | translate }}
                 </button>
               }
             </div>
@@ -93,7 +89,7 @@
             <div class="row mt-3 mb-1">
               <div class="col-12">
                 <div class="dropdown" thumderDropdown>
-                  <button class="btn btn-info btn-block dropdown-toggle" type="button"
+                  <button class="btn btn-info w-100 dropdown-toggle" type="button"
                     id="dropdownMenuButton_lang"
                     aria-haspopup="true" aria-expanded="false">
                     {{ 'CONFIG.LANG' | translate }}

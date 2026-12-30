@@ -1,20 +1,20 @@
-<div class="wrapper">
+<div class="app-wrapper">
   <!-- Navbar -->
   <THUMDER-auth-navbar></THUMDER-auth-navbar>
   <!-- /.navbar -->
 
   <!-- Main Sidebar Container -->
   <THUMDER-aside-left></THUMDER-aside-left>
-  <!-- /.aside-left-sidebar -->
+  <!-- /.app-sidebar -->
 
   <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
+  <div class="app-main">
     <!-- The name of the view and what it is for -->
     <THUMDER-page-header></THUMDER-page-header>
 
 
     <!-- Main content -->
-    <main class="content">
+    <main class="app-content">
 
       <!-- THIS IS THE IMPORTANT -->
       <div class="container-fluid">
@@ -22,17 +22,13 @@
       </div>
 
     </main>
-    <!-- /.content -->
+    <!-- /.app-content -->
   </div>
-  <!-- /.content-wrapper -->
-
-  <!-- Control Sidebar -->
-  <THUMDER-aside-right></THUMDER-aside-right>
-  <!-- /.control-sidebar -->
+  <!-- /.app-main -->
 
   <!-- Main Footer -->
   <THUMDER-footer></THUMDER-footer>
 
   <!-- Where the sidebar covers the content (phones and tablets), touching outside closes it -->
-  <div id="sidebar-overlay" aria-hidden="true" (click)="sidebar.close()"></div>
+  <div class="sidebar-overlay" aria-hidden="true" (click)="sidebar.close()"></div>
 </div>

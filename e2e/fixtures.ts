@@ -90,18 +90,18 @@ export { expect };
 export async function go(page: Page, route: string): Promise<void> {
   await page.goto(route);
   await page.waitForLoadState("networkidle");
-  await page.locator(".content-wrapper, app-page-not-found").first().waitFor();
+  await page.locator(".app-main, app-page-not-found").first().waitFor();
 }
 
 /** The left edge and the width of the sidebar (negative left: hidden) */
 export const sidebarBox = (page: Page) =>
   page.evaluate(() => {
-    const box = document.querySelector(".main-sidebar")?.getBoundingClientRect();
+    const box = document.querySelector(".app-sidebar")?.getBoundingClientRect();
     return { left: Math.round(box?.left ?? 0), width: Math.round(box?.width ?? 0) };
   });
 
 /** The button of the navbar that opens and folds the sidebar */
-export const sidebarToggle = (page: Page) => page.locator("nav.main-header button:has(.fa-bars)");
+export const sidebarToggle = (page: Page) => page.locator("nav.app-header button:has(.fa-bars)");
 
 /** The simulation controls of the navbar */
 export const controls = (page: Page) => ({

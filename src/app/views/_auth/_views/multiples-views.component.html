@@ -17,7 +17,7 @@
   <ng-container cdkDropListGroup>
     <div class="container-fluid">
       <div class="row">
-        <div class="example-list col-12 col-xxl-6"
+        <div class="example-list col-12 multiview-column"
           cdkDropList
           #mainList_1="cdkDropList"
           [cdkDropListConnectedTo]="[mainList_2]"
@@ -33,7 +33,7 @@
           }
         </div>
 
-        <div class="example-list col-12 col-xxl-6"
+        <div class="example-list col-12 multiview-column"
           cdkDropList
           #mainList_2="cdkDropList"
           [cdkDropListConnectedTo]="[mainList_1]"

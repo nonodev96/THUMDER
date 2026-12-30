@@ -18,13 +18,13 @@ export function simulationStatus(state: MachineState): SimulationStatus {
 
 /** The class of the badge of each status */
 export const STATUS_BADGES: Record<SimulationStatus, string> = {
-  IDLE: "badge-secondary",
-  QUIET: "badge-info",
-  RUNNING: "badge-success",
-  COMPLETE: "badge-primary",
-  INPUT: "badge-warning",
-  BREAKPOINT: "badge-warning",
-  ERRORS: "badge-danger",
-  LOADED: "badge-secondary",
-  PAUSED: "badge-secondary",
+  IDLE: "text-bg-secondary",
+  QUIET: "text-bg-info",
+  RUNNING: "text-bg-success",
+  COMPLETE: "text-bg-primary",
+  INPUT: "text-bg-warning",
+  BREAKPOINT: "text-bg-warning",
+  ERRORS: "text-bg-danger",
+  LOADED: "text-bg-secondary",
+  PAUSED: "text-bg-secondary",
 };

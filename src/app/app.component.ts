@@ -13,7 +13,7 @@ import { MachineService } from "@core/machine/machine.service";
 import { ElectronService } from "@core/services";
 import { ConsentService } from "@core/services/consent/consent.service";
 import { desktopBridge } from "@core/services/electron/electron.service";
-import { SIDEBAR_STATE_CLASSES } from "@core/services/layout/sidebar.service";
+import { LAYOUT_CLASSES, SIDEBAR_STATE_CLASSES } from "@core/services/layout/sidebar.service";
 import { MobileService } from "@core/services/mobile/mobile.service";
 import { ThemeService } from "@core/services/theme/theme.service";
 import { StorageService } from "@core/storage/storage.service";
@@ -70,11 +70,11 @@ export class AppComponent implements OnInit, OnDestroy {
       });
 
     this.router.events.pipe(takeUntil(this.destroy$)).subscribe((route) => {
-      // Each layout and page adds its classes to the body: they start again, except the state of the sidebar and the theme
+      // Each layout and page adds its classes to the body: they start again, except the state of the sidebar
       if (route instanceof NavigationStart) {
         const body = this.document.body.classList;
-        body.remove(...[...body].filter((name) => !SIDEBAR_STATE_CLASSES.includes(name) && name !== "dark-mode"));
-        body.add("dx-viewport", "sidebar-mini", "layout-fixed", "layout-footer-fixed", "layout-navbar-fixed");
+        body.remove(...[...body].filter((name) => !SIDEBAR_STATE_CLASSES.includes(name)));
+        body.add(...LAYOUT_CLASSES);
       }
     });
   }

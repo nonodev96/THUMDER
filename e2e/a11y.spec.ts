@@ -39,7 +39,7 @@ for (const theme of ["light", "dark"] as const) {
     test(`axe sin infracciones (tema ${theme === "light" ? "claro" : "oscuro"}): ${route}`, async ({ page }) => {
       await page.addInitScript((theme) => localStorage.setItem("theme", theme), theme);
       await go(page, route);
-      await expect(page.locator("body")).toHaveClass(theme === "dark" ? /dark-mode/ : /^(?!.*dark-mode)/);
+      await expect(page.locator("html")).toHaveAttribute("data-bs-theme", theme);
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).disableRules(PENDING).analyze();
       const violations = results.violations.map((violation) => `${violation.id} (${violation.impact}): ${violation.nodes.length}`);
       expect(violations).toEqual([]);
@@ -79,19 +79,19 @@ for (const theme of ["light", "dark"] as const) {
       expect(results.violations.map((violation) => `${violation.id} (${violation.impact}): ${violation.nodes.length}`)).toEqual([]);
     };
     await check();
-    await page.locator(".main-sidebar a", { hasText: "Ciclos de reloj" }).first().click();
+    await page.locator(".app-sidebar a", { hasText: "Ciclos de reloj" }).first().click();
     await expect(page.locator("#superscalarDiagram")).toBeVisible();
     await page.locator("#superscalarDiagram .ssd-instruction").first().click();
     await check();
     await page.locator("#superscalarEventsTab").click();
     await check();
-    await page.locator(".main-sidebar a", { hasText: "Estadísticas" }).first().click();
+    await page.locator(".app-sidebar a", { hasText: "Estadísticas" }).first().click();
     await expect(page.locator("#superscalarCycles")).toBeVisible();
     for (const tab of ["summary", "stalls", "branches", "units"]) {
       await page.locator(`#superscalarStatisticsTab-${tab}`).click();
       await check();
     }
-    await page.locator(".main-sidebar a", { hasText: "Configuración" }).first().click();
+    await page.locator(".app-sidebar a", { hasText: "Configuración" }).first().click();
     await expect(page.locator("#superdlxSettings")).toBeVisible();
     await check();
     await page.locator("#architectureSelector").click();

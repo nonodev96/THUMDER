@@ -39,7 +39,7 @@ for (const [name, size] of Object.entries(SIZES)) {
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (extra > 0) overflowing.push(`${route} (+${extra} px)`);
       const outside = await page.evaluate(() =>
-        [...document.querySelectorAll<HTMLElement>(".main-header button, .main-header a")]
+        [...document.querySelectorAll<HTMLElement>(".app-header button, .app-header a")]
           .filter((element) => element.offsetParent !== null && element.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
           .map((element) => element.id || element.getAttribute("aria-label") || element.textContent?.trim() || element.tagName),
       );

@@ -29,7 +29,7 @@
 
   <div class="card-body">
     <div class="logger-toolbar">
-      <label class="sr-only" for="loggerFilter">{{ 'LOGGER.FILTER' | translate }}</label>
+      <label class="visually-hidden" for="loggerFilter">{{ 'LOGGER.FILTER' | translate }}</label>
       <input type="search" class="form-control form-control-sm logger-filter" id="loggerFilter" [placeholder]="'LOGGER.FILTER' | translate"
         [value]="filter()" (input)="filter.set($any($event.target).value)">
       <span class="logger-count" id="loggerCount">

@@ -54,7 +54,7 @@
         }
       } @else {
         <div class="debug-toolbar">
-          <label class="sr-only" for="debugFilter">{{ 'DEBUG_PANEL.FILTER' | translate }}</label>
+          <label class="visually-hidden" for="debugFilter">{{ 'DEBUG_PANEL.FILTER' | translate }}</label>
           <input type="search" id="debugFilter" class="form-control form-control-sm" [placeholder]="'DEBUG_PANEL.FILTER' | translate" [value]="filter()"
             (input)="filter.set($any($event.target).value)">
           <label class="debug-follow">

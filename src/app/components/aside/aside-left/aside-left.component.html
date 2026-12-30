@@ -1,22 +1,22 @@
 <!-- Main Sidebar Container -->
-<aside class="main-sidebar sidebar-dark-primary elevation-4">
+<aside class="app-sidebar shadow">
   <!-- Brand Logo -->
-  <a [routerLink]="['/']" class="brand-link">
-    <img src="assets/icons/faviconWhite.512x512.png"
-      alt=""
-      class="brand-image img-circle elevation-3">
-      <span class="brand-text font-weight-light" id="title-app">THUMDER</span>
+  <div class="sidebar-brand">
+    <a [routerLink]="['/']" class="brand-link">
+      <img src="assets/icons/faviconWhite.512x512.png" alt="" class="brand-image rounded-circle shadow">
+      <span class="brand-text fw-light" id="title-app">THUMDER</span>
     </a>
+  </div>
 
     <!-- Sidebar -->
-    <div class="sidebar">
+    <div class="sidebar-wrapper">
       <!-- Sidebar user (optional) -->
       <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-        <div class="image">
-          <img src="assets/icons/author.jpg" width="34" height="34" class="img-circle elevation-2"
+        <div class="user-panel-image">
+          <img src="assets/icons/author.jpg" width="34" height="34" class="rounded-circle shadow"
             alt="">
           </div>
-          <div class="info">
+          <div class="user-panel-name">
             @if (electronService.isElectronApp) {
               <a href="https://github.com/nonodev96" (click)="$event.preventDefault(); electronService.openInExternal('https://github.com/nonodev96')" class="d-block">{{ 'NAVIGATION.BY' | translate }} nonodev96</a>
             }
@@ -28,7 +28,7 @@
 
         <!-- Sidebar Menu -->
         <nav class="mt-2">
-          <ul class="nav nav-pills nav-sidebar flex-column">
+          <ul class="nav nav-pills sidebar-menu flex-column">
 
             
               <li class="nav-header">{{ 'NAVIGATION.SECTION_MACHINE' | translate }}</li>
@@ -166,7 +166,7 @@
                   </a>
                 </li>
                 <li class="nav-item">
-                  <button type="button" class="nav-link btn btn-link text-left w-100" (click)="authService.SignOut()">
+                  <button type="button" class="nav-link btn btn-link text-start w-100" (click)="authService.SignOut()">
                     <i class="nav-icon fas fa-sign-out-alt" aria-hidden="true"></i>
                     <p>{{ 'ACCOUNT.SIGN_OUT' | translate }}</p>
                   </button>

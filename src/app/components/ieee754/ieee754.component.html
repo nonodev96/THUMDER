@@ -15,25 +15,25 @@
 
   <!-- The number in decimal, hexadecimal and binary -->
   <div class="row">
-    <div class="col-12 col-lg-4 form-group">
+    <div class="col-12 col-lg-4 mb-3">
       <label for="ieee754_number">{{ 'IEEE.DECIMAL' | translate }}</label>
       <input type="text" inputmode="decimal" class="form-control" id="ieee754_number" autocomplete="off" spellcheck="false"
         [value]="decimalText()" (input)="onDecimal($any($event.target).value)" [class.is-invalid]="decimalInvalid()"
         aria-describedby="ieeeDecimalHelp">
       <small class="form-text text-muted" id="ieeeDecimalHelp">{{ 'IEEE.DECIMAL_HELP' | translate }}</small>
     </div>
-    <div class="col-12 col-sm-6 col-lg-3 form-group">
+    <div class="col-12 col-sm-6 col-lg-3 mb-3">
       <label for="ieee754_hex">{{ 'IEEE.HEXADECIMAL' | translate }}</label>
       <div class="input-group">
-        <div class="input-group-prepend"><span class="input-group-text">0x</span></div>
+        <span class="input-group-text">0x</span>
         <input type="text" class="form-control text-monospace" id="ieee754_hex" autocomplete="off" spellcheck="false"
           [value]="hexText()" (input)="onHex($any($event.target).value)" [class.is-invalid]="hexInvalid()" [attr.maxlength]="f.bits / 4">
       </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg-5 form-group">
+    <div class="col-12 col-sm-6 col-lg-5 mb-3">
       <label for="ieee754_binary">{{ 'IEEE.BINARY' | translate }}</label>
       <div class="input-group">
-        <div class="input-group-prepend"><span class="input-group-text">0b</span></div>
+        <span class="input-group-text">0b</span>
         <input type="text" class="form-control text-monospace" id="ieee754_binary" autocomplete="off" spellcheck="false"
           [value]="binaryText()" (input)="onBinary($any($event.target).value)" [class.is-invalid]="binaryInvalid()" [attr.maxlength]="f.bits">
       </div>
@@ -111,7 +111,7 @@
   </dl>
   @if (rounded()) {
     <p class="ieee-note" id="ieeeRounded" role="status">
-      <i class="fas fa-info-circle mr-1" aria-hidden="true"></i>{{ 'IEEE.ROUNDED' | translate: { bits: f.bits } }}
+      <i class="fas fa-info-circle me-1" aria-hidden="true"></i>{{ 'IEEE.ROUNDED' | translate: { bits: f.bits } }}
     </p>
   }
 </section>

@@ -3,9 +3,9 @@
   <div class="row">
     <div class="col-md-6 col-lg-4">
       <div class="card card-primary card-outline">
-        <div class="card-body box-profile">
+        <div class="card-body">
           <div class="text-center">
-            <img class="profile-user-img img-fluid img-circle"
+            <img class="profile-user-img img-fluid rounded-circle"
               [src]="user.photoURL || 'assets/icons/favicon.256x256.png'"
               [alt]="user.displayName || ((authService.isGuest() ? 'ACCOUNT.GUEST' : 'ACCOUNT.ANONYMOUS') | translate)">
           </div>
@@ -15,35 +15,35 @@
           @if (authService.isGuest()) {
             <p class="text-muted">{{ (app ? 'ACCOUNT.GUEST_HELP_APP' : 'ACCOUNT.GUEST_HELP') | translate }}</p>
             @if (authService.hasAccounts) {
-              <a class="btn btn-primary btn-block" routerLink="/account/login">{{ 'ACCOUNT.SIGN_IN_TO_SYNC' | translate }}</a>
+              <a class="btn btn-primary w-100" routerLink="/account/login">{{ 'ACCOUNT.SIGN_IN_TO_SYNC' | translate }}</a>
             }
           } @else {
-            <ul class="list-group list-group-unbordered mb-3">
+            <ul class="list-group list-group-flush mb-3">
               <li class="list-group-item">
                 <strong>{{ 'ACCOUNT.EMAIL' | translate }}</strong>
-                <span class="float-right">{{ user.email || '-' }}</span>
+                <span class="float-end">{{ user.email || '-' }}</span>
               </li>
               <li class="list-group-item">
                 <strong>{{ 'ACCOUNT.EMAIL_VERIFIED' | translate }}</strong>
-                <span class="float-right">{{ (user.emailVerified ? 'ACCOUNT.YES' : 'ACCOUNT.NO') | translate }}</span>
+                <span class="float-end">{{ (user.emailVerified ? 'ACCOUNT.YES' : 'ACCOUNT.NO') | translate }}</span>
               </li>
               <li class="list-group-item">
                 <strong>{{ 'ACCOUNT.USER_ID' | translate }}</strong>
-                <span class="float-right text-monospace">{{ user.uid }}</span>
+                <span class="float-end text-monospace">{{ user.uid }}</span>
               </li>
               <li class="list-group-item">
                 <strong>{{ 'ACCOUNT.SYNC' | translate }}</strong>
-                <span class="float-right">{{ 'ACCOUNT.SYNC_' + (files.syncState() | uppercase) | translate }}</span>
+                <span class="float-end">{{ 'ACCOUNT.SYNC_' + (files.syncState() | uppercase) | translate }}</span>
               </li>
             </ul>
             @if (files.syncState() === 'error') {
-              <button type="button" class="btn btn-outline-primary btn-block" (click)="files.sync()">{{ 'ACCOUNT.SYNC_RETRY' | translate }}</button>
+              <button type="button" class="btn btn-outline-primary w-100" (click)="files.sync()">{{ 'ACCOUNT.SYNC_RETRY' | translate }}</button>
             }
-            <button type="button" class="btn btn-primary btn-block" (click)="authService.SignOut()">
+            <button type="button" class="btn btn-primary w-100" (click)="authService.SignOut()">
               {{ 'ACCOUNT.SIGN_OUT' | translate }}
             </button>
-            <button type="button" class="btn btn-outline-danger btn-block mt-3" id="profileDeleteAccount" (click)="askDelete($event.currentTarget)">
-              <i class="fas fa-user-times mr-1" aria-hidden="true"></i> {{ 'ACCOUNT.DELETE' | translate }}
+            <button type="button" class="btn btn-outline-danger w-100 mt-3" id="profileDeleteAccount" (click)="askDelete($event.currentTarget)">
+              <i class="fas fa-user-times me-1" aria-hidden="true"></i> {{ 'ACCOUNT.DELETE' | translate }}
             </button>
           }
         </div>
@@ -58,9 +58,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h2 class="modal-title h5" id="profileDeleteTitle">{{ 'ACCOUNT.DELETE_TITLE' | translate }}</h2>
-        <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
       </div>
       <div class="modal-body">
         @if (signInAgain()) {
@@ -79,7 +77,7 @@
         } @else {
           <button type="button" class="btn btn-danger" id="profileDeleteConfirm" [disabled]="deleting()" (click)="confirmDelete()">
             @if (deleting()) {
-              <i class="fas fa-spinner fa-spin mr-1" aria-hidden="true"></i>
+              <i class="fas fa-spinner fa-spin me-1" aria-hidden="true"></i>
             }
             {{ 'ACCOUNT.DELETE_CONFIRM' | translate }}
           </button>

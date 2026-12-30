@@ -23,27 +23,27 @@ export const MODULES_MODAL = "programModulesModal";
         <div class="modal-content">
           <div class="modal-header">
             <h2 class="modal-title h5" id="programModulesTitle">{{ 'MODULES.TITLE' | translate: { name: file()?.name ?? '' } }}</h2>
-            <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
           </div>
           <div class="modal-body">
             <p class="small text-muted">{{ 'MODULES.HELP' | translate }}</p>
-            <div class="custom-control custom-radio">
-              <input type="radio" class="custom-control-input" id="modulesAuto" name="modulesMode" [checked]="automatic()" (change)="automatic.set(true)" cdkFocusInitial>
-              <label class="custom-control-label" for="modulesAuto">{{ 'MODULES.AUTOMATIC' | translate }}</label>
+            <div class="form-check">
+              <input type="radio" class="form-check-input" id="modulesAuto" name="modulesMode" [checked]="automatic()" (change)="automatic.set(true)" cdkFocusInitial>
+              <label class="form-check-label" for="modulesAuto">{{ 'MODULES.AUTOMATIC' | translate }}</label>
             </div>
-            <div class="custom-control custom-radio mb-2">
-              <input type="radio" class="custom-control-input" id="modulesChosen" name="modulesMode" [checked]="!automatic()" (change)="automatic.set(false)">
-              <label class="custom-control-label" for="modulesChosen">{{ 'MODULES.CHOSEN' | translate }}</label>
+            <div class="form-check mb-2">
+              <input type="radio" class="form-check-input" id="modulesChosen" name="modulesMode" [checked]="!automatic()" (change)="automatic.set(false)">
+              <label class="form-check-label" for="modulesChosen">{{ 'MODULES.CHOSEN' | translate }}</label>
             </div>
             @if (candidates().length === 0) {
               <p class="small mb-0">{{ 'MODULES.NONE' | translate }}</p>
             }
-            <fieldset [disabled]="automatic()" class="ml-4">
-              <legend class="sr-only">{{ 'MODULES.CHOSEN' | translate }}</legend>
+            <fieldset [disabled]="automatic()" class="ms-4">
+              <legend class="visually-hidden">{{ 'MODULES.CHOSEN' | translate }}</legend>
               @for (name of candidates(); track name) {
-                <div class="custom-control custom-checkbox">
-                  <input type="checkbox" class="custom-control-input" [id]="'module-' + $index" [checked]="chosen().includes(name)" (change)="toggle(name)">
-                  <label class="custom-control-label" [for]="'module-' + $index">{{ name }}</label>
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [id]="'module-' + $index" [checked]="chosen().includes(name)" (change)="toggle(name)">
+                  <label class="form-check-label" [for]="'module-' + $index">{{ name }}</label>
                 </div>
               }
             </fieldset>

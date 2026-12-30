@@ -12,7 +12,7 @@ test("prim.s: el código marca las etapas y los registros siguen a la simulació
   await expect.poll(() => page.locator("#Code-card .thumder-row[class*='stage-']").count()).toBeGreaterThanOrEqual(3);
 
   // Through the sidebar: a reload would start again
-  await page.locator(".main-sidebar a", { hasText: "Registros" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Registros" }).first().click();
   const pc = () =>
     page.evaluate(
       () =>
@@ -168,7 +168,7 @@ test.describe("ejemplos", () => {
       await expect(page).toHaveURL(/\/auth\/editor$/);
       await expect(page.locator("#editorReadOnly")).toContainText("mis ejemplos");
       // Leaving the editor keeps the file open for the simulator (and, without changes, copies nothing)
-      await page.locator(".main-sidebar a", { hasText: "Código" }).first().click();
+      await page.locator(".app-sidebar a", { hasText: "Código" }).first().click();
       await expect(page).toHaveURL(/\/auth\/code$/);
       await controls(page).load.click();
       await expect(controls(page).run).toBeEnabled();

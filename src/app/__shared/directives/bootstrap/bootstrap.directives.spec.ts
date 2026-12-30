@@ -21,7 +21,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
     <div id="scroller" style="overflow-x: auto; overflow-y: auto; height: 100px">
       <div class="dropdown" thumderDropdown id="rowDropdown">
         <button type="button" class="dropdown-toggle" id="rowToggle" aria-expanded="false">Options</button>
-        <div class="dropdown-menu dropdown-menu-right" id="rowMenu">
+        <div class="dropdown-menu dropdown-menu-end" id="rowMenu">
           <button type="button" class="dropdown-item">Rename</button>
         </div>
       </div>
@@ -36,7 +36,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
     <div class="modal fade" id="dialog" tabindex="-1" aria-hidden="true" style="display: none">
       <div class="modal-dialog">
         <div class="modal-content">
-          <button type="button" class="close" id="dismiss" thumderModalDismiss>×</button>
+          <button type="button" class="btn-close" id="dismiss" thumderModalDismiss>×</button>
           <input id="field" />
         </div>
       </div>

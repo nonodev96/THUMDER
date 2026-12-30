@@ -25,6 +25,7 @@ import { Capacitor } from "@capacitor/core";
 import { logger } from "@core/logger/logger";
 import { ElectronService } from "@core/services";
 import { FileSystemStorageService } from "@core/services/file-system/file-system-storage.service";
+import { LAYOUT_CLASSES } from "@core/services/layout/sidebar.service";
 import { nativePlatform } from "@core/services/mobile/mobile";
 import { ToastService } from "@core/services/toast/toast.service";
 import { TranslateService } from "@ngx-translate/core";
@@ -127,9 +128,9 @@ export class AuthService implements OnDestroy {
     return this.afAuth;
   }
 
-  // The classes of the layout of AdminLTE (the others, like dark-mode or the state of the sidebar, stay)
+  // The classes of the layout of AdminLTE (the others, like the state of the sidebar, stay)
   private static setLayoutClasses() {
-    window.document.body.classList.add("sidebar-mini", "layout-fixed", "layout-footer-fixed", "layout-navbar-fixed");
+    window.document.body.classList.add(...LAYOUT_CLASSES);
   }
 
   public getIsLoggingObservable(): Observable<boolean> {

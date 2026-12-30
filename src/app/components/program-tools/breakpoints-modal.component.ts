@@ -26,7 +26,7 @@ const SIZES = [1, 2, 4, 8] as const;
         <div class="modal-content">
           <div class="modal-header">
             <h2 class="modal-title h5" id="programBreakpointsTitle">{{ 'BREAKPOINTS.TITLE' | translate }}</h2>
-            <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
           </div>
           <div class="modal-body">
             <h3 class="h6">{{ 'BREAKPOINTS.LINES' | translate }}</h3>
@@ -44,8 +44,8 @@ const SIZES = [1, 2, 4, 8] as const;
                       <td>{{ line.line }}</td>
                       <td class="text-monospace small">{{ line.text }}</td>
                       <td>
-                        <label class="sr-only" [for]="'breakpointStage-' + line.line">{{ 'BREAKPOINTS.STAGE' | translate }}</label>
-                        <select class="custom-select custom-select-sm" [id]="'breakpointStage-' + line.line" [ngModel]="line.stage" (ngModelChange)="setStage(line.line, $event)">
+                        <label class="visually-hidden" [for]="'breakpointStage-' + line.line">{{ 'BREAKPOINTS.STAGE' | translate }}</label>
+                        <select class="form-select form-select-sm" [id]="'breakpointStage-' + line.line" [ngModel]="line.stage" (ngModelChange)="setStage(line.line, $event)">
                           @for (stage of stages; track stage) { <option [value]="stage">{{ stage }}</option> }
                         </select>
                       </td>
@@ -61,9 +61,9 @@ const SIZES = [1, 2, 4, 8] as const;
               <ul class="list-unstyled" id="breakpointsWatchpoints">
                 @for (watch of watchpoints(); track $index) {
                   <li class="d-flex align-items-center mb-1">
-                    <span class="text-monospace mr-2">{{ hex(watch.address) }}</span>
-                    <span class="mr-2">({{ watch.bytes }} B)</span>
-                    <span class="mr-2">{{ (watch.read && watch.write ? 'BREAKPOINTS.READ_WRITE' : watch.read ? 'BREAKPOINTS.READ' : 'BREAKPOINTS.WRITE') | translate }}</span>
+                    <span class="text-monospace me-2">{{ hex(watch.address) }}</span>
+                    <span class="me-2">({{ watch.bytes }} B)</span>
+                    <span class="me-2">{{ (watch.read && watch.write ? 'BREAKPOINTS.READ_WRITE' : watch.read ? 'BREAKPOINTS.READ' : 'BREAKPOINTS.WRITE') | translate }}</span>
                     <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeWatch($index)" [attr.aria-label]="'BREAKPOINTS.REMOVE' | translate">
                       <i class="fas fa-trash-alt" aria-hidden="true"></i>
                     </button>
@@ -71,21 +71,21 @@ const SIZES = [1, 2, 4, 8] as const;
                 }
               </ul>
             }
-            <form class="form-inline" (ngSubmit)="addWatch()">
-              <label class="sr-only" for="watchAddress">{{ 'BREAKPOINTS.ADDRESS' | translate }}</label>
-              <input type="text" class="form-control form-control-sm mr-2 mb-1 text-monospace" id="watchAddress" name="address" [(ngModel)]="address"
+            <form class="d-flex flex-wrap align-items-center" (ngSubmit)="addWatch()">
+              <label class="visually-hidden" for="watchAddress">{{ 'BREAKPOINTS.ADDRESS' | translate }}</label>
+              <input type="text" class="form-control form-control-sm me-2 mb-1 text-monospace" id="watchAddress" name="address" [(ngModel)]="address"
                 [placeholder]="'BREAKPOINTS.ADDRESS' | translate" [class.is-invalid]="invalidAddress()" autocomplete="off">
-              <label class="sr-only" for="watchBytes">{{ 'BREAKPOINTS.SIZE' | translate }}</label>
-              <select class="custom-select custom-select-sm mr-2 mb-1" id="watchBytes" name="bytes" [(ngModel)]="bytes">
+              <label class="visually-hidden" for="watchBytes">{{ 'BREAKPOINTS.SIZE' | translate }}</label>
+              <select class="form-select form-select-sm me-2 mb-1" id="watchBytes" name="bytes" [(ngModel)]="bytes">
                 @for (size of sizes; track size) { <option [ngValue]="size">{{ size }} B</option> }
               </select>
-              <div class="custom-control custom-checkbox mr-2 mb-1">
-                <input type="checkbox" class="custom-control-input" id="watchRead" name="read" [(ngModel)]="read">
-                <label class="custom-control-label" for="watchRead">{{ 'BREAKPOINTS.READ' | translate }}</label>
+              <div class="form-check me-2 mb-1">
+                <input type="checkbox" class="form-check-input" id="watchRead" name="read" [(ngModel)]="read">
+                <label class="form-check-label" for="watchRead">{{ 'BREAKPOINTS.READ' | translate }}</label>
               </div>
-              <div class="custom-control custom-checkbox mr-2 mb-1">
-                <input type="checkbox" class="custom-control-input" id="watchWrite" name="write" [(ngModel)]="write">
-                <label class="custom-control-label" for="watchWrite">{{ 'BREAKPOINTS.WRITE' | translate }}</label>
+              <div class="form-check me-2 mb-1">
+                <input type="checkbox" class="form-check-input" id="watchWrite" name="write" [(ngModel)]="write">
+                <label class="form-check-label" for="watchWrite">{{ 'BREAKPOINTS.WRITE' | translate }}</label>
               </div>
               <button type="submit" class="btn btn-sm btn-primary mb-1" id="watchAdd" [disabled]="!read && !write">{{ 'BREAKPOINTS.ADD' | translate }}</button>
               @if (invalidAddress()) { <div class="invalid-feedback d-block w-100">{{ 'BREAKPOINTS.INVALID_ADDRESS' | translate }}</div> }

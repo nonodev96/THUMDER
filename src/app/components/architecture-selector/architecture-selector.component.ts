@@ -50,7 +50,7 @@ import { DropdownDirective } from "@shared/directives/bootstrap/dropdown.directi
         <button type="button" class="dropdown-item" [id]="'moreArchitecture-' + architecture.id" [class.active]="architecture.id === now.id"
           [attr.aria-pressed]="architecture.id === now.id" [disabled]="locked() && architecture.id !== now.id" (click)="choose(architecture.id)">
           <i class="fa-fw {{ architecture.icon }}" aria-hidden="true"></i> {{ architecture.name }}
-          @if (locked() && architecture.id === now.id) { <i class="fas fa-lock ml-1" aria-hidden="true"></i> }
+          @if (locked() && architecture.id === now.id) { <i class="fas fa-lock ms-1" aria-hidden="true"></i> }
         </button>
       }
     }

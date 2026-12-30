@@ -137,7 +137,7 @@ export class AuthNavbarComponent {
     const electron = inject(ElectronService);
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     afterNextRender(() => {
-      const nav = host.querySelector<HTMLElement>("nav.main-header");
+      const nav = host.querySelector<HTMLElement>("nav.app-header");
       if (nav !== null) destroyRef.onDestroy(electron.followTitleBar(nav));
     });
   }

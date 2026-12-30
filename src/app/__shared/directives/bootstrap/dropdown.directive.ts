@@ -4,7 +4,7 @@ import { Directive, ElementRef, HostListener, inject, type OnDestroy } from "@an
 const MARGIN = 4;
 
 /**
- * A dropdown of Bootstrap 4 (what its JavaScript did with jQuery), on the element with the class `dropdown`: its
+ * A dropdown of Bootstrap (what its JavaScript did with jQuery), on the element with the class `dropdown`: its
  * `.dropdown-toggle` opens and closes its `.dropdown-menu`. It closes when an option is chosen, when the user clicks
  * outside and with Escape (which gives the focus back to the button); the arrows move between the options.
  *
@@ -141,7 +141,7 @@ export class DropdownDirective implements OnDestroy {
     // Where (0, 0) is: a transformed parent moves it
     const origin = menu.getBoundingClientRect();
     const { width, height } = origin;
-    const alignRight = menu.classList.contains("dropdown-menu-right");
+    const alignRight = menu.classList.contains("dropdown-menu-end");
     const left = Math.min(Math.max(MARGIN, alignRight ? button.right - width : button.left), window.innerWidth - width - MARGIN);
     const below = button.bottom + 2;
     const above = button.top - height - 2;

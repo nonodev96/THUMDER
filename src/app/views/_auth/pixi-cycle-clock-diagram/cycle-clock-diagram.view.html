@@ -9,7 +9,7 @@
       <!-- The hand says that the mouse drags it: not on a phone (the finger does) -->
       <span class="d-none d-md-inline" aria-hidden="true"> | <i class="far {{ (inCanvas) ? 'fa-hand-rock': 'fa-hand-paper' }}"></i></span>
       } @else {
-      <span class="text-muted small ml-1">SuperDLX</span>
+      <span class="text-muted small ms-1">SuperDLX</span>
       }
     </h3>
     <div class="card-tools">
@@ -46,7 +46,7 @@
           [title]="'MACHINE.EXPORT' | translate" [attr.aria-label]="'MACHINE.EXPORT' | translate">
           <i class="fas fa-file-export" aria-hidden="true"></i>
         </button>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="diagramExport">
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="diagramExport">
           <button type="button" class="dropdown-item" (click)="exportSvg()">{{ 'MACHINE.EXPORT_SVG' | translate }}</button>
           <button type="button" class="dropdown-item" (click)="exportPng()">{{ 'MACHINE.EXPORT_PNG' | translate }}</button>
           <button type="button" class="dropdown-item" (click)="exportCsv()">{{ 'MACHINE.EXPORT_CSV' | translate }}</button>

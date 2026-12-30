@@ -2,7 +2,7 @@ import { type FocusTrap, FocusTrapFactory } from "@angular/cdk/a11y";
 import { DOCUMENT } from "@angular/common";
 import { Directive, ElementRef, HostListener, Injectable, Input, inject } from "@angular/core";
 
-/** The duration of the fade of Bootstrap 4 (`.modal.fade`): after it the modal stops being displayed */
+/** The duration of the fade of Bootstrap (`.modal.fade`): after it the modal stops being displayed */
 const TRANSITION_MS = 300;
 
 type OpenModal = {
@@ -15,7 +15,7 @@ type OpenModal = {
 };
 
 /**
- * The modals of Bootstrap 4 (what its JavaScript did with jQuery), with the same markup: a `.modal` with an id. It shows
+ * The modals of Bootstrap (what its JavaScript did with jQuery), with the same markup: a `.modal` with an id. It shows
  * the modal and its backdrop, keeps the focus inside, closes with Escape and with a click outside the dialog, and gives
  * the focus back to the button that opened it.
  */

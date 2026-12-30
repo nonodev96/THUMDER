@@ -5,7 +5,7 @@ import { controls, example, expect, fileItem, go, loadAndStep, machineState, tes
 // instruction stalls, comparing forwarding, the problems, symbols and breakpoints of the program, the guided and the
 // shared exercises, the datapath and the exports
 
-const sidebar = (page: import("@playwright/test").Page, text: string | RegExp) => page.locator(".main-sidebar a", { hasText: text }).first().click();
+const sidebar = (page: import("@playwright/test").Page, text: string | RegExp) => page.locator(".app-sidebar a", { hasText: text }).first().click();
 
 test.describe("simulación", () => {
   test("la velocidad se elige en la barra y se guarda", async ({ page }) => {

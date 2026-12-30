@@ -29,7 +29,7 @@ test("sin simulación en marcha, guarda sin preguntar y ajusta los valores fuera
 test("un cambio de la velocidad se guarda sin preguntar aunque haya una simulación en marcha", async ({ page }) => {
   await go(page, "/auth/code");
   await loadAndStep(page, 3);
-  await page.locator(".main-sidebar a", { hasText: "Configuración" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Configuración" }).first().click();
   await page.locator("#timeSimulationID").fill("40");
   await page.locator("#configSaveButton").click();
   await expect(page.locator("#configConfirmModal")).toBeHidden();
@@ -41,7 +41,7 @@ test("un cambio de la velocidad se guarda sin preguntar aunque haya una simulaci
 test("con una simulación en marcha, pide confirmación: cancelar no cambia nada y aceptar reinicia", async ({ page }) => {
   await go(page, "/auth/code");
   await loadAndStep(page, 3);
-  await page.locator(".main-sidebar a", { hasText: "Configuración" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Configuración" }).first().click();
   const before = await stored(page, "forwarding");
   await page.locator("#forwardingID").uncheck();
 

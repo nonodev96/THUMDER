@@ -7,7 +7,7 @@
     @let occupant = line.occupant;
     <li class="stage-line" [class.stage-line--empty]="occupant === null" [class.stage-line--stalled]="occupant?.stall && occupant?.stall !== 'Aborted'"
       [class.stage-line--aborted]="occupant?.stall === 'Aborted'">
-      <span [class]="'stage-badge ' + line.colour">{{ line.name }}<span class="sr-only">: </span></span>
+      <span [class]="'stage-badge ' + line.colour">{{ line.name }}<span class="visually-hidden">: </span></span>
       <div class="stage-body">
         @if (occupant === null) {
           <span class="stage-empty">{{ 'DATAPATH.EMPTY' | translate }}</span>
@@ -30,7 +30,7 @@
                 <li class="stage-value">
                   <span class="stage-value-name">{{ value.name }}</span>
                   <span class="stage-value-arrow" aria-hidden="true">{{ value.arrow ?? '←' }}</span>
-                  <span class="sr-only">{{ (value.arrow === '=' ? 'STAGES.HAS' : 'STAGES.GETS') | translate }}</span>
+                  <span class="visually-hidden">{{ (value.arrow === '=' ? 'STAGES.HAS' : 'STAGES.GETS') | translate }}</span>
                   <span class="stage-value-value">{{ value.value }}</span>
                   @if (value.note) {
                     <span class="stage-value-note">{{ value.note }}</span>
@@ -45,7 +45,7 @@
   }
   @for (forward of activity().forwarding; track $index) {
     <li class="stage-line stage-line--forwarding">
-      <span class="stage-badge stage-badge--forwarding">{{ 'STAGES.FORWARDING' | translate }}<span class="sr-only">: </span></span>
+      <span class="stage-badge stage-badge--forwarding">{{ 'STAGES.FORWARDING' | translate }}<span class="visually-hidden">: </span></span>
       <div class="stage-body">
         <div class="stage-head">
           <code class="stage-instruction">{{ forward.producer }}</code>

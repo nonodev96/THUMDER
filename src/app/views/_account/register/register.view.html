@@ -17,10 +17,8 @@
               [class.is-valid]="registerForm.get('first_name')?.valid"
               [class.is-invalid]="!registerForm.get('first_name')?.valid"
               formControlName="first_name">
-            <div class="input-group-append">
-              <div class="input-group-text">
-                <span class="fas fa-user"></span>
-              </div>
+            <div class="input-group-text">
+              <span class="fas fa-user"></span>
             </div>
           </div>
           @for (error of error_messages.first_name; track error) {
@@ -37,10 +35,8 @@
               [class.is-valid]="registerForm.get('email')?.valid"
               [class.is-invalid]="!registerForm.get('email')?.valid"
               formControlName="email" #userEmail>
-            <div class="input-group-append">
-              <div class="input-group-text">
-                <span class="fas fa-envelope"></span>
-              </div>
+            <div class="input-group-text">
+              <span class="fas fa-envelope"></span>
             </div>
           </div>
           <div class="error-messages">
@@ -58,10 +54,8 @@
               [class.is-valid]="registerForm.get('password')?.valid"
               [class.is-invalid]="!registerForm.get('password')?.valid"
               formControlName="password" #userPwd>
-            <div class="input-group-append">
-              <div class="input-group-text">
-                <span class="fas fa-lock"></span>
-              </div>
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
             </div>
           </div>
 
@@ -81,10 +75,8 @@
               [class.is-valid]="registerForm.get('confirm_password')?.valid"
               [class.is-invalid]="!registerForm.get('confirm_password')?.valid"
               formControlName="confirm_password">
-            <div class="input-group-append">
-              <div class="input-group-text">
-                <span class="fas fa-lock"></span>
-              </div>
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
             </div>
           </div>
 
@@ -103,7 +95,7 @@
 
             </div>
             <div class="col-6">
-              <button type="submit" class="btn btn-primary btn-block" [disabled]="!registerForm.valid"
+              <button type="submit" class="btn btn-primary w-100" [disabled]="!registerForm.valid"
                 (click)="authService.SignUp(userEmail.value, userPwd.value)">{{ 'ACCOUNT.REGISTER' | translate }}
               </button>
             </div>
@@ -115,18 +107,18 @@
           <div class="social-auth-links text-center">
             <p>-</p>
             @if (authService.providers.includes('google')) {
-              <button type="button" class="btn btn-block btn-danger" (click)="GoogleAuth()">
-                <i class="fab fa-google-plus mr-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GOOGLE' | translate }}
+              <button type="button" class="btn w-100 btn-danger" (click)="GoogleAuth()">
+                <i class="fab fa-google-plus me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GOOGLE' | translate }}
               </button>
             }
             @if (authService.providers.includes('github')) {
-              <button type="button" class="btn btn-block btn-primary" (click)="GithubAuth()">
-                <i class="fab fa-github mr-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GITHUB' | translate }}
+              <button type="button" class="btn w-100 btn-primary" (click)="GithubAuth()">
+                <i class="fab fa-github me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_GITHUB' | translate }}
               </button>
             }
             @if (authService.providers.includes('apple')) {
-              <button type="button" class="btn btn-block btn-dark" (click)="AppleAuth()">
-                <i class="fab fa-apple mr-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_APPLE' | translate }}
+              <button type="button" class="btn w-100 btn-dark" (click)="AppleAuth()">
+                <i class="fab fa-apple me-2" aria-hidden="true"></i> {{ 'ACCOUNT.SIGN_IN_USING_APPLE' | translate }}
               </button>
             }
           </div>
@@ -142,7 +134,7 @@
           <div class="row mt-3 mb-1">
             <div class="col-12">
               <div class="dropdown" thumderDropdown>
-                <button class="btn btn-info btn-block dropdown-toggle" type="button"
+                <button class="btn btn-info w-100 dropdown-toggle" type="button"
                   id="dropdownMenuButton_lang"
                   aria-haspopup="true" aria-expanded="false">
                   {{ 'CONFIG.LANG' | translate }}

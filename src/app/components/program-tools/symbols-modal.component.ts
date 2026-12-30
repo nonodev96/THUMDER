@@ -16,10 +16,10 @@ export const SYMBOLS_MODAL = "programSymbolsModal";
         <div class="modal-content">
           <div class="modal-header">
             <h2 class="modal-title h5" id="programSymbolsTitle">{{ 'SYMBOLS.TITLE' | translate }}</h2>
-            <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
           </div>
           <div class="modal-body">
-            <label class="sr-only" for="symbolsFilter">{{ 'SYMBOLS.FILTER' | translate }}</label>
+            <label class="visually-hidden" for="symbolsFilter">{{ 'SYMBOLS.FILTER' | translate }}</label>
             <input type="search" class="form-control form-control-sm mb-2" id="symbolsFilter" cdkFocusInitial
               [placeholder]="'SYMBOLS.FILTER' | translate" (input)="filter.set($any($event.target).value)">
             @if (machine.state.symbols().length === 0) {
