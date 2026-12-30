@@ -118,18 +118,10 @@ function mix(a: number, b: number, t: number): number {
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-/** A text that stays smooth when the drawing is scaled (pixi.ts makes the textures NEAREST, for the pixel art) */
-function smoothText(value: string, style: Partial<PIXI.ITextStyle>, resolution: number): PIXI.Text {
-  const text = new PIXI.Text(value, style);
-  text.resolution = resolution;
-  text.texture.baseTexture.scaleMode = PIXI.SCALE_MODES.LINEAR;
-  return text;
-}
-
 /** An instruction: a pill with its text, that slides from stage to stage */
 class Token extends PIXI.Container {
   private readonly pill = new PIXI.Graphics();
-  private readonly label: PIXI.Text;
+  private readonly caption: PIXI.Text;
   private readonly badge = new PIXI.Container();
   private readonly badgeBack = new PIXI.Graphics();
   private readonly badgeText: PIXI.Text;
@@ -144,12 +136,12 @@ class Token extends PIXI.Container {
 
   constructor(resolution: number) {
     super();
-    this.label = smoothText("", { fontFamily: MONO, fontSize: 14, fontWeight: "700", fill: 0x0f172a }, resolution);
-    this.label.anchor.set(0.5);
-    this.badgeText = smoothText("", { fontFamily: MONO, fontSize: 10, fontWeight: "700", fill: 0x0f172a }, resolution);
+    this.caption = new PIXI.Text({ text: "", style: { fontFamily: MONO, fontSize: 14, fontWeight: "700", fill: 0x0f172a }, resolution });
+    this.caption.anchor.set(0.5);
+    this.badgeText = new PIXI.Text({ text: "", style: { fontFamily: MONO, fontSize: 10, fontWeight: "700", fill: 0x0f172a }, resolution });
     this.badgeText.anchor.set(0.5);
     this.badge.addChild(this.badgeBack, this.badgeText);
-    this.addChild(this.pill, this.label, this.strike, this.badge);
+    this.addChild(this.pill, this.caption, this.strike, this.badge);
   }
 
   public set(text: string, stall: string | null, colour: number, width: number, height: number, colours: Palette): void {
@@ -158,26 +150,24 @@ class Token extends PIXI.Container {
     this.pill.clear();
     // The shadow, then the pill
     this.pill
-      .beginFill(0x000000, colours.dark ? 0.35 : 0.12)
-      .drawRoundedRect(-width / 2, -height / 2 + 2, width, height, height / 2)
-      .endFill();
+      .roundRect(-width / 2, -height / 2 + 2, width, height, height / 2)
+      .fill({ color: 0x000000, alpha: colours.dark ? 0.35 : 0.12 });
     this.pill
-      .lineStyle(stall && !aborted ? 2.5 : 1.5, stall && !aborted ? colours.stall : mix(fill, 0x0f172a, 0.45), 1)
-      .beginFill(fill)
-      .drawRoundedRect(-width / 2, -height / 2, width, height, height / 2)
-      .endFill();
+      .roundRect(-width / 2, -height / 2, width, height, height / 2)
+      .fill(fill)
+      .stroke({ width: stall && !aborted ? 2.5 : 1.5, color: stall && !aborted ? colours.stall : mix(fill, 0x0f172a, 0.45) });
     // The assembler separates the operands with tabs: one space
     const clean = text.replace(/\s+/g, " ").trim();
     const max = Math.floor((width - 20) / (height > 28 ? 8.6 : 7.6));
-    this.label.text = clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
-    this.label.style.fontSize = height > 28 ? 14 : 12;
-    this.label.style.fill = colours.onStage;
+    this.caption.text = clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+    this.caption.style.fontSize = height > 28 ? 14 : 12;
+    this.caption.style.fill = colours.onStage;
     this.strike.clear();
     if (aborted) {
       this.strike
-        .lineStyle(1.5, colours.onStage, 0.8)
-        .moveTo(-this.label.width / 2, 0)
-        .lineTo(this.label.width / 2, 0);
+        .moveTo(-this.caption.width / 2, 0)
+        .lineTo(this.caption.width / 2, 0)
+        .stroke({ width: 1.5, color: colours.onStage, alpha: 0.8 });
     }
     this.badge.visible = stall !== null;
     if (stall !== null) {
@@ -186,16 +176,15 @@ class Token extends PIXI.Container {
       const badgeWidth = this.badgeText.width + 12;
       this.badgeBack.clear();
       this.badgeBack
-        .lineStyle(1.5, colours.surface, 1)
-        .beginFill(aborted ? colours.aborted : colours.stall)
-        .drawRoundedRect(-badgeWidth / 2, -8, badgeWidth, 16, 8)
-        .endFill();
+        .roundRect(-badgeWidth / 2, -8, badgeWidth, 16, 8)
+        .fill(aborted ? colours.aborted : colours.stall)
+        .stroke({ width: 1.5, color: colours.surface });
       this.badge.position.set(width / 2 - badgeWidth / 2 + 4, -height / 2 - 4);
     }
   }
 
   public setResolution(resolution: number): void {
-    this.label.resolution = resolution;
+    this.caption.resolution = resolution;
     this.badgeText.resolution = resolution;
   }
 
@@ -288,8 +277,12 @@ export class PixiTHUMDER_Pipeline extends PIXI.Container {
     for (const token of this.tokens.values()) token.setResolution(resolution);
   }
 
-  private text(value: string, style: Partial<PIXI.ITextStyle>, x: number, y: number, anchor: [number, number] = [0, 0]): PIXI.Text {
-    const text = smoothText(value, { fontFamily: SANS, fontSize: 12, fill: this.colours.text, ...style }, this.resolution);
+  private text(value: string, style: PIXI.TextStyleOptions, x: number, y: number, anchor: [number, number] = [0, 0]): PIXI.Text {
+    const text = new PIXI.Text({
+      text: value,
+      style: { fontFamily: SANS, fontSize: 12, fill: this.colours.text, ...style },
+      resolution: this.resolution,
+    });
     text.anchor.set(...anchor);
     text.position.set(x, y);
     this.texts.addChild(text);
@@ -428,23 +421,21 @@ export class PixiTHUMDER_Pipeline extends PIXI.Container {
     const ink = this.colours.borderStrong;
     g.clear();
     const arrow = (from: CoordsType, to: CoordsType) => {
-      g.lineStyle(2.5, ink, 1).moveTo(from.x, from.y).lineTo(to.x, to.y);
+      g.moveTo(from.x, from.y).lineTo(to.x, to.y).stroke({ width: 2.5, color: ink });
       const angle = Math.atan2(to.y - from.y, to.x - from.x);
-      g.lineStyle(0)
-        .beginFill(ink)
-        .drawPolygon([
-          to.x,
-          to.y,
-          to.x - 10 * Math.cos(angle - 0.45),
-          to.y - 10 * Math.sin(angle - 0.45),
-          to.x - 10 * Math.cos(angle + 0.45),
-          to.y - 10 * Math.sin(angle + 0.45),
-        ])
-        .endFill();
+      g.poly([
+        to.x,
+        to.y,
+        to.x - 10 * Math.cos(angle - 0.45),
+        to.y - 10 * Math.sin(angle - 0.45),
+        to.x - 10 * Math.cos(angle + 0.45),
+        to.y - 10 * Math.sin(angle + 0.45),
+      ]).fill(ink);
     };
     const line = (points: CoordsType[]) => {
-      g.lineStyle(2.5, ink, 1).moveTo(points[0].x, points[0].y);
+      g.moveTo(points[0].x, points[0].y);
       for (const point of points.slice(1)) g.lineTo(point.x, point.y);
+      g.stroke({ width: 2.5, color: ink });
     };
     arrow({ x: MARGIN, y: ROW_Y }, { x: COLUMNS.IF, y: ROW_Y });
     arrow({ x: COLUMNS.IF + BOX_WIDTH, y: ROW_Y }, { x: COLUMNS.ID, y: ROW_Y });
@@ -471,7 +462,7 @@ export class PixiTHUMDER_Pipeline extends PIXI.Container {
           { x: BUS_RIGHT, y: slot.centre.y },
         ]);
       }
-      g.lineStyle(0).beginFill(ink).drawCircle(BUS_LEFT, ROW_Y, 4).drawCircle(BUS_RIGHT, ROW_Y, 4).endFill();
+      g.circle(BUS_LEFT, ROW_Y, 4).circle(BUS_RIGHT, ROW_Y, 4).fill(ink);
     }
   }
 
@@ -487,34 +478,26 @@ export class PixiTHUMDER_Pipeline extends PIXI.Container {
       const unit = slot.height === UNIT_HEIGHT;
       const header = unit ? 22 : HEADER;
       // The shadow and the box
-      g.lineStyle(0)
-        .beginFill(0x000000, colours.dark ? 0.3 : 0.07)
-        .drawRoundedRect(slot.x, slot.y + 3, slot.width, slot.height, 12)
-        .endFill();
-      g.lineStyle(here ? 2.5 : 1.5, here ? (stalled ? colours.stall : mix(colour, colours.text, 0.35)) : colours.borderStrong, 1)
-        .beginFill(here ? mix(colours.surface, colour, colours.dark ? 0.22 : 0.16) : colours.surface)
-        .drawRoundedRect(slot.x, slot.y, slot.width, slot.height, 12)
-        .endFill();
+      g.roundRect(slot.x, slot.y + 3, slot.width, slot.height, 12).fill({ color: 0x000000, alpha: colours.dark ? 0.3 : 0.07 });
+      g.roundRect(slot.x, slot.y, slot.width, slot.height, 12)
+        .fill(here ? mix(colours.surface, colour, colours.dark ? 0.22 : 0.16) : colours.surface)
+        .stroke({
+          width: here ? 2.5 : 1.5,
+          color: here ? (stalled ? colours.stall : mix(colour, colours.text, 0.35)) : colours.borderStrong,
+        });
       // The header, with the colour of the stage (paler when it is empty)
       const headerColour = here ? colour : mix(colours.surface, colour, colours.dark ? 0.55 : 0.45);
-      g.lineStyle(0)
-        .beginFill(headerColour)
-        .drawRoundedRect(slot.x + 1.5, slot.y + 1.5, slot.width - 3, header, 10.5)
-        .endFill();
-      g.beginFill(headerColour)
-        .drawRect(slot.x + 1.5, slot.y + header / 2, slot.width - 3, header / 2 + 1.5)
-        .endFill();
+      g.roundRect(slot.x + 1.5, slot.y + 1.5, slot.width - 3, header, 10.5).fill(headerColour);
+      g.rect(slot.x + 1.5, slot.y + header / 2, slot.width - 3, header / 2 + 1.5).fill(headerColour);
       // The progress of the instruction in its floating point unit
       const progress = here?.progress;
       const delay = unit ? this.units[slot.kind as UnitKey].delay : 0;
       if (unit && progress !== undefined && delay > 0) {
         const width = slot.width - 24;
-        g.beginFill(colours.border)
-          .drawRoundedRect(slot.x + 12, slot.y + slot.height - 7, width, 4, 2)
-          .endFill();
-        g.beginFill(mix(colour, colours.text, 0.35))
-          .drawRoundedRect(slot.x + 12, slot.y + slot.height - 7, (width * Math.min(progress, delay)) / delay, 4, 2)
-          .endFill();
+        g.roundRect(slot.x + 12, slot.y + slot.height - 7, width, 4, 2).fill(colours.border);
+        g.roundRect(slot.x + 12, slot.y + slot.height - 7, (width * Math.min(progress, delay)) / delay, 4, 2).fill(
+          mix(colour, colours.text, 0.35),
+        );
       }
       const progressText = this.progressTexts.get(slot.key);
       if (progressText) progressText.text = progress !== undefined && delay > 0 ? `${Math.min(progress, delay)}/${delay}` : "";
@@ -640,8 +623,9 @@ export class PixiTHUMDER_Pipeline extends PIXI.Container {
     if (t >= 1 || this.moves.length === 0) return;
     const alpha = 0.9 * (1 - ease(Math.max(0, t)));
     for (const path of this.moves) {
-      g.lineStyle(5, this.colours.primary, alpha).moveTo(path[0].x, path[0].y);
+      g.moveTo(path[0].x, path[0].y);
       for (const point of path.slice(1)) g.lineTo(point.x, point.y);
+      g.stroke({ width: 5, color: this.colours.primary, alpha });
     }
   }
 

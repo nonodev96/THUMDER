@@ -49,31 +49,31 @@ type Font = (typeof FONTS)[keyof typeof FONTS];
 const CHARS = [[" ", "~"], "áéíóúüñÁÉÍÓÚÜÑ¿¡…"];
 
 /**
- * The fonts installed (the diagrams share them): the pixels of the screen per unit of the drawing, and their metrics
- * (the width of a glyph and where the baseline is from the top of the glyphs)
+ * The fonts installed (the diagrams share them): the pixels of the screen per unit of the drawing (it is in their name:
+ * the texts are drawn again when it changes), and their metrics (the width of a glyph and where the baseline is from the
+ * top of the glyphs)
  */
 let fontResolution = 0;
 const metrics = new Map<string, { advance: number; ascent: number }>();
 
+const installedName = (font: Font, resolution = fontResolution): string => `${font.name}-${resolution}`;
+
 /** Draws the glyphs of the fonts for `resolution` pixels per unit, so the texts are sharp at that zoom */
 function installFonts(resolution: number): void {
-  const page = resolution > 2 ? 1024 : 512;
   for (const font of Object.values(FONTS)) {
-    // A tall line, so the accents of the capitals (Ó) fit over them
-    const lineHeight = Math.ceil(font.size * 1.5);
-    const style = new PIXI.TextStyle({ fontFamily: MONOSPACE, fontSize: font.size, fontWeight: font.weight, fill: "#ffffff", lineHeight });
-    const installed = PIXI.BitmapFont.from(font.name, style, {
+    const installed = PIXI.BitmapFontManager.install({
+      name: installedName(font, resolution),
+      style: { fontFamily: MONOSPACE, fontSize: font.size, fontWeight: font.weight, fill: "#ffffff" },
       chars: CHARS,
       resolution,
       padding: 2,
       skipKerning: true,
-      scaleMode: PIXI.SCALE_MODES.LINEAR,
-      textureWidth: page,
-      textureHeight: page,
     });
+    // The font has its metrics for a fixed size
+    const unit = font.size / installed.baseMeasurementFontSize;
     metrics.set(font.name, {
-      advance: installed.chars["0".charCodeAt(0)]?.xAdvance ?? font.size * 0.6,
-      ascent: lineHeight - PIXI.TextMetrics.measureFont(style.toFontString()).descent,
+      advance: (installed.chars["0"]?.xAdvance ?? 60) * unit,
+      ascent: installed.fontMetrics.ascent * unit,
     });
   }
   fontResolution = resolution;
@@ -227,6 +227,7 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
   private readonly sideLayer = new PIXI.Container();
   private readonly cornerLayer = new PIXI.Container();
   private drawn = false;
+  private destroyed = false;
 
   // Dragging the diagram with a finger or the mouse: where the pointer was
   private drag: { x: number; y: number; pointerId: number } | null = null;
@@ -267,7 +268,7 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
       });
   }
 
-  ngAfterViewInit(): void {
+  async ngAfterViewInit(): Promise<void> {
     const canvas = document.createElement("canvas");
     canvas.id = this.idCanvas;
     canvas.style.display = "block";
@@ -290,7 +291,10 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
     canvas.addEventListener("focus", () => this.onFocus(true));
     canvas.addEventListener("blur", () => this.onFocus(false));
     this.canvas = canvas;
-    this.pApp = new PIXI.Application({
+    this.pixiContainer.nativeElement.appendChild(canvas);
+    this.pApp = new PIXI.Application();
+    await this.pApp.init({
+      preference: "webgl",
       width: DEFAULT_CANVAS_WIDTH,
       height: DEFAULT_CANVAS_HEIGHT,
       backgroundColor: this.background(),
@@ -301,14 +305,18 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
       autoDensity: true,
       // Drawn only when something changes
       autoStart: false,
-      view: canvas,
+      canvas,
     });
+    // The view closed meanwhile
+    if (this.destroyed) {
+      this.destroyApp();
+      return;
+    }
     this.cellLayer.addChild(this.grid, this.cells, this.cellLabels, this.arrows, this.outline);
     this.topLayer.addChild(this.top, this.topLabels);
     this.sideLayer.addChild(this.side, this.sideLabels);
     this.cornerLayer.addChild(this.corner);
     this.pApp.stage.addChild(this.cellLayer, this.topLayer, this.sideLayer, this.cornerLayer);
-    this.pixiContainer.nativeElement.appendChild(this.pApp.view as unknown as Node);
 
     // The card changes its width with the window, the sidebar and the windows of the multiview
     this.resizeObserver = new ResizeObserver(() => this.resizeCanvas());
@@ -321,7 +329,14 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
     this.resizeObserver?.disconnect();
     clearTimeout(this.fontTimer);
     cancelAnimationFrame(this.frame);
-    this.pApp?.destroy(false, { children: true });
+    this.destroyed = true;
+    // Still starting: it is destroyed when it finishes (ngAfterViewInit)
+    if (this.drawn) this.destroyApp();
+    this.drawn = false;
+  }
+
+  private destroyApp(): void {
+    this.pApp.destroy(false, { children: true });
   }
 
   // Window resizes also change the height of the canvas (the width comes from the ResizeObserver)
@@ -397,7 +412,13 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
   /** What is visible of the diagram, as a PNG image (EDU-06) */
   public async toPng(): Promise<Blob | null> {
     this.render();
-    const canvas = this.pApp.renderer.extract.canvas(this.pApp.stage) as HTMLCanvasElement;
+    const { stage, renderer } = this.pApp;
+    const canvas = renderer.extract.canvas({
+      target: stage,
+      // The canvas, not what goes out of it
+      frame: new PIXI.Rectangle(0, 0, this.width / this.scale, this.height / this.scale),
+      resolution: renderer.resolution * this.scale,
+    }) as HTMLCanvasElement;
     return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
   }
 
@@ -564,7 +585,7 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
   private resizeCanvas(): void {
     const width = this.pixiContainer.nativeElement.clientWidth;
     // A collapsed card or a hidden window
-    if (width === 0) return;
+    if (width === 0 || !this.drawn) return;
     this.width = width;
     this.height = Math.round(Math.min(900, Math.max(320, window.innerHeight - 220)));
     this.pApp.renderer.resize(this.width, this.height);
@@ -586,8 +607,11 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
       this.pendingResolution = wanted;
       this.fontTimer = setTimeout(() => {
         this.pendingResolution = 0;
+        const previous = fontResolution;
         installFonts(wanted);
         this.render();
+        // No text on the screen uses them any more
+        for (const font of Object.values(FONTS)) PIXI.BitmapFontManager.uninstall(installedName(font, previous));
       }, 150);
     }
   }
@@ -622,7 +646,7 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
   /** `count` texts of a pool, created only when the pool is too small; the rest are hidden */
   private static texts(pool: PIXI.BitmapText[], layer: PIXI.Container, count: number): PIXI.BitmapText[] {
     while (pool.length < count) {
-      const text = new PIXI.BitmapText("", { fontName: FONTS.small.name, fontSize: FONTS.small.size });
+      const text = new PIXI.BitmapText({ text: "", style: { fontFamily: installedName(FONTS.small), fontSize: FONTS.small.size } });
       pool.push(text);
       layer.addChild(text);
     }
@@ -637,8 +661,9 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
    * screen so it is sharp
    */
   private put(text: PIXI.BitmapText, value: string, font: Font, x: number, middle: number, tint: number): void {
-    if (text.fontName !== font.name) text.fontName = font.name;
-    if (text.fontSize !== font.size) text.fontSize = font.size;
+    const family = installedName(font);
+    if (text.style.fontFamily !== family) text.style.fontFamily = family;
+    if (text.style.fontSize !== font.size) text.style.fontSize = font.size;
     if (text.text !== value) text.text = value;
     text.tint = tint;
     // The baseline, under the middle by half the height of the capitals
@@ -656,10 +681,9 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
     const steps = 6;
     const size = 1.5;
     for (let i = 0; i < steps; i++) {
-      graphics.beginFill(0x000000, alpha * (1 - i / steps) ** 2);
-      if (down) graphics.drawRect(x, y + i * size, length, size);
-      else graphics.drawRect(x + i * size, y, size, length);
-      graphics.endFill();
+      if (down) graphics.rect(x, y + i * size, length, size);
+      else graphics.rect(x + i * size, y, size, length);
+      graphics.fill({ color: 0x000000, alpha: alpha * (1 - i / steps) ** 2 });
     }
   }
 
@@ -667,7 +691,6 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
   private static stripes(graphics: PIXI.Graphics, x: number, y: number, colour: number): void {
     const inset = 1.5;
     const height = CELL_HEIGHT - 2 * inset;
-    graphics.lineStyle({ width: 1.25, color: colour, alpha: 0.16, cap: PIXI.LINE_CAP.BUTT });
     for (let offset = -height; offset < CELL_WIDTH; offset += 6) {
       // The line from (offset, bottom) up to the right, cut by the sides of the cell
       const from = Math.max(0, inset - offset);
@@ -675,7 +698,7 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
       if (to <= from) continue;
       graphics.moveTo(x + offset + from, y + inset + height - from).lineTo(x + offset + to, y + inset + height - to);
     }
-    graphics.lineStyle(0);
+    graphics.stroke({ width: 1.25, color: colour, alpha: 0.16, cap: "butt" });
   }
 
   /**
@@ -709,16 +732,14 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
     const triangle = [end.x, end.y, base.x - wing * uy, base.y + wing * ux, base.x + wing * uy, base.y - wing * ux];
     const width = halo ? 5 : 2;
     graphics
-      .lineStyle({ width, color: colour, alpha: 1, cap: PIXI.LINE_CAP.ROUND, join: PIXI.LINE_JOIN.ROUND })
       .moveTo(start.x, start.y)
-      .quadraticCurveTo(control.x, control.y, base.x, base.y);
-    graphics.lineStyle({ width: halo ? 3 : 0, color: colour, join: PIXI.LINE_JOIN.ROUND });
+      .quadraticCurveTo(control.x, control.y, base.x, base.y)
+      .stroke({ width, color: colour, cap: "round", join: "round" });
     graphics
-      .beginFill(colour)
-      .drawCircle(start.x, start.y, halo ? 3.5 : 2.25)
-      .drawPolygon(triangle)
-      .endFill();
-    graphics.lineStyle(0);
+      .circle(start.x, start.y, halo ? 3.5 : 2.25)
+      .poly(triangle)
+      .fill(colour);
+    if (halo) graphics.stroke({ width: 3, color: colour, join: "round" });
   }
 
   /** Draws what is visible of the model */
@@ -765,32 +786,19 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
 
     // The rows in stripes, the row and the cycle under the mouse, the current cycle and a line between the cycles
     const grid = this.grid.clear();
-    grid.beginFill(colours.background).drawRect(0, 0, width, height).endFill();
+    grid.rect(0, 0, width, height).fill(colours.background);
     for (let row = firstRow; row <= lastRow; row++) {
       const fill = hover?.row === row ? colours.hover : (diagram.firstRow + row) % 2 === 1 ? colours.stripe : -1;
-      if (fill >= 0)
-        grid
-          .beginFill(fill)
-          .drawRect(left, rowY(row), width - left, ROW)
-          .endFill();
+      if (fill >= 0) grid.rect(left, rowY(row), width - left, ROW).fill(fill);
     }
     if (hover !== null && hover.cycle >= firstColumn && hover.cycle <= lastColumn) {
-      grid
-        .beginFill(colours.hover, 0.7)
-        .drawRect(columnX(hover.cycle), TOP, COLUMN, height - TOP)
-        .endFill();
+      grid.rect(columnX(hover.cycle), TOP, COLUMN, height - TOP).fill({ color: colours.hover, alpha: 0.7 });
     }
     if (now >= firstColumn && now <= lastColumn) {
-      grid
-        .beginFill(colours.now, colours.band)
-        .drawRect(columnX(now), TOP, COLUMN, height - TOP)
-        .endFill();
+      grid.rect(columnX(now), TOP, COLUMN, height - TOP).fill({ color: colours.now, alpha: colours.band });
     }
     for (let cycle = firstColumn; cycle <= lastColumn + 1; cycle++) {
-      grid
-        .beginFill(colours.grid)
-        .drawRect(this.snap(columnX(cycle)), TOP, hair, height - TOP)
-        .endFill();
+      grid.rect(this.snap(columnX(cycle)), TOP, hair, height - TOP).fill(colours.grid);
     }
 
     // The cells: the colour of their stage or stall, with stripes in the stalls, and their label in the middle
@@ -802,11 +810,9 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
         if (label === undefined) continue;
         const { x, y } = cellAt(row, cycle);
         cells
-          .lineStyle({ width: hair, color: colours.cellText, alpha: 0.16, alignment: 0.5 })
-          .beginFill(colours.labels[label] ?? colours.labels.Aborted)
-          .drawRoundedRect(x, y, CELL_WIDTH, CELL_HEIGHT, RADIUS)
-          .endFill()
-          .lineStyle(0);
+          .roundRect(x, y, CELL_WIDTH, CELL_HEIGHT, RADIUS)
+          .fill(colours.labels[label] ?? colours.labels.Aborted)
+          .stroke({ width: hair, color: colours.cellText, alpha: 0.16 });
         if (STALLS.has(label)) PixiCycleClockDiagramComponent.stripes(cells, x, y, colours.cellText);
         labels.push([label, x, y]);
       }
@@ -864,30 +870,23 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
     if (this.selected !== null && chosen >= firstRow && chosen <= lastRow) {
       const { x, y } = cellAt(chosen, this.selected.cycle);
       outline
-        .lineStyle({ width: 5, color: colours.selected, alpha: 0.22, alignment: 0.5 })
-        .drawRoundedRect(x - 3, y - 3, CELL_WIDTH + 6, CELL_HEIGHT + 6, RADIUS + 3)
-        .lineStyle({ width: 2, color: colours.selected, alpha: 1, alignment: 0.5 })
-        .drawRoundedRect(x - 2, y - 2, CELL_WIDTH + 4, CELL_HEIGHT + 4, RADIUS + 2)
-        .lineStyle(0);
+        .roundRect(x - 3, y - 3, CELL_WIDTH + 6, CELL_HEIGHT + 6, RADIUS + 3)
+        .stroke({ width: 5, color: colours.selected, alpha: 0.22 })
+        .roundRect(x - 2, y - 2, CELL_WIDTH + 4, CELL_HEIGHT + 4, RADIUS + 2)
+        .stroke({ width: 2, color: colours.selected });
     }
     const chosenCycle = this.selected?.cycle ?? -1;
 
     // The row of the cycles: the current one in a pill, the one under the mouse and the chosen one stronger
     const top = this.top.clear();
-    top.beginFill(colours.head).drawRect(0, 0, width, TOP).endFill();
+    top.rect(0, 0, width, TOP).fill(colours.head);
     if (hover !== null && hover.cycle >= firstColumn && hover.cycle <= lastColumn) {
-      top.beginFill(colours.hover).drawRect(columnX(hover.cycle), 0, COLUMN, TOP).endFill();
+      top.rect(columnX(hover.cycle), 0, COLUMN, TOP).fill(colours.hover);
     }
     if (now >= firstColumn && now <= lastColumn) {
-      top
-        .beginFill(colours.now)
-        .drawRoundedRect(columnX(now) + 9, TOP / 2 - 10, COLUMN - 18, 20, 10)
-        .endFill();
+      top.roundRect(columnX(now) + 9, TOP / 2 - 10, COLUMN - 18, 20, 10).fill(colours.now);
     }
-    top
-      .beginFill(colours.border)
-      .drawRect(0, TOP - hair, width, hair)
-      .endFill();
+    top.rect(0, TOP - hair, width, hair).fill(colours.border);
     if (scrollY > 0) PixiCycleClockDiagramComponent.shadow(top, left, TOP, width - left, true, colours.shadow);
     const visibleCycles = Math.max(0, lastColumn - firstColumn + 1);
     const cycleTexts = PixiCycleClockDiagramComponent.texts(this.cycleTexts, this.topLabels, visibleCycles);
@@ -902,10 +901,7 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
 
     // The column of the instructions: their number and their text, as in a listing
     const side = this.side.clear();
-    side
-      .beginFill(colours.background)
-      .drawRect(0, TOP, left, height - TOP)
-      .endFill();
+    side.rect(0, TOP, left, height - TOP).fill(colours.background);
     const digits = Math.max(2, `${diagram.firstRow + diagram.rows.length}`.length);
     const numbersEnd = PADDING + textWidth("0".repeat(digits), FONTS.small);
     const textX = numbersEnd + 10;
@@ -916,12 +912,8 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
       const row = firstRow + i;
       const y = rowY(row);
       const fill = hover?.row === row ? colours.hover : (diagram.firstRow + row) % 2 === 1 ? colours.stripe : -1;
-      if (fill >= 0) side.beginFill(fill).drawRect(0, y, left, ROW).endFill();
-      if (row === chosen)
-        side
-          .beginFill(colours.selected)
-          .drawRoundedRect(0, y + 5, 3, ROW - 10, 1.5)
-          .endFill();
+      if (fill >= 0) side.rect(0, y, left, ROW).fill(fill);
+      if (row === chosen) side.roundRect(0, y + 5, 3, ROW - 10, 1.5).fill(colours.selected);
       const strong = row === chosen || row === hover?.row;
       const number = `${diagram.firstRow + row + 1}`;
       this.put(
@@ -936,20 +928,16 @@ export class PixiCycleClockDiagramComponent implements AfterViewInit, OnDestroy 
       const text = truncate(listing(diagram.rows[row], this.narrow ? 0 : 5), FONTS.text, left - textX - PADDING / 2);
       this.put(rowTexts[i], text, FONTS.text, textX, y + ROW / 2, row === chosen ? colours.selected : colours.text);
     }
-    side
-      .beginFill(colours.border)
-      .drawRect(left - hair, TOP, hair, height - TOP)
-      .endFill();
+    side.rect(left - hair, TOP, hair, height - TOP).fill(colours.border);
     if (scrollX > 0) PixiCycleClockDiagramComponent.shadow(side, left, TOP, height - TOP, false, colours.shadow);
 
     // The corner, over everything: what the column and the row are
     const corner = this.corner.clear();
-    corner.beginFill(colours.head).drawRect(0, 0, left, TOP).endFill();
+    corner.rect(0, 0, left, TOP).fill(colours.head);
     corner
-      .beginFill(colours.border)
-      .drawRect(0, TOP - hair, left, hair)
-      .drawRect(left - hair, 0, hair, TOP)
-      .endFill();
+      .rect(0, TOP - hair, left, hair)
+      .rect(left - hair, 0, hair, TOP)
+      .fill(colours.border);
     if (scrollX > 0) PixiCycleClockDiagramComponent.shadow(corner, left, 0, TOP, false, colours.shadow);
     if (scrollY > 0) PixiCycleClockDiagramComponent.shadow(corner, 0, TOP, left, true, colours.shadow);
     const [hash, instruction, cycle] = PixiCycleClockDiagramComponent.texts(this.cornerTexts, this.cornerLayer, 3);
