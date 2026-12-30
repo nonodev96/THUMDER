@@ -1,0 +1,68 @@
+name: Merge Dependabot updates
+
+# Merges the pull requests of Dependabot for npm that pass CI, when they only have minor versions and patches. The major
+# ones wait for a review, and so do the ones of the actions (this token cannot change the workflows).
+#
+# It is a workflow of its own because the token of the pull requests of Dependabot is read-only. Nothing of the pull
+# request is downloaded nor run here.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Merge minor and patch updates
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Merge
+        run: |
+          pr=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f base=dev -f head="${REPO%%/*}:$BRANCH" \
+            --jq '.[] | select(.user.login == "dependabot[bot]") | .number')
+          if [ -z "$pr" ]; then
+            echo "::notice::There is no open pull request of Dependabot in $BRANCH"
+            exit 0
+          fi
+
+          # A single commit, the one that CI tested, signed by Dependabot
+          commit=$(gh api "repos/$REPO/pulls/$pr/commits" --jq \
+            'if length == 1 and .[0].author.login == "dependabot[bot]" and .[0].commit.verification.verified
+             then .[0] | select(.sha == env.SHA) | .commit.message else empty end')
+          if [ -z "$commit" ]; then
+            echo "::notice::Pull request $pr has changed, or has commits that are not of Dependabot"
+            exit 0
+          fi
+
+          # Dependabot writes in the commit each dependency and the type of its update
+          total=$(grep -c '^- dependency-name:' <<< "$commit" || true)
+          minor=$(grep -cE '^ +update-type: version-update:semver-(minor|patch)$' <<< "$commit" || true)
+          if [ "$total" -eq 0 ] || [ "$total" -ne "$minor" ]; then
+            echo "::notice::Pull request $pr has a major version: it needs a review"
+            exit 0
+          fi
+
+          # With a conflict, Dependabot makes it again and it comes back here. The history of dev is linear: squash
+          if ! gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f sha="$SHA" -f merge_method=squash; then
+            echo "::error::Pull request $pr could not be merged"
+            exit 1
+          fi
+
+          # What this token merges starts no other workflow: the preview of dev is asked for (never production)
+          gh workflow run deploy-netlify.yaml --repo "$REPO" --ref dev -f production=false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
