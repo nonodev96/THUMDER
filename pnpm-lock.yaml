@@ -148,8 +148,8 @@ importers:
         specifier: 22.20.8
         version: 22.20.8
       electron:
-        specifier: 44.9.1
-        version: 44.9.1
+        specifier: 45.8.2
+        version: 45.8.2
       electron-builder:
         specifier: 26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.15.3)
@@ -3309,8 +3309,8 @@ packages:
     resolution: {integrity: sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==}
     engines: {node: '>=8.0.0'}
 
-  electron@44.9.1:
-    resolution: {integrity: sha512-x/tECFFDa2OFNjMObFH0EGKWrCnFZPOR1wP2iMIVt0STecGl8FmDXdaiaryY0kf8mtw9kSLP2yK8dfdaWkfDmw==}
+  electron@45.8.2:
+    resolution: {integrity: sha512-m8Nk0X0bvjDBzMiFaOAW55ZuL/Bd8E76RpWfKCLDnQSNck+pVjAVybLfSAd5ju6boPpZsetOKpTs/7/RND9mTQ==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -3884,10 +3884,6 @@ packages:
 
   https-proxy-agent@7.0.6:
     resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
-    engines: {node: '>= 14'}
-
-  https-proxy-agent@7.0.7:
-    resolution: {integrity: sha512-4dSsCwudKOIIbrSiIobseg/r+lweE7/fM6i7pfyi3XfWfESIDDy2J2hPD8WkrYpQdMSUVXoneLItp6yU0+9pLQ==}
     engines: {node: '>= 14'}
 
   icheck-bootstrap@3.0.1:
@@ -4680,8 +4676,8 @@ packages:
     resolution: {integrity: sha512-+Mc8UaAebFzgV+KpI5n7DasuuQCHA89dmwm7JXw3TV43ukfNQ9DnBH3Mdb2g/I4Fdxc26pwimBWvjIw0UAILSQ==}
     hasBin: true
 
-  needle@3.5.3:
-    resolution: {integrity: sha512-aHxQ5ehJ67ueFdonykx0KXWAK8zwcammwy0oM1saxWT0amE8bptNTQ7EqOzZ/eBUH8KaBh480MnSTIWV4EaEcw==}
+  needle@3.5.2:
+    resolution: {integrity: sha512-J/5SQ98P+1zuGyoWYQQSm2SXI18RLYAcAogphaKURQsiz3RLjfFKbNP8u2QqQXbGmhSiXL3H6MpOcAHCXFWVew==}
     engines: {node: '>= 4.4.x'}
     hasBin: true
 
@@ -9099,7 +9095,7 @@ snapshots:
       debug: 4.4.3
       fs-extra: 10.1.0
       http-proxy-agent: 7.0.2
-      https-proxy-agent: 7.0.7
+      https-proxy-agent: 7.0.6
       js-yaml: 4.3.3
       sanitize-filename: 1.6.5
       source-map-support: 0.5.21
@@ -9869,7 +9865,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@44.9.1:
+  electron@45.8.2:
     dependencies:
       '@electron-internal/extract-zip': 1.0.11
       '@electron/get': 5.1.1
@@ -10777,13 +10773,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  https-proxy-agent@7.0.7:
-    dependencies:
-      agent-base: 7.1.4
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
-
   icheck-bootstrap@3.0.1: {}
 
   iconv-lite@0.4.24:
@@ -11217,7 +11206,7 @@ snapshots:
       image-size: 0.5.4
       make-dir: 2.1.0
       mime: 1.6.0
-      needle: 3.5.3
+      needle: 3.5.2
       source-map: 0.6.1
     optional: true
 
@@ -11573,7 +11562,7 @@ snapshots:
       railroad-diagrams: 1.0.0
       randexp: 0.4.6
 
-  needle@3.5.3:
+  needle@3.5.2:
     dependencies:
       iconv-lite: 0.6.3
       sax: 1.8.1
