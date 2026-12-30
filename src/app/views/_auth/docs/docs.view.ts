@@ -174,7 +174,7 @@ export class DocsView {
     if (href.startsWith("#")) {
       event.preventDefault();
       document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView({ behavior: "smooth" });
-    } else if (href.startsWith("/auth/documentation")) {
+    } else if (href.startsWith("auth/documentation")) {
       event.preventDefault();
       void this.router.navigateByUrl(href);
     } else if (/^https?:/.test(href)) {

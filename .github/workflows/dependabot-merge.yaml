@@ -59,8 +59,10 @@ jobs:
             exit 1
           fi
 
-          # What this token merges starts no other workflow: the preview of dev is asked for (never production)
+          # What this token merges starts no other workflow: the preview of dev is asked for (never production),
+          # and the web of GitHub Pages, which is the one of dev
           gh workflow run deploy-netlify.yaml --repo "$REPO" --ref dev -f production=false
+          gh workflow run deploy-pages.yaml --repo "$REPO" --ref dev
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

@@ -157,6 +157,7 @@ conventional commits and creates the tag, and then with `git push --follow-tags`
 | `ci.yaml`             | each push to `dev` and `master` and each PR | lint, build, unit tests, Firestore rules, e2e (Chromium, WebKit and the desktop application) and the build of the Android and iOS applications |
 | `deploy-netlify.yaml` | `v*` tag or by hand (*Run workflow*)      | unit tests, build, attestations and SBOM of the web, and production deploy on Netlify                     |
 |                       | each PR and each push to `dev`            | preview at `https://pr-<number>--<site>.netlify.app` and `https://dev--<site>.netlify.app`                |
+| `deploy-pages.yaml`   | each push to `dev` or by hand             | the web of `dev` in GitHub Pages, at `https://nonodev96.github.io/<repository>/`                          |
 | `create-release.yaml` | `v*` tag                                  | a draft release with the executables of Linux, Windows and macOS (and the Android AAB and APK, if its key is there), the `latest*.yml` files, the notes of the CHANGELOG, the SBOM and the attestations of each executable |
 
 The actions of the workflows are pinned by their commit (a tag can move; a commit cannot), and Dependabot proposes their new
@@ -218,6 +219,10 @@ Deploying on Netlify needs two secrets of the repository:
 With the optional secret `ANGULAR_ENVIROTMENT_PRODUCTION` (the file `src/environments/environment.production.ts` in base64),
 the web carries the Firebase keys; without it, it is built in local mode. PRs from forks and from Dependabot have no access to
 the secrets and are not deployed.
+
+In GitHub Pages (*Settings → Pages → Source: GitHub Actions*) the web is in a folder with the name of the repository, with the
+same upper and lower case letters, and it is built with `--base-href /<repository>/`. To sign in there, `nonodev96.github.io` has
+to be one of the authorised domains of Firebase (*Authentication → Settings → Authorized domains*).
 
 The desktop window (`src-electron/`) is the one of a system application:
 
