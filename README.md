@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://thumder.netlify.app"><strong>Abrir en el navegador</strong></a> |
+  <a href="https://nonodev96.github.io/THUMDER/"><strong>Abrir en el navegador</strong></a> |
   <a href="https://github.com/nonodev96/THUMDER/releases">Descargar la aplicación de escritorio</a> |
-  <a href="https://thumder.netlify.app/auth/documentation">Documentación</a>
+  <a href="https://nonodev96.github.io/THUMDER/auth/documentation">Documentación</a>
 </p>
 
 <!-- github-only -->
@@ -84,7 +84,7 @@ pantalla de inicio.
 
 ## Empieza en un minuto
 
-1. Abre <https://thumder.netlify.app>. En el móvil, el menú del navegador ofrece «Añadir a la pantalla de inicio».
+1. Abre <https://nonodev96.github.io/THUMDER/>. En el móvil, el menú del navegador ofrece «Añadir a la pantalla de inicio».
 2. En **Gestor de ficheros → ejemplos**, abre por ejemplo `19-riesgos.s`.
 3. Pulsa **Cargar** (<kbd>Ctrl</kbd>+<kbd>F9</kbd>) y avanza con **Paso** (<kbd>F8</kbd>), mirando el **Pipeline** y el **Diagrama de ciclos**.
 
