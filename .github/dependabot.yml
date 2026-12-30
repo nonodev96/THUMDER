@@ -1,12 +1,54 @@
-# Dependabot. The actions of the workflows are pinned by their commit (a tag can be moved, a commit cannot): each week
-# Dependabot proposes their new versions, with their commit and the version in the comment, in a single pull request.
-# The security updates of the npm packages are configured in the settings of the repository.
+# Dependabot, each week and in few pull requests. The ones of npm with only minor versions and patches merge themselves
+# when CI passes (.github/workflows/dependabot-merge.yaml); the major ones and the ones of the actions wait for a review.
+# The security updates do not wait for the day nor for the cooldown.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    # Three days: the versions with malicious code are usually withdrawn before
+    cooldown:
+      default-days: 3
+    ignore:
+      # Angular changes of major version by hand (ng update), and with it the packages that need a version of it
+      - dependency-name: "@angular*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: ngx-markdown
+        update-types: ["version-update:semver-major"]
+      - dependency-name: marked # ngx-markdown
+        update-types: ["version-update:semver-major"]
+      - dependency-name: firebase # @angular/fire
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@firebase/rules-unit-testing" # firebase
+        update-types: ["version-update:semver-major"]
+      # The limits of Angular 20: npm view @angular/compiler-cli peerDependencies.typescript, and @angular/core zone.js
+      - dependency-name: typescript
+        versions: [">=6"]
+      - dependency-name: zone.js
+        versions: [">=0.16"]
+      # The version of Node of the workflows
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # The packages of Angular need the same version
+      angular:
+        patterns: ["@angular*", ngx-markdown, typescript, zone.js]
+      minor:
+        update-types: [minor, patch]
+        exclude-patterns: ["@angular*", ngx-markdown, typescript, zone.js]
+    commit-message:
+      prefix: build
+
+  # The actions of the workflows are pinned by their commit (a tag can be moved, a commit cannot): Dependabot proposes
+  # their new versions, with their commit and the version in the comment, in a single pull request.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]

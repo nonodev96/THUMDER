@@ -163,7 +163,8 @@ convencionales y crea la etiqueta, y luego con `git push --follow-tags`. Los flu
 | `create-release.yaml` | etiqueta `v*`                             | un borrador de versión con los ejecutables de Linux, Windows y macOS (y el AAB y el APK de Android, si está su clave), los `latest*.yml`, las notas del CHANGELOG, el SBOM y las atestaciones de cada ejecutable |
 
 Las acciones de los flujos están fijadas por su commit (una etiqueta se puede mover; un commit, no), y Dependabot propone cada
-semana sus versiones nuevas (`.github/dependabot.yml`).
+semana sus versiones nuevas y las de los paquetes de npm (`.github/dependabot.yml`). Las PR de npm que solo traen versiones
+menores o parches se fusionan solas en `dev` cuando pasan `ci.yaml` (`dependabot-merge.yaml`); las demás esperan una revisión.
 
 ### Verificar las descargas
 

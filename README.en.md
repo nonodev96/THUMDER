@@ -160,7 +160,8 @@ conventional commits and creates the tag, and then with `git push --follow-tags`
 | `create-release.yaml` | `v*` tag                                  | a draft release with the executables of Linux, Windows and macOS (and the Android AAB and APK, if its key is there), the `latest*.yml` files, the notes of the CHANGELOG, the SBOM and the attestations of each executable |
 
 The actions of the workflows are pinned by their commit (a tag can move; a commit cannot), and Dependabot proposes their new
-versions every week (`.github/dependabot.yml`).
+versions and the ones of the npm packages every week (`.github/dependabot.yml`). The npm pull requests with only minor versions
+and patches merge themselves into `dev` when they pass `ci.yaml` (`dependabot-merge.yaml`); the others wait for a review.
 
 ### Verify the downloads
 
