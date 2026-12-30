@@ -54,8 +54,8 @@ importers:
         specifier: 20.3.34
         version: 20.3.34(@angular/common@20.3.34(@angular/core@20.3.34(@angular/compiler@20.3.34)(rxjs@7.8.1)(zone.js@0.15.1))(rxjs@7.8.1))(@angular/core@20.3.34(@angular/compiler@20.3.34)(rxjs@7.8.1)(zone.js@0.15.1))(@angular/platform-browser@20.3.34(@angular/animations@20.3.34(@angular/core@20.3.34(@angular/compiler@20.3.34)(rxjs@7.8.1)(zone.js@0.15.1)))(@angular/common@20.3.34(@angular/core@20.3.34(@angular/compiler@20.3.34)(rxjs@7.8.1)(zone.js@0.15.1))(rxjs@7.8.1))(@angular/core@20.3.34(@angular/compiler@20.3.34)(rxjs@7.8.1)(zone.js@0.15.1)))(rxjs@7.8.1)
       '@capacitor-firebase/authentication':
-        specifier: 8.5.2
-        version: 8.5.2(@capacitor/core@8.5.3)(firebase@11.10.0)
+        specifier: 9.0.0
+        version: 9.0.0(@capacitor/core@8.5.3)(firebase@11.10.0)
       '@capacitor/android':
         specifier: 8.5.3
         version: 8.5.3(@capacitor/core@8.5.3)
@@ -562,11 +562,11 @@ packages:
     resolution: {integrity: sha512-W0doWyFTlTqNUJffTNHIO7BP4e8rEDDGCvmjJOcFMl4yQH31PQ1O+01wxKwm+FEcb1ToUdtW14F4ffycrpV2kg==}
     hasBin: true
 
-  '@capacitor-firebase/authentication@8.5.2':
-    resolution: {integrity: sha512-URpL6nxrCS9E/3OfpJDUJx5Kxbhi1KqnzY5bvpt1B3va48o7aaksz7RTggjNGW5J4EsG+Q5U2vSZ/ycJkcODQw==}
+  '@capacitor-firebase/authentication@9.0.0':
+    resolution: {integrity: sha512-ZRyoT5jZoLk3Ks24aTxf3+LYdZQRywZWTN9tVCXyUuog4BxkwwJRRlO+BZYhLSa1o687VhYmzUFEBfQ66NCxIg==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
-      firebase: ^12.6.0
+      '@capacitor/core': '>=9.0.0'
+      firebase: ^13.4.0
     peerDependenciesMeta:
       firebase:
         optional: true
@@ -6781,7 +6781,7 @@ snapshots:
     dependencies:
       css-tree: 3.2.1
 
-  '@capacitor-firebase/authentication@8.5.2(@capacitor/core@8.5.3)(firebase@11.10.0)':
+  '@capacitor-firebase/authentication@9.0.0(@capacitor/core@8.5.3)(firebase@11.10.0)':
     dependencies:
       '@capacitor/core': 8.5.3
     optionalDependencies:

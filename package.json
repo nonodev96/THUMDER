@@ -68,7 +68,7 @@
     "@angular/forms": "20.3.34",
     "@angular/platform-browser": "20.3.34",
     "@angular/router": "20.3.34",
-    "@capacitor-firebase/authentication": "8.5.2",
+    "@capacitor-firebase/authentication": "9.0.0",
     "@capacitor/android": "8.5.3",
     "@capacitor/app": "8.1.2",
     "@capacitor/browser": "8.0.6",
