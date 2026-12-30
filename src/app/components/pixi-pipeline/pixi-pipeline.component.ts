@@ -43,6 +43,7 @@ export class PixiPipelineComponent implements AfterViewInit, OnDestroy {
   private readonly idCanvas: string = "pixi-pipeline";
   private resizeObserver?: ResizeObserver;
   private readonly drawn = signal(false);
+  private destroyed = false;
   /** The zoom of the user (buttons of the card, Ctrl + wheel and the pinch of a touchpad), over the scale that fits */
   public zoom = 1;
   /** The frame of the animation that is coming (0: none) */
@@ -154,11 +155,14 @@ export class PixiPipelineComponent implements AfterViewInit, OnDestroy {
     return progress;
   }
 
-  ngAfterViewInit(): void {
+  async ngAfterViewInit(): Promise<void> {
     const canvas = document.createElement("canvas");
     canvas.id = this.idCanvas;
     canvas.style.display = "block";
-    this.pApp = new PIXI.Application({
+    this.pixiContainer.nativeElement.appendChild(canvas);
+    this.pApp = new PIXI.Application();
+    await this.pApp.init({
+      preference: "webgl",
       width: 1200,
       height: 600,
       backgroundColor: this.background(),
@@ -168,14 +172,18 @@ export class PixiPipelineComponent implements AfterViewInit, OnDestroy {
       autoDensity: true,
       // Drawn only when something changes (and on each frame while the instructions move)
       autoStart: false,
-      view: canvas,
+      canvas,
     });
+    // The view closed meanwhile
+    if (this.destroyed) {
+      this.destroyApp();
+      return;
+    }
     // The events of PixiJS are not used here: they make the canvas `touch-action: none` and cancel the touches, so a
     // finger could not scroll the drawing sideways (nor the page up and down)
     this.pApp.renderer.events.autoPreventDefault = false;
     canvas.style.touchAction = "pan-x pan-y pinch-zoom";
-    this.pApp.stage.addChild(this.pipeline.draw() as PIXI.DisplayObject);
-    this.pixiContainer.nativeElement.appendChild(this.pApp.view as unknown as Node);
+    this.pApp.stage.addChild(this.pipeline.draw());
     canvas.addEventListener("wheel", this.onWheel, { passive: false });
     canvas.addEventListener("pointerdown", this.onPointerDown);
     canvas.addEventListener("pointermove", this.onPointerMove);
@@ -192,8 +200,15 @@ export class PixiPipelineComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     cancelAnimationFrame(this.frame);
     this.resizeObserver?.disconnect();
-    this.pApp.stage.destroy({ children: true });
-    this.pApp.destroy();
+    this.destroyed = true;
+    // Still starting: it is destroyed when it finishes (ngAfterViewInit)
+    if (this.drawn()) this.destroyApp();
+    this.drawn.set(false);
+  }
+
+  private destroyApp(): void {
+    this.pApp.destroy(false, { children: true });
+    if (!this.pipeline.destroyed) this.pipeline.destroy({ children: true });
   }
 
   public zoomBy(factor: number): void {
@@ -251,7 +266,7 @@ export class PixiPipelineComponent implements AfterViewInit, OnDestroy {
   private resizeCanvas(): void {
     const available = this.host.nativeElement.clientWidth;
     // A collapsed card or a hidden window
-    if (available === 0) return;
+    if (available === 0 || !this.drawn()) return;
     this.pipeline.scale.set(1);
     const bounds = this.pipeline.getLocalBounds();
     const contentWidth = Math.max(bounds.x + bounds.width + MARGIN, 1);
