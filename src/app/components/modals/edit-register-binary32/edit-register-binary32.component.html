@@ -7,9 +7,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="editRegisterModalLabel">{{ 'MACHINE.EDIT_REGISTER' | translate }}</h5>
-        <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
       </div>
 
       <div class="modal-body edit-body">
@@ -30,7 +28,7 @@
         <!-- The register: a list on phones, a grid with the value of each one on wider screens -->
         <div class="edit-section">
           <label class="edit-label" for="editRegisterSelect" id="editRegisterListLabel">{{ 'MACHINE.REGISTER' | translate }}</label>
-          <select class="custom-select d-sm-none" id="editRegisterSelect" (change)="selectRegister($any($event.target).value)">
+          <select class="form-select d-sm-none" id="editRegisterSelect" (change)="selectRegister($any($event.target).value)">
             @for (item of registers(); track item.id) {
               <option [value]="item.id" [selected]="item.id === register()">{{ item.name }}: 0x{{ item.hex }}{{ item.editable ? '' : ' (' + ('EDIT_REGISTER.READ_ONLY' | translate) + ')' }}</option>
             }
@@ -44,7 +42,7 @@
                 <span class="register-chip-name">
                   {{ item.name }}
                   @if (!item.editable) {
-                    <i class="fas fa-lock" aria-hidden="true"></i><span class="sr-only">({{ 'EDIT_REGISTER.READ_ONLY' | translate }})</span>
+                    <i class="fas fa-lock" aria-hidden="true"></i><span class="visually-hidden">({{ 'EDIT_REGISTER.READ_ONLY' | translate }})</span>
                   }
                 </span>
                 <span class="register-chip-value">{{ item.hex }}</span>
@@ -106,11 +104,11 @@
             <!-- The new value, written in each way -->
             <div class="edit-inputs">
               @for (field of fields(); track field) {
-                <div class="form-group">
+                <div class="mb-3">
                   <label [for]="'editRegister-' + field">{{ ('EDIT_VALUE.FIELD_' + field.toUpperCase()) | translate }}</label>
                   <div class="input-group">
                     @if (field === 'hex') {
-                      <div class="input-group-prepend"><span class="input-group-text">0x</span></div>
+                      <span class="input-group-text">0x</span>
                     }
                     <input type="text" class="form-control" [id]="'editRegister-' + field" [class.text-monospace]="field !== 'float'"
                       [class.is-invalid]="isInvalid(field)" [value]="text(field)" autocomplete="off" spellcheck="false"

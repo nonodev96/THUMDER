@@ -6,10 +6,16 @@ import { filter } from "rxjs/operators";
 /**
  * The left sidebar of the layout, with the CSS classes of AdminLTE on the `body` (what its PushMenu plugin did with
  * jQuery). Up to this width the sidebar slides over the content: it starts closed and closes again after each navigation
- * and when the dark layer next to it is touched (`#sidebar-overlay`). Wider, it stays next to the content, whole or only
+ * and when the dark layer next to it is touched (`.sidebar-overlay`). Wider, it stays next to the content, whole or only
  * with its icons (`sidebar-mini`).
  */
-export const SIDEBAR_OVERLAY_MAX_WIDTH = 992;
+export const SIDEBAR_OVERLAY_MAX_WIDTH = 991;
+
+/**
+ * The classes of the body of every layout: the header and the footer stay on the screen while the page scrolls, and the
+ * sidebar folds to its icons from the width `lg` of Bootstrap. `app-loaded`: AdminLTE animates only with it
+ */
+export const LAYOUT_CLASSES = ["app-loaded", "sidebar-mini", "sidebar-expand-lg", "fixed-header", "fixed-footer"];
 
 /** The classes of the body that hold the state of the sidebar */
 export const SIDEBAR_STATE_CLASSES = ["sidebar-open", "sidebar-collapse", "sidebar-closed"];

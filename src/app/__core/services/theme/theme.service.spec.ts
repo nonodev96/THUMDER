@@ -11,18 +11,18 @@ describe("ThemeService", () => {
     TestBed.resetTestingModule();
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("style");
-    document.body.classList.remove("dark-mode");
+    document.documentElement.removeAttribute("data-bs-theme");
   });
 
   it("puts the theme on the page as soon as it is chosen: the variables, AdminLTE and the browser", () => {
     const theme = TestBed.inject(ThemeService);
     theme.set("dark");
     expect(document.documentElement.dataset["theme"]).toBe("dark");
-    expect(document.body.classList).toContain("dark-mode");
+    expect(document.documentElement.dataset["bsTheme"]).toBe("dark");
     expect(document.documentElement.style.colorScheme).toBe("dark");
     theme.set("light");
     expect(document.documentElement.dataset["theme"]).toBe("light");
-    expect(document.body.classList).not.toContain("dark-mode");
+    expect(document.documentElement.dataset["bsTheme"]).toBe("light");
     expect(localStorage.getItem("theme")).toBe("light");
   });
 
@@ -66,7 +66,7 @@ describe("ThemeService in the desktop application", () => {
     TestBed.resetTestingModule();
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("style");
-    document.body.classList.remove("dark-mode");
+    document.documentElement.removeAttribute("data-bs-theme");
   });
 
   it("follows the desktop as the main process sees it, not prefers-color-scheme, and changes with it", () => {

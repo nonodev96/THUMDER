@@ -3,7 +3,7 @@
 // :root[data-theme="dark"] (ThemeService). The canvases (PixiJS), the exports and the datapath read the same variables.
 //
 // This file is loaded after Bootstrap and AdminLTE (angular.json): its rules start with `:root body`, which wins over
-// theirs, also over the `.dark-mode` ones of AdminLTE. Text on its background keeps 4.5:1 (WCAG AA, A11Y-04).
+// theirs, also over the ones of their dark theme. Text on its background keeps 4.5:1 (WCAG AA, A11Y-04).
 
 :root {
   // The brand: indigo. `primary` is the background of the buttons (white text on it), `primary-text` the links and the
@@ -170,6 +170,19 @@
 
 // ─── Bootstrap and AdminLTE with these colours ───────────────────────────────────────────────────────────────────────
 
+:root {
+  --bs-body-bg: var(--thumder-bg);
+  --bs-body-color: var(--thumder-text);
+  --bs-secondary-color: var(--thumder-muted);
+  --bs-secondary-bg: var(--thumder-surface-hover);
+  --bs-tertiary-bg: var(--thumder-surface-2);
+  --bs-border-color: var(--thumder-border);
+  --bs-primary: var(--thumder-primary);
+  --bs-link-color: var(--thumder-primary-text);
+  --bs-link-hover-color: var(--thumder-primary-hover);
+  --bs-code-color: var(--thumder-code);
+}
+
 :root body {
   background-color: var(--thumder-bg);
   color: var(--thumder-text);
@@ -179,13 +192,13 @@
     color: var(--thumder-on-primary);
   }
 
-  .content-wrapper {
+  .app-main {
     background-color: var(--thumder-bg);
     color: var(--thumder-text);
   }
 
-  .content-header h1,
-  .content-header .m-0,
+  .app-content-header h1,
+  .app-content-header .m-0,
   .text-dark {
     color: var(--thumder-text) !important;
   }
@@ -199,7 +212,7 @@
     }
   }
 
-  &.dark-mode a:not(.btn):hover {
+  @at-root :root[data-theme="dark"] body a:not(.btn):hover {
     color: var(--thumder-text);
   }
 
@@ -262,7 +275,7 @@
   }
 
   // ── The navbar ──
-  .main-header {
+  .app-header {
     background-color: var(--thumder-surface);
     border-bottom: 1px solid var(--thumder-border);
     box-shadow: var(--thumder-shadow);
@@ -278,33 +291,23 @@
     }
   }
 
-  .navbar-light .navbar-nav .nav-link,
-  .navbar-light .navbar-nav .btn-link,
-  .main-header .btn:not([class*="btn-"]) {
+  .app-header .btn:not([class*="btn-"]) {
     color: var(--thumder-text-2);
   }
 
   // The controls of the simulation have their colours in their component (SimulationControlsComponent)
 
   // ── The sidebar ──
-  .main-sidebar,
-  [class*="sidebar-dark-"] {
+  .app-sidebar {
     background-color: var(--thumder-sidebar-bg);
-  }
 
-  &.layout-navbar-fixed .wrapper .sidebar-dark-primary .brand-link:not([class*="navbar"]),
-  .main-sidebar .brand-link {
-    background-color: var(--thumder-sidebar-bg);
-  }
-
-  [class*="sidebar-dark"] {
-    .brand-link {
-      color: var(--thumder-sidebar-hover-text);
+    .sidebar-brand {
       border-bottom-color: var(--thumder-sidebar-border);
+    }
 
-      &:hover {
-        color: var(--thumder-sidebar-hover-text);
-      }
+    .brand-link,
+    .brand-link:hover {
+      color: var(--thumder-sidebar-hover-text);
     }
 
     .user-panel {
@@ -322,24 +325,23 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-  }
 
-  [class*="sidebar-dark-"] .nav-sidebar > .nav-item > .nav-link {
-    color: var(--thumder-sidebar-text);
-    border-radius: var(--thumder-radius);
+    .sidebar-menu > .nav-item > .nav-link {
+      color: var(--thumder-sidebar-text);
+      border-radius: var(--thumder-radius);
 
-    &:hover,
-    &:focus {
-      background-color: var(--thumder-sidebar-hover-bg);
-      color: var(--thumder-sidebar-hover-text);
+      &:hover,
+      &:focus {
+        background-color: var(--thumder-sidebar-hover-bg);
+        color: var(--thumder-sidebar-hover-text);
+      }
+
+      &.active {
+        background-color: var(--thumder-sidebar-active-bg);
+        color: var(--thumder-sidebar-active-text);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
     }
-  }
-
-  .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
-  .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active {
-    background-color: var(--thumder-sidebar-active-bg);
-    color: var(--thumder-sidebar-active-text);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
 
   // ── Cards ──
@@ -409,7 +411,7 @@
   .btn:focus,
   .btn.focus,
   .form-control:focus,
-  .custom-select:focus {
+  .form-select:focus {
     box-shadow: var(--thumder-focus-ring);
   }
 
@@ -479,8 +481,8 @@
   }
 
   .btn-light,
-  &.dark-mode .btn-light:disabled,
-  &.dark-mode .btn-light.disabled {
+  .btn-light:disabled,
+  .btn-light.disabled {
     background-color: var(--thumder-surface-2);
     border-color: var(--thumder-border);
     color: var(--thumder-text);
@@ -539,7 +541,7 @@
     }
   }
 
-  &.dark-mode .btn-link:hover {
+  @at-root :root[data-theme="dark"] body .btn-link:hover {
     color: var(--thumder-text);
   }
 
@@ -556,9 +558,7 @@
 
   // ── Forms ──
   .form-control,
-  .custom-select,
-  &.dark-mode .form-control:not(.form-control-navbar):not(.form-control-sidebar),
-  &.dark-mode .custom-select {
+  .form-select {
     background-color: var(--thumder-surface);
     border-color: var(--thumder-border-strong);
     color: var(--thumder-text);
@@ -577,17 +577,41 @@
     }
   }
 
-  .input-group-text,
-  &.dark-mode .input-group-text {
+  .input-group-text {
     background-color: var(--thumder-surface-2);
     border-color: var(--thumder-border-strong);
     color: var(--thumder-text-2);
   }
 
   .form-check-input,
-  .custom-control-input,
+  .form-check-input,
   input[type="range"] {
     accent-color: var(--thumder-primary);
+  }
+
+  .form-check-input {
+    background-color: var(--thumder-surface);
+    border-color: var(--thumder-text-muted);
+
+    &:focus {
+      border-color: var(--thumder-primary);
+      box-shadow: var(--thumder-focus-ring);
+    }
+
+    &:checked {
+      background-color: var(--thumder-primary);
+      border-color: var(--thumder-primary);
+    }
+  }
+
+  .form-range {
+    &::-webkit-slider-thumb {
+      background-color: var(--thumder-primary);
+    }
+
+    &::-moz-range-thumb {
+      background-color: var(--thumder-primary);
+    }
   }
 
   // ── Tables ──
@@ -668,7 +692,7 @@
     border-color: var(--thumder-border);
   }
 
-  .close {
+  .btn-close {
     color: var(--thumder-text);
     text-shadow: none;
   }
@@ -720,22 +744,42 @@
 
   .breadcrumb-item,
   .breadcrumb-item.active,
-  .breadcrumb-item + .breadcrumb-item::before,
-  &.dark-mode .breadcrumb-item + .breadcrumb-item::before {
+  .breadcrumb-item + .breadcrumb-item::before {
     color: var(--thumder-muted);
   }
 
-  .badge-primary {
-    background-color: var(--thumder-primary);
-    color: var(--thumder-on-primary);
+  // The badges (Bootstrap writes their colours with !important)
+  .text-bg-primary {
+    background-color: var(--thumder-primary) !important;
+    color: var(--thumder-on-primary) !important;
   }
 
-  .badge-secondary {
-    background-color: var(--thumder-surface-hover);
-    color: var(--thumder-text);
+  .text-bg-secondary {
+    background-color: var(--thumder-surface-hover) !important;
+    color: var(--thumder-text) !important;
   }
 
-  .main-footer {
+  .text-bg-success {
+    background-color: var(--thumder-success-bg) !important;
+    color: #fff !important;
+  }
+
+  .text-bg-danger {
+    background-color: var(--thumder-danger-bg) !important;
+    color: #fff !important;
+  }
+
+  .text-bg-warning {
+    background-color: var(--thumder-warning-bg) !important;
+    color: var(--thumder-on-warning) !important;
+  }
+
+  .text-bg-info {
+    background-color: var(--thumder-info-bg) !important;
+    color: #fff !important;
+  }
+
+  .app-footer {
     background-color: var(--thumder-surface);
     border-top-color: var(--thumder-border);
     color: var(--thumder-muted);

@@ -151,8 +151,8 @@ test("@movil el código y la memoria ponen primero lo que se lee, y la memoria e
   await expect(headers.nth(2)).toHaveText("Etapa");
   await expect(headers.nth(3)).toHaveText("Descripción");
 
-  await page.locator(".main-header button:has(.fa-bars)").tap();
-  await page.locator(".main-sidebar a", { hasText: "Memoria" }).first().tap();
+  await page.locator(".app-header button:has(.fa-bars)").tap();
+  await page.locator(".app-sidebar a", { hasText: "Memoria" }).first().tap();
   await expect(page.locator("#memoryTypeSelect")).toBeVisible();
   await page.locator("#memoryTypeSelect").selectOption("Float");
   const memory = page.locator("#Memory-card [role=columnheader]");

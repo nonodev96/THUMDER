@@ -15,7 +15,7 @@ import { TranslatePipe } from "@ngx-translate/core";
     <section class="problems-panel" aria-labelledby="problemsTitle">
       <h4 class="h6" id="problemsTitle">
         {{ 'PROBLEMS.TITLE' | translate }}
-        @if (loaded()) { <span class="badge" [class.badge-danger]="errorCount() > 0" [class.badge-success]="problems().length === 0" [class.badge-warning]="errorCount() === 0 && problems().length > 0">{{ problems().length }}</span> }
+        @if (loaded()) { <span class="badge" [class.text-bg-danger]="errorCount() > 0" [class.text-bg-success]="problems().length === 0" [class.text-bg-warning]="errorCount() === 0 && problems().length > 0">{{ problems().length }}</span> }
       </h4>
       @if (!loaded()) {
         <p class="text-muted small mb-0">{{ 'PROBLEMS.NOT_LOADED' | translate }}</p>
@@ -28,10 +28,10 @@ import { TranslatePipe } from "@ngx-translate/core";
         <ul class="list-unstyled mb-0 problems-list">
           @for (problem of problems(); track $index) {
             <li>
-              <button type="button" class="btn btn-link btn-sm text-left p-0" (click)="goToLine.emit(problem.line)">
+              <button type="button" class="btn btn-link btn-sm text-start p-0" (click)="goToLine.emit(problem.line)">
                 <i class="fas fa-fw" [class.fa-times-circle]="problem.severity === error" [class.text-danger]="problem.severity === error"
                   [class.fa-exclamation-triangle]="problem.severity !== error" [class.text-warning]="problem.severity !== error" aria-hidden="true"></i>
-                <span class="sr-only">{{ (problem.severity === error ? 'PROBLEMS.ERROR' : 'PROBLEMS.WARNING') | translate }}</span>
+                <span class="visually-hidden">{{ (problem.severity === error ? 'PROBLEMS.ERROR' : 'PROBLEMS.WARNING') | translate }}</span>
                 {{ 'PROBLEMS.LINE' | translate: { line: problem.line } }}: {{ problem.message }}
               </button>
             </li>

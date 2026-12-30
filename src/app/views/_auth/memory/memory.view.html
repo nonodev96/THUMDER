@@ -32,7 +32,7 @@
     <!-- Phones: a list (the buttons would take three lines) -->
     <div class="memory-types-select d-sm-none">
       <label class="memory-types-label mb-0" for="memoryTypeSelect">{{ 'MACHINE.SHOW_AS' | translate }}</label>
-      <select class="custom-select custom-select-sm" id="memoryTypeSelect" [value]="typeDataSelected"
+      <select class="form-select form-select-sm" id="memoryTypeSelect" [value]="typeDataSelected"
         (change)="changeTypeDataInTable($any($event.target).value)">
         @for (type of dataTypes; track type.key) {
           <option [value]="type.key" [selected]="typeDataSelected === type.key">{{ type.label | translate }}</option>

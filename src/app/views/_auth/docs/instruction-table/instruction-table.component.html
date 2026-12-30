@@ -12,7 +12,7 @@
 
     <div class="itable-toolbar">
       <div class="itable-search">
-        <label class="sr-only" for="itableSearch">{{ 'DOCS.ITABLE.SEARCH' | translate }}</label>
+        <label class="visually-hidden" for="itableSearch">{{ 'DOCS.ITABLE.SEARCH' | translate }}</label>
         <i class="fas fa-search itable-search-icon" aria-hidden="true"></i>
         <input type="search" class="form-control" id="itableSearch" autocomplete="off" spellcheck="false" enterkeyhint="search"
           [placeholder]="'DOCS.ITABLE.SEARCH_PLACEHOLDER' | translate" [value]="query()" (input)="query.set($any($event.target).value)">
@@ -111,7 +111,7 @@
                     <span class="itable-matrix-axes" aria-hidden="true">
                       <span>↓ {{ matrix.id === 'opcode' ? '31–29' : '5–3' }}</span><span>→ {{ matrix.id === 'opcode' ? '28–26' : '2–0' }}</span>
                     </span>
-                    <span class="sr-only">{{ (matrix.id === 'opcode' ? 'DOCS.ITABLE.MAP_CORNER_OPCODE' : 'DOCS.ITABLE.MAP_CORNER_FUNC') | translate }}</span>
+                    <span class="visually-hidden">{{ (matrix.id === 'opcode' ? 'DOCS.ITABLE.MAP_CORNER_OPCODE' : 'DOCS.ITABLE.MAP_CORNER_FUNC') | translate }}</span>
                   </th>
                   @for (column of bits; track column) { <th scope="col">{{ column }}</th> }
                 </tr>
@@ -133,10 +133,10 @@
                           <a class="itable-cell itable-cell--opens" [href]="'#itableMap-' + cell.opens">
                             <span class="itable-cell-name">{{ cell.opens === 'R' ? 'SPECIAL' : 'FPARITH' }}</span>
                             <span class="itable-cell-code">{{ hex2(cell.code) }} ↓ {{ cell.opens }}</span>
-                            <span class="sr-only">: {{ 'DOCS.ITABLE.MAP_OPENS_' + cell.opens | translate }}</span>
+                            <span class="visually-hidden">: {{ 'DOCS.ITABLE.MAP_OPENS_' + cell.opens | translate }}</span>
                           </a>
                         } @else {
-                          <span class="itable-cell itable-cell--free"><span aria-hidden="true">–</span><span class="sr-only">{{ 'DOCS.ITABLE.FREE' | translate }}</span></span>
+                          <span class="itable-cell itable-cell--free"><span aria-hidden="true">–</span><span class="visually-hidden">{{ 'DOCS.ITABLE.FREE' | translate }}</span></span>
                         }
                       </td>
                     }
@@ -176,7 +176,7 @@
     </dl>
 
     <p class="itable-formula">
-      <span class="sr-only">{{ 'DOCS.ITABLE.FORMULA' | translate }}: </span>
+      <span class="visually-hidden">{{ 'DOCS.ITABLE.FORMULA' | translate }}: </span>
       @for (part of formula(entry.description.summary); track $index) { @if ($index) { <span class="itable-arrow">←</span> }{{ part }} }
     </p>
     <p class="itable-text">{{ entry.description.text }}</p>

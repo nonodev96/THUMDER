@@ -15,7 +15,7 @@
         }
         <form (ngSubmit)="check(exercise)">
           @for (question of exercise.questions; track question.id) {
-            <div class="form-group mb-2">
+            <div class="mb-3 mb-2">
               <label [for]="'answer-' + question.id">{{ text(question.text) }}</label>
               <div class="d-flex align-items-center">
                 <input type="text" inputmode="numeric" class="form-control form-control-sm w-auto" [id]="'answer-' + question.id" [name]="question.id"
@@ -23,17 +23,17 @@
                   [class.is-valid]="progress()[exercise.id]?.checked && isRight(exercise, question.id)"
                   [class.is-invalid]="progress()[exercise.id]?.checked && !isRight(exercise, question.id)">
                 @if (progress()[exercise.id]?.checked) {
-                  <span class="ml-2 small" [class.text-success]="isRight(exercise, question.id)" [class.text-danger]="!isRight(exercise, question.id)">
+                  <span class="ms-2 small" [class.text-success]="isRight(exercise, question.id)" [class.text-danger]="!isRight(exercise, question.id)">
                     {{ (isRight(exercise, question.id) ? 'EXERCISES.RIGHT' : 'EXERCISES.WRONG') | translate }}
                   </span>
                 }
                 @if (showSolutions() && canCheck()) {
-                  <span class="ml-2 small text-muted">{{ 'EXERCISES.SOLUTION' | translate: { value: expected(exercise, question.id) } }}</span>
+                  <span class="ms-2 small text-muted">{{ 'EXERCISES.SOLUTION' | translate: { value: expected(exercise, question.id) } }}</span>
                 }
               </div>
             </div>
           }
-          <button type="submit" class="btn btn-sm btn-primary mr-2" id="exerciseCheck" [disabled]="!canCheck()">{{ 'EXERCISES.CHECK' | translate }}</button>
+          <button type="submit" class="btn btn-sm btn-primary me-2" id="exerciseCheck" [disabled]="!canCheck()">{{ 'EXERCISES.CHECK' | translate }}</button>
           <button type="button" class="btn btn-sm btn-outline-secondary" id="exerciseSolutions" [disabled]="!canCheck()" (click)="showSolutions.set(!showSolutions())">
             {{ (showSolutions() ? 'EXERCISES.HIDE_SOLUTIONS' : 'EXERCISES.SHOW_SOLUTIONS') | translate }}
           </button>
@@ -57,7 +57,7 @@
                 <div class="card-body">
                   <h3 class="h6">
                     {{ text(exercise.title) }}
-                    @if (exercise.config.architecture === 'superdlx') { <span class="badge badge-primary ml-1">SuperDLX</span> }
+                    @if (exercise.config.architecture === 'superdlx') { <span class="badge text-bg-primary ms-1">SuperDLX</span> }
                   </h3>
                   <p class="small mb-2">{{ text(exercise.statement) }}</p>
                   <p class="small text-muted mb-2">{{ 'EXERCISES.QUESTIONS' | translate: { count: exercise.questions.length, file: exercise.file.split('/').pop() } }}</p>

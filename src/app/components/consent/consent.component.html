@@ -24,38 +24,36 @@
     <h2 class="thumder-dialog-title" id="consentDialogTitle">
       <i class="fas fa-user-shield" aria-hidden="true"></i> {{ 'CONSENT.SETTINGS_TITLE' | translate }}
     </h2>
-    <button type="button" class="close" [attr.aria-label]="'FORMS.CLOSE' | translate" [title]="'FORMS.CLOSE' | translate" (click)="consent.closeSettings()">
-      <span aria-hidden="true">&times;</span>
-    </button>
+    <button type="button" class="btn-close" [attr.aria-label]="'FORMS.CLOSE' | translate" [title]="'FORMS.CLOSE' | translate" (click)="consent.closeSettings()"></button>
   </div>
 
   <div class="thumder-dialog-body">
     <p>{{ 'CONSENT.SETTINGS_INTRO' | translate }}</p>
 
     <div class="thumder-consent-group">
-      <div class="custom-control custom-switch">
-        <input type="checkbox" class="custom-control-input" id="consentNecessary" checked disabled aria-describedby="consentNecessaryHelp">
-        <label class="custom-control-label thumder-consent-label" for="consentNecessary">
-          {{ 'CONSENT.NECESSARY' | translate }} <span class="badge badge-secondary">{{ 'CONSENT.ALWAYS_ON' | translate }}</span>
+      <div class="form-check form-switch">
+        <input type="checkbox" class="form-check-input" id="consentNecessary" checked disabled aria-describedby="consentNecessaryHelp">
+        <label class="form-check-label thumder-consent-label" for="consentNecessary">
+          {{ 'CONSENT.NECESSARY' | translate }} <span class="badge text-bg-secondary">{{ 'CONSENT.ALWAYS_ON' | translate }}</span>
         </label>
       </div>
       <p id="consentNecessaryHelp">{{ 'CONSENT.NECESSARY_HELP' | translate }}</p>
     </div>
 
     <div class="thumder-consent-group">
-      <div class="custom-control custom-switch">
-        <input type="checkbox" class="custom-control-input" id="consentAnalytics" [checked]="analytics()"
+      <div class="form-check form-switch">
+        <input type="checkbox" class="form-check-input" id="consentAnalytics" [checked]="analytics()"
           (change)="analytics.set($any($event.target).checked)" aria-describedby="consentAnalyticsHelp">
-        <label class="custom-control-label thumder-consent-label" for="consentAnalytics">{{ 'CONSENT.ANALYTICS' | translate }}</label>
+        <label class="form-check-label thumder-consent-label" for="consentAnalytics">{{ 'CONSENT.ANALYTICS' | translate }}</label>
       </div>
       <p id="consentAnalyticsHelp">{{ 'CONSENT.ANALYTICS_HELP' | translate }}</p>
     </div>
 
     <div class="thumder-consent-group">
-      <div class="custom-control custom-switch">
-        <input type="checkbox" class="custom-control-input" id="consentErrors" [checked]="errors()"
+      <div class="form-check form-switch">
+        <input type="checkbox" class="form-check-input" id="consentErrors" [checked]="errors()"
           (change)="errors.set($any($event.target).checked)" aria-describedby="consentErrorsHelp">
-        <label class="custom-control-label thumder-consent-label" for="consentErrors">{{ 'CONSENT.ERRORS' | translate }}</label>
+        <label class="form-check-label thumder-consent-label" for="consentErrors">{{ 'CONSENT.ERRORS' | translate }}</label>
       </div>
       <p id="consentErrorsHelp">{{ 'CONSENT.ERRORS_HELP' | translate }}</p>
     </div>

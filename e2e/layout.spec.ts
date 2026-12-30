@@ -8,7 +8,7 @@ test.describe("Menú lateral", () => {
     const wide = (await sidebarBox(page)).width;
     await sidebarToggle(page).click();
     await expect.poll(async () => (await sidebarBox(page)).width).toBeLessThan(100);
-    await page.locator(".main-sidebar a", { hasText: "Memoria" }).first().click();
+    await page.locator(".app-sidebar a", { hasText: "Memoria" }).first().click();
     await expect(page).toHaveURL(/\/auth\/memory$/);
     // Folded, the sidebar unfolds while the mouse is over it (CSS of AdminLTE)
     await page.mouse.move(800, 500);
@@ -23,10 +23,10 @@ test.describe("Menú lateral", () => {
     expect((await sidebarBox(page)).left).toBeLessThan(0);
     await sidebarToggle(page).tap();
     await expect.poll(async () => (await sidebarBox(page)).left).toBe(0);
-    await page.locator("#sidebar-overlay").tap({ position: { x: 360, y: 400 }, force: true });
+    await page.locator(".sidebar-overlay").tap({ position: { x: 360, y: 400 }, force: true });
     await expect.poll(async () => (await sidebarBox(page)).left).toBeLessThan(0);
     await sidebarToggle(page).tap();
-    await page.locator(".main-sidebar a", { hasText: "Memoria" }).first().tap();
+    await page.locator(".app-sidebar a", { hasText: "Memoria" }).first().tap();
     await expect(page).toHaveURL(/\/auth\/memory$/);
     await expect.poll(async () => (await sidebarBox(page)).left).toBeLessThan(0);
   });
@@ -56,7 +56,7 @@ test.describe("Desplegables", () => {
     await page.locator("#dropdownSubMenuLang").click();
     await page.locator("#changeLangToEnglish").click();
     await expect(page.locator("#changeLangToEnglish")).toBeHidden();
-    await expect(page.locator(".main-sidebar")).toContainText("Memory");
+    await expect(page.locator(".app-sidebar")).toContainText("Memory");
     await page.locator("#dropdownSubMenuLang").focus();
     await page.keyboard.press("ArrowDown");
     await expect(page.locator("#changeLangToSpanish")).toBeFocused();
@@ -64,7 +64,7 @@ test.describe("Desplegables", () => {
     await expect(page.locator("#changeLangToEnglish")).toBeFocused();
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
-    await expect(page.locator(".main-sidebar")).toContainText("Memoria");
+    await expect(page.locator(".app-sidebar")).toContainText("Memoria");
   });
 
   test("@movil «Más opciones» reúne la velocidad, el tema y el idioma, abre con el dedo y se cierra al tocar fuera", async ({ page }) => {
@@ -75,14 +75,14 @@ test.describe("Desplegables", () => {
     await expect(page.locator("#moreLangEnglish")).toBeVisible();
     await expect(page.locator("#moreTheme-dark")).toBeVisible();
     // Outside the menu, which takes the right of the screen
-    await page.locator(".content-wrapper").tap({ position: { x: 20, y: 300 } });
+    await page.locator(".app-main").tap({ position: { x: 20, y: 300 } });
     await expect(page.locator("#moreLangEnglish")).toBeHidden();
 
     // An option closes the menu and does what it says
     await page.locator("#navbarMore").tap();
     await page.locator("#moreLangEnglish").tap();
     await expect(page.locator("#moreLangEnglish")).toBeHidden();
-    await expect(page.locator(".main-sidebar")).toContainText("Memory");
+    await expect(page.locator(".app-sidebar")).toContainText("Memory");
   });
 });
 
@@ -173,12 +173,12 @@ test.describe("Privacidad", () => {
 test.describe("Móvil como una app", () => {
   test("@movil la barra de arriba dice la vista; la de abajo tiene el estado y los controles de la simulación", async ({ page }) => {
     await go(page, "/auth/pipeline");
-    await expect(page.locator(".main-header .navbar-page-title")).toHaveText("Pipeline");
+    await expect(page.locator(".app-header .navbar-page-title")).toHaveText("Pipeline");
     await expect(page).toHaveTitle("Pipeline | THUMDER");
     // The controls are only at the bottom (where the thumb reaches), with their names
     const dock = page.locator(".thumder-dock");
     await expect(dock).toBeVisible();
-    await expect(page.locator(".main-header #simulationStep")).toHaveCount(0);
+    await expect(page.locator(".app-header #simulationStep")).toHaveCount(0);
     await expect(dock.locator("#simulationStatus")).toContainText("Sin cargar");
     await loadAndStep(page, 3);
     await expect(dock.locator("#simulationStatus")).toContainText("Ciclo");
@@ -221,7 +221,7 @@ test("cada vista dice en su cabecera para qué sirve, y la pestaña del navegado
 test.describe("Notificaciones", () => {
   const above = async (page: import("@playwright/test").Page) => {
     const toast = (await page.locator(".thumder-toast").first().boundingBox()) as { y: number; height: number };
-    const bar = (await page.locator(".thumder-dock, .main-footer").first().boundingBox()) as { y: number };
+    const bar = (await page.locator(".thumder-dock, .app-footer").first().boundingBox()) as { y: number };
     return toast.y + toast.height <= bar.y;
   };
 

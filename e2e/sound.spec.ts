@@ -37,7 +37,7 @@ test("el sonido se apaga desde el menú de la velocidad y se ajusta en la config
   expect(await saved()).toMatchObject({ enabled: false });
 
   // The configuration: on again, only the events, and another volume
-  await page.locator(".main-sidebar a", { hasText: "Configuración" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Configuración" }).first().click();
   await expect(page.locator("#soundEnabled")).not.toBeChecked();
   await expect(page.locator("#soundStages")).toBeDisabled();
   await page.locator("label[for='soundEnabled']").click();
@@ -52,7 +52,7 @@ test("el sonido se apaga desde el menú de la velocidad y se ajusta en la config
 
   // Without the notes of the stages, a cycle is silent but the events sound
   const before = (await sound(page)).history.length;
-  await page.locator(".main-sidebar a", { hasText: "Código" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Código" }).first().click();
   await controls(page).step.click();
   await page.waitForTimeout(300);
   expect((await sound(page)).history.slice(before).filter((entry) => entry.includes(":"))).toEqual([]);

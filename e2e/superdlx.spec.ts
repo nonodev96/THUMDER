@@ -49,7 +49,7 @@ test("la cabecera elige la arquitectura: SuperDLX muestra su máquina, su diagra
   await expect(page.locator("#superscalarUnits")).toContainText("ALU");
 
   // The diagram of SuperDLX: an instruction in each row, the events in the cycles
-  await page.locator(".main-sidebar a", { hasText: "Ciclos de reloj" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Ciclos de reloj" }).first().click();
   await expect(page.locator("#superscalarDiagram tbody tr").first()).toBeVisible();
   await expect(page.locator("#superscalarDiagram .ssd-cell--F").first()).toBeVisible();
   await page.locator("#superscalarDiagram .ssd-instruction").first().click();
@@ -58,7 +58,7 @@ test("la cabecera elige la arquitectura: SuperDLX muestra su máquina, su diagra
   await expect(page.locator("thumder-superscalar-diagram .thumder-row").first()).toBeVisible();
 
   // To the end: the statistics say the instructions per cycle
-  await page.locator(".main-sidebar a", { hasText: "Estadísticas" }).first().click();
+  await page.locator(".app-sidebar a", { hasText: "Estadísticas" }).first().click();
   await page.locator("#simulationRun").click();
   await expect(page.locator("#superscalarIpc")).not.toHaveText("0", { timeout: 20_000 });
   await expect.poll(async () => Number((await page.locator("#superscalarIpc").textContent())?.split(" ")[0].replace(",", "."))).toBeGreaterThan(1);
@@ -67,9 +67,9 @@ test("la cabecera elige la arquitectura: SuperDLX muestra su máquina, su diagra
   await expect(page.locator("#superscalarSpeedup")).toContainText("SuperDLX es");
 
   // The datapath is of DLX: it is not in the menu with SuperDLX
-  await expect(page.locator(".main-sidebar a", { hasText: "Ruta de datos" })).toHaveCount(0);
+  await expect(page.locator(".app-sidebar a", { hasText: "Ruta de datos" })).toHaveCount(0);
   await choose(page, "DLX");
-  await expect(page.locator(".main-sidebar a", { hasText: "Ruta de datos" })).toHaveCount(1);
+  await expect(page.locator(".app-sidebar a", { hasText: "Ruta de datos" })).toHaveCount(1);
   await expect(page.locator("#statisticsTab-summary")).toBeVisible();
 });
 
@@ -92,7 +92,7 @@ test("en SuperDLX el editor y el código dicen el estado de cada instrucción y 
   expect(texts).toContain("Confirmada");
   expect(texts).not.toMatch(/\b(IF|ID|MEM|WB)\b/);
   // The code view, with the same states
-  await page.locator(".main-sidebar a", { hasText: /^\s*Código\s*$/ }).first().click();
+  await page.locator(".app-sidebar a", { hasText: /^\s*Código\s*$/ }).first().click();
   await page.locator("#Code-card cdk-virtual-scroll-viewport").evaluate((element) => {
     element.scrollTop = 60 * 32;
   });
@@ -174,7 +174,7 @@ test.describe("ejemplos y ejercicios de SuperDLX", () => {
     await expect.poll(async () => (await stats()).complete, { timeout: 20_000 }).toBe(true);
     const { mispredicted, squashed } = (await stats()).stats as { mispredicted: number; squashed: number };
 
-    await page.locator(".main-sidebar a", { hasText: "Ejercicios" }).first().click();
+    await page.locator(".app-sidebar a", { hasText: "Ejercicios" }).first().click();
     await expect(page.locator("#exerciseActive")).toBeVisible();
     await page.locator("#answer-branches").fill("64");
     await page.locator("#answer-mispredicted").fill(String(mispredicted));

@@ -2,9 +2,8 @@ import { DOCUMENT } from "@angular/common";
 import { Component, inject, type OnInit } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 import { Globals } from "@core/services/globals/globals.service";
-import { SidebarService } from "@core/services/layout/sidebar.service";
+import { LAYOUT_CLASSES, SidebarService } from "@core/services/layout/sidebar.service";
 import { AsideLeftComponent } from "../../components/aside/aside-left/aside-left.component";
-import { AsideRightComponent } from "../../components/aside/aside-right/aside-right.component";
 import { DlxIoComponent } from "../../components/dlx-io/dlx-io.component";
 import { FooterComponent } from "../../components/footers/footer/footer.component";
 import { EditMemoryBinary32Component } from "../../components/modals/edit-memory-binary32/edit-memory-binary32.component";
@@ -23,7 +22,6 @@ import { DebugComponent } from "../../components/windows/debug/debug.component";
     RouterOutlet,
     EditMemoryBinary32Component,
     EditRegisterBinary32Component,
-    AsideRightComponent,
     FooterComponent,
     DlxIoComponent,
     DebugComponent,
@@ -35,7 +33,7 @@ export class LayoutAuthComponent implements OnInit {
   sidebar = inject(SidebarService);
 
   ngOnInit(): void {
-    this._document.body.classList.add("dx-viewport", "sidebar-mini", "layout-fixed", "layout-footer-fixed", "layout-navbar-fixed");
+    this._document.body.classList.add(...LAYOUT_CLASSES);
     this.sidebar.init();
   }
 }

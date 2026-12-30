@@ -1,0 +1,378 @@
+// ─── AdminLTE 4 and Bootstrap 5 in THUMDER ───────────────────────────────────────────────────────────────────────────
+// The sizes of the design of THUMDER over theirs, and the components they do not have any more. This file is loaded
+// after AdminLTE (which includes Bootstrap) and before theme.scss, where the colours are (angular.json).
+
+:root {
+  --bs-body-font-family: "Source Sans Pro", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --bs-font-monospace: sfmono-regular, menlo, monaco, consolas, "Liberation Mono", "Courier New", monospace;
+  --bs-border-radius: 0.25rem;
+  --bs-border-radius-sm: 0.2rem;
+  --bs-border-radius-lg: 0.3rem;
+}
+
+// ── The layout ──
+
+// The page scrolls, not the content (without `layout-fixed`): the header, the sidebar and the footer are sticky
+.app-wrapper > :is(thumder-auth-navbar, thumder-aside-left, thumder-footer) {
+  // What is inside them has its place in the grid, not the components
+  display: contents;
+}
+
+.app-header {
+  --bs-navbar-padding-x: 0.5rem;
+}
+
+.app-main {
+  padding-bottom: 0.75rem;
+}
+
+.app-content-header {
+  padding: 15px 0.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+
+  .breadcrumb {
+    line-height: 1.8rem;
+  }
+}
+
+.app-main .app-content-header .breadcrumb a {
+  color: inherit;
+}
+
+.app-content {
+  padding: 0 0.5rem;
+}
+
+.app-footer {
+  min-height: 0;
+}
+
+.row,
+.container,
+.container-fluid {
+  --bs-gutter-x: 15px;
+}
+
+.row.gx-2 {
+  --bs-gutter-x: 10px;
+}
+
+// The multiple views: in two columns from 1570 px, where the cards fit side by side (the xxl of Bootstrap is 1400 px)
+@media (min-width: 1570px) {
+  .multiview-column {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+
+// The layers, from the bottom: the footer, the navbar, the sidebar, a card that fills the screen and the modals
+.fixed-footer .app-footer {
+  z-index: 1032;
+}
+
+.fixed-header .app-header {
+  z-index: 1034;
+}
+
+.sidebar-expand-lg.sidebar-open .sidebar-overlay {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+// ── The sidebar ──
+.sidebar-brand {
+  justify-content: flex-start;
+  height: calc(3.5rem + 1px);
+  padding: 0.8125rem 0.5rem;
+
+  .brand-link {
+    width: 100%;
+
+    .brand-image {
+      margin-left: 0.8rem;
+      margin-right: 0.5rem;
+    }
+  }
+
+  .brand-text {
+    margin-left: 0;
+    color: inherit;
+  }
+}
+
+.sidebar-wrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+
+  .nav-icon {
+    min-width: 1.6rem;
+    max-width: 1.6rem;
+    margin-left: 0.05rem;
+    margin-right: 0.2rem;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .sidebar-menu .nav-link p {
+    padding-left: 0;
+  }
+
+  .sidebar-menu .nav-header {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+// Who made THUMDER, over the menu
+.user-panel {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--bs-border-color);
+
+  .user-panel-image {
+    padding-left: 0.8rem;
+
+    img {
+      width: 2.1rem;
+      height: auto;
+    }
+  }
+
+  .user-panel-name {
+    padding: 5px 5px 5px 10px;
+  }
+}
+
+.sidebar-mini.sidebar-collapse .app-sidebar:not(:hover) .user-panel-name {
+  visibility: hidden;
+}
+
+// Folded, it opens over the content while the mouse is on it: the content does not move
+@media (min-width: 992px) {
+  .sidebar-mini.sidebar-collapse .app-sidebar:hover {
+    margin-right: calc(4.6rem - var(--lte-sidebar-width));
+  }
+}
+
+// ── Texts ──
+a {
+  // Bootstrap takes it from --bs-link-color-rgb, and the colours of THUMDER are not in RGB
+  color: var(--bs-link-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--bs-link-hover-color);
+    text-decoration: none;
+  }
+}
+
+.small,
+small {
+  font-size: 80%;
+}
+
+label:not(.form-check-label) {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.form-check-label {
+  font-weight: inherit;
+}
+
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+
+  legend {
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: inherit;
+  }
+}
+
+.text-monospace {
+  font-family: var(--bs-font-monospace) !important;
+}
+
+.breadcrumb {
+  --bs-breadcrumb-margin-bottom: 0;
+}
+
+.badge {
+  --bs-badge-padding-x: 0.4em;
+  --bs-badge-padding-y: 0.25em;
+}
+
+// ── Cards ──
+.card {
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-cap-padding-x: 1.25rem;
+  --bs-card-cap-padding-y: 0.75rem;
+
+  margin-bottom: 1rem;
+}
+
+.card-header {
+  padding: var(--bs-card-cap-padding-y) var(--bs-card-cap-padding-x);
+
+  > .card-tools {
+    margin-right: -0.625rem;
+  }
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+// ── Buttons and forms ──
+.btn {
+  --bs-btn-box-shadow: none;
+}
+
+.btn-tool {
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-xs {
+  --bs-btn-padding-x: 0.25rem;
+  --bs-btn-padding-y: 0.125rem;
+  --bs-btn-font-size: 0.75rem;
+  --bs-btn-border-radius: 0.15rem;
+  --bs-btn-line-height: 1.5;
+}
+
+.btn-link {
+  text-decoration: none;
+}
+
+.btn.w-100 + .btn.w-100 {
+  margin-top: 0.5rem;
+}
+
+.form-control,
+.form-select {
+  box-shadow: none;
+}
+
+.form-text {
+  display: block;
+  font-size: 80%;
+}
+
+// ── Tables ──
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: inherit;
+
+  > :not(caption) > * > * {
+    padding: 0.75rem;
+  }
+}
+
+.table-sm > :not(caption) > * > * {
+  padding: 0.3rem;
+}
+
+// ── Menus, modals and lists ──
+
+// They are placed by DropdownDirective, not by the JavaScript of Bootstrap
+.dropdown-menu {
+  --bs-dropdown-font-size: 1rem;
+
+  top: 100%;
+  left: 0;
+  margin-top: 0.125rem;
+}
+
+.dropdown-menu-end {
+  right: 0;
+  left: auto;
+}
+
+.dropdown-header {
+  margin-bottom: 0;
+}
+
+// On the html element: on the body, the navbar and the footer, which are sticky, went away with the page
+:root:has(> .modal-open) {
+  overflow: hidden;
+}
+
+// AdminLTE makes everything with .fade opaque when the system asks for less motion, and what is behind was not seen
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop.show {
+    opacity: var(--bs-backdrop-opacity) !important;
+  }
+}
+
+.modal {
+  --bs-modal-header-padding: 1rem;
+}
+
+.list-group {
+  --bs-list-group-item-padding-x: 1.25rem;
+  --bs-list-group-item-padding-y: 0.75rem;
+}
+
+// What is chosen (a tab, a button of a group) is read at once, without going through colours with little contrast
+.nav-tabs .nav-link,
+.btn-group > .btn {
+  transition: none;
+}
+
+.nav-tabs .nav-link {
+  margin-bottom: -1px;
+}
+
+// ── The profile and the page that does not exist ──
+.profile-user-img {
+  width: 100px;
+  margin: 0 auto;
+  padding: 3px;
+  border: 3px solid var(--bs-border-color);
+}
+
+.profile-username {
+  margin-top: 5px;
+  font-size: 21px;
+}
+
+.error-page {
+  width: 600px;
+  max-width: 100%;
+  margin: 20px auto 0;
+
+  > .headline {
+    float: left;
+    font-size: 100px;
+    font-weight: 300;
+  }
+
+  > .error-content {
+    margin-left: 190px;
+
+    > h3 {
+      font-size: 25px;
+      font-weight: 300;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    > .headline {
+      float: none;
+      text-align: center;
+    }
+
+    > .error-content {
+      margin-left: 0;
+    }
+  }
+}

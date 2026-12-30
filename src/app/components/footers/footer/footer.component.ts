@@ -48,7 +48,8 @@ export class FooterComponent {
     // simulation and the bar of a phone; a footer that is not fixed (a phone sideways) takes nothing
     const measure = () => {
       const element = this.bar()?.nativeElement;
-      const fixed = element !== undefined && getComputedStyle(element).position === "fixed";
+      // The footer of AdminLTE is sticky and the bar of the phone, fixed
+      const fixed = element !== undefined && ["fixed", "sticky"].includes(getComputedStyle(element).position);
       const height = fixed ? Math.ceil(element.getBoundingClientRect().height) : 0;
       this.document.documentElement.style.setProperty("--thumder-footer-height", `${height}px`);
     };

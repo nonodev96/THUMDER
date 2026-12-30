@@ -11,9 +11,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="editMemoryModalLabel">{{ 'MACHINE.EDIT_MEMORY' | translate }}</h5>
-        <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
       </div>
 
       <div class="modal-body edit-body">
@@ -36,25 +34,21 @@
           <label class="edit-label" for="editMemoryAddress">{{ 'MACHINE.ADDRESS' | translate }}</label>
           <div class="memory-address">
             <div class="input-group memory-address-input">
-              <div class="input-group-prepend">
-                <button type="button" class="btn btn-outline-secondary" id="editMemoryPrevious" [disabled]="before === null" (click)="step(-1)"
-                  [attr.aria-label]="'EDIT_MEMORY.PREVIOUS' | translate: { address: before === null ? '' : hexAddress(before) }"
-                  [title]="'EDIT_MEMORY.PREVIOUS' | translate: { address: before === null ? '' : hexAddress(before) }">
-                  <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                </button>
-                <span class="input-group-text">0x</span>
-              </div>
+              <button type="button" class="btn btn-outline-secondary" id="editMemoryPrevious" [disabled]="before === null" (click)="step(-1)"
+                [attr.aria-label]="'EDIT_MEMORY.PREVIOUS' | translate: { address: before === null ? '' : hexAddress(before) }"
+                [title]="'EDIT_MEMORY.PREVIOUS' | translate: { address: before === null ? '' : hexAddress(before) }">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+              </button>
+              <span class="input-group-text">0x</span>
               <input type="text" class="form-control text-monospace" id="editMemoryAddress" autocomplete="off" spellcheck="false" maxlength="10"
                 [class.is-invalid]="addressError" [value]="addressText()" [attr.aria-invalid]="!!addressError"
                 aria-describedby="editMemoryAddressFeedback editMemoryAddressHelp" [attr.cdkFocusInitial]="addressError && !narrow() ? '' : null"
                 (input)="onAddress($any($event.target).value)" (blur)="onAddressBlur()" (keydown)="onAddressKeydown($event)">
-              <div class="input-group-append">
-                <button type="button" class="btn btn-outline-secondary" id="editMemoryNext" [disabled]="after === null" (click)="step(1)"
-                  [attr.aria-label]="'EDIT_MEMORY.NEXT' | translate: { address: after === null ? '' : hexAddress(after) }"
-                  [title]="'EDIT_MEMORY.NEXT' | translate: { address: after === null ? '' : hexAddress(after) }">
-                  <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                </button>
-              </div>
+              <button type="button" class="btn btn-outline-secondary" id="editMemoryNext" [disabled]="after === null" (click)="step(1)"
+                [attr.aria-label]="'EDIT_MEMORY.NEXT' | translate: { address: after === null ? '' : hexAddress(after) }"
+                [title]="'EDIT_MEMORY.NEXT' | translate: { address: after === null ? '' : hexAddress(after) }">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              </button>
               <div class="invalid-feedback" id="editMemoryAddressFeedback" [class.d-block]="!!addressError" aria-live="polite">
                 @if (addressError) {
                   {{ addressError.key | translate: addressError.params }}
@@ -65,7 +59,7 @@
               </div>
             </div>
             @if (symbols().length > 0) {
-              <select class="custom-select memory-labels" id="editMemoryLabel" [attr.aria-label]="'EDIT_MEMORY.GO_TO_LABEL' | translate"
+              <select class="form-select memory-labels" id="editMemoryLabel" [attr.aria-label]="'EDIT_MEMORY.GO_TO_LABEL' | translate"
                 (change)="goToLabel($any($event.target).value); $any($event.target).value = ''">
                 <option value="">{{ 'EDIT_MEMORY.GO_TO_LABEL' | translate }}…</option>
                 @for (symbol of symbols(); track symbol.name) {
@@ -135,11 +129,11 @@
             <!-- The new value, written in each way -->
             <div class="edit-inputs">
               @for (field of fields(); track field) {
-                <div class="form-group">
+                <div class="mb-3">
                   <label [for]="'editMemory-' + field">{{ ('EDIT_VALUE.FIELD_' + field.toUpperCase()) | translate }}</label>
                   <div class="input-group">
                     @if (field === 'hex') {
-                      <div class="input-group-prepend"><span class="input-group-text">0x</span></div>
+                      <span class="input-group-text">0x</span>
                     }
                     <input type="text" class="form-control" [id]="'editMemory-' + field" [class.text-monospace]="field !== 'float'"
                       [class.is-invalid]="isInvalid(field)" [value]="text(field)" autocomplete="off" spellcheck="false"

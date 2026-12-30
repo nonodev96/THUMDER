@@ -16,7 +16,7 @@
     <thumder-simulation-controls variant="dock"></thumder-simulation-controls>
   </div>
 } @else {
-  <footer class="main-footer thumder-footer" #bar>
+  <footer class="app-footer thumder-footer" #bar>
     <!-- The state of the simulation (UI-10): announced to the screen readers when it stops (A11Y-01) -->
     <div class="thumder-status" role="status" id="simulationStatus" [attr.aria-live]="machine.state.running() ? 'off' : 'polite'">
       <span [class]="'badge ' + statusClass()">{{ statusText() | translate }}</span>

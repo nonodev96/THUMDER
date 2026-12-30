@@ -5,6 +5,7 @@ import { AUTH_ROUTES } from "@app/CONSTANTS";
 import type { PublicRoutesList } from "@app/Types";
 import { showsView } from "@core/engine/architectures";
 import { MachineService } from "@core/machine/machine.service";
+import { LAYOUT_CLASSES } from "@core/services/layout/sidebar.service";
 import { TranslatePipe } from "@ngx-translate/core";
 import { AppConfig } from "../../../environments/_environment";
 
@@ -51,6 +52,6 @@ export class IndexView implements OnInit {
   public readonly architecture = this.machine.state.architecture;
 
   ngOnInit(): void {
-    this._document.body.classList.add("dx-viewport", "sidebar-mini", "layout-fixed", "layout-footer-fixed", "layout-navbar-fixed");
+    this._document.body.classList.add(...LAYOUT_CLASSES);
   }
 }

@@ -18,30 +18,6 @@ html, body {
   --fa-width: auto;
 }
 
-// What the Layout plugin of AdminLTE did with jQuery: the content fills the screen under the navbar (so the footer stays
-// at the bottom of short pages), and the sidebar scrolls when its menu is longer than the screen
-body .wrapper .content-wrapper {
-  min-height: calc(100vh - var(--thumder-navbar-height));
-}
-
-// Phones sideways (little height): the footer is not fixed (see the end of this file), it goes under the content
-@media (max-height: 500px) {
-  body .wrapper .content-wrapper {
-    min-height: calc(100vh - var(--thumder-navbar-height) - (3.5rem + 1px));
-  }
-}
-
-body.layout-fixed .main-sidebar .sidebar {
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-}
-
-.wrapper {
-  position: relative;
-  width: 100% !important;
-}
-
 #ide {
   padding-top: 0.5em;
 }
@@ -850,7 +826,7 @@ markdown pre {
 }
 
 // ─── Phones, tablets and desktops ───────────────────────────────────────────────────────────────────────────────────
-// Bootstrap 4 breakpoints: sm 576 px, md 768 px, lg 992 px (from here the sidebar stops covering the content), xl 1200 px.
+// Bootstrap breakpoints: sm 576 px, md 768 px, lg 992 px (from here the sidebar stops covering the content), xl 1200 px.
 // This file is loaded before AdminLTE and Bootstrap (angular.json): the rules that change theirs start
 // with `body` to win.
 
@@ -875,18 +851,18 @@ markdown pre {
 }
 
 // Long words (file names, URLs, binary numbers) never widen the page
-.content-wrapper {
+.app-main {
   overflow-wrap: anywhere;
 }
 
-.content-wrapper pre,
-.content-wrapper code,
-.content-wrapper .table-layout {
+.app-main pre,
+.app-main code,
+.app-main .table-layout {
   overflow-wrap: normal;
 }
 
 // The navbar never wraps: what does not fit is hidden by breakpoint (auth-navbar.component.html)
-body .main-header .navbar-nav {
+body .app-header .navbar-nav {
   flex-wrap: nowrap;
 }
 
@@ -915,11 +891,11 @@ body .main-header .navbar-nav {
     white-space: nowrap;
   }
 
-  body .content-header {
+  body .app-content-header {
     padding: 0.4rem 0.5rem 0.5rem;
   }
 
-  body .content-wrapper > .content {
+  body .app-main > .app-content {
     padding: 0 0.25rem;
   }
 
@@ -931,7 +907,7 @@ body .main-header .navbar-nav {
     margin-right: -0.5rem;
   }
 
-  body .main-header.navbar {
+  body .app-header.navbar {
     padding-left: 0.25rem;
     padding-right: 0.25rem;
   }
@@ -963,22 +939,22 @@ body .main-header .navbar-nav {
   }
 
   // The texts in Markdown (about, documentation, legal texts): titles that fit the screen
-  body .content-wrapper markdown h1 {
+  body .app-main markdown h1 {
     font-size: 1.6rem;
   }
 
-  body .content-wrapper markdown h2 {
+  body .app-main markdown h2 {
     font-size: 1.3rem;
   }
 
-  body .content-wrapper markdown h3 {
+  body .app-main markdown h3 {
     font-size: 1.15rem;
   }
 }
 
 // Phones sideways (little height): a smaller header
 @media (max-height: 500px) {
-  body .content-header {
+  body .app-content-header {
     padding-top: 0.4rem;
     padding-bottom: 0.25rem;
   }
@@ -1005,22 +981,22 @@ html.thumder-titlebar {
     z-index: 1039 !important;
   }
 
-  // Under the modals all the same: their backdrop (1040) comes later in the page
-  &.maximized-card body .main-header {
+  // Under the modals all the same: their backdrop is at 1050
+  &.maximized-card body .app-header {
     z-index: 1040;
   }
 
-  body .main-header.navbar {
+  body .app-header.navbar {
     -webkit-app-region: drag;
     padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 0.5rem);
   }
 
-  body .main-header :is(a, button, input, select, textarea, label, [role="button"], [tabindex], .dropdown-menu) {
+  body .app-header :is(a, button, input, select, textarea, label, [role="button"], [tabindex], .dropdown-menu) {
     -webkit-app-region: no-drag;
   }
 
   // The pages without the navbar (the account): a strip at the top moves the window
-  body:not(:has(.main-header))::before {
+  body:not(:has(.app-header))::before {
     content: "";
     position: fixed;
     inset: 0 auto auto 0;
@@ -1069,7 +1045,7 @@ body .navbar-pages {
 
 // The names next to the icons of the navbar, only where there is room for all of them (the sidebar takes 250 px); below,
 // the icon and its name for the screen readers
-.main-header .navbar-label {
+.app-header .navbar-label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1079,7 +1055,7 @@ body .navbar-pages {
 }
 
 @media (min-width: 1500px) {
-  .main-header .navbar-label {
+  .app-header .navbar-label {
     position: static;
     width: auto;
     height: auto;
@@ -1089,7 +1065,7 @@ body .navbar-pages {
   }
 }
 
-body .main-header .nav-link {
+body .app-header .nav-link {
   white-space: nowrap;
 }
 
@@ -1124,7 +1100,7 @@ body .main-header .nav-link {
 
 // On phones the left part takes what the right one leaves (the name of the view is cut with «…»)
 @media (max-width: 575.98px) {
-  body .main-header .navbar-nav-start {
+  body .app-header .navbar-nav-start {
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -1163,31 +1139,20 @@ body .main-header .nav-link {
 // What is fixed to the top or to the bottom leaves room for what the system draws over the page (--thumder-safe-*): its
 // background goes under it and its content does not
 
-body .main-header.navbar {
+body .app-header.navbar {
   padding-top: calc(0.5rem + var(--thumder-safe-top));
 }
 
-body.layout-navbar-fixed .wrapper .content-wrapper {
-  margin-top: var(--thumder-navbar-height);
-}
-
 // The sidebar: its background under the bar of the system, its brand and its menu under it
-body.layout-navbar-fixed .wrapper .brand-link {
-  top: var(--thumder-safe-top);
+body .app-sidebar .sidebar-brand {
+  margin-top: var(--thumder-safe-top);
 }
 
-body.layout-navbar-fixed.layout-fixed .wrapper .sidebar {
-  margin-top: var(--thumder-navbar-height);
+body .app-sidebar .sidebar-wrapper {
   padding-bottom: var(--thumder-safe-bottom);
 }
 
-@supports not (-webkit-touch-callout: none) {
-  body.layout-fixed .wrapper .sidebar {
-    height: calc(100vh - var(--thumder-navbar-height));
-  }
-}
-
-body.layout-footer-fixed .wrapper .main-footer {
+body.fixed-footer .app-footer {
   padding-bottom: calc(1rem + var(--thumder-safe-bottom));
 }
 
@@ -1198,15 +1163,11 @@ body .card.maximized-card {
   max-height: calc(100% - var(--thumder-maximized-top)) !important;
 }
 
-// With body, over the padding of AdminLTE for its footer of one line
-body.layout-footer-fixed .wrapper .content-wrapper {
-  padding-bottom: calc(var(--thumder-footer-height) + 0.75rem);
-}
-
 // A phone: the bar of the simulation stays under a card that fills the screen, so it can run while it is looked at
 body.thumder-has-dock {
-  .wrapper .content-wrapper {
-    min-height: calc(100vh - var(--thumder-navbar-height));
+  // The bar is fixed: the content leaves it room (the footer takes its own)
+  .app-main {
+    padding-bottom: calc(var(--thumder-footer-height) + 0.75rem);
   }
 
   .card.maximized-card {
@@ -1216,7 +1177,7 @@ body.thumder-has-dock {
 
 // Phones sideways (little height): the footer scrolls with the page instead of taking a line of the screen all the time
 @media (max-height: 500px) {
-  body.layout-footer-fixed .wrapper .main-footer {
+  body.fixed-footer .app-footer {
     position: static;
   }
 }
@@ -1228,8 +1189,8 @@ body.thumder-has-dock {
     min-height: 36px;
   }
 
-  body .main-header .navbar-nav .nav-link,
-  body .main-header .sim-control {
+  body .app-header .navbar-nav .nav-link,
+  body .app-header .sim-control {
     min-width: 40px;
     min-height: 40px;
   }
@@ -1255,9 +1216,9 @@ body.thumder-has-dock {
 }
 
 // Links inside a text are underlined, not only coloured (WCAG 1.4.1)
-.main-footer a,
-.content-wrapper p a,
-.content-wrapper li a:not(.nav-link):not(.btn) {
+.app-footer a,
+.app-main p a,
+.app-main li a:not(.nav-link):not(.btn) {
   text-decoration: underline;
 }
 
@@ -1285,7 +1246,7 @@ body .dropdown-item:active .text-muted {
 
 // The collapsed menu only shows the icons. AdminLTE hides the texts from screen readers too, and the links had no name:
 // they stay transparent and without width. !important, because the animation of AdminLTE sets it as well
-.sidebar-mini.sidebar-collapse .main-sidebar .brand-text,
-.sidebar-mini.sidebar-collapse .main-sidebar .nav-sidebar .nav-link p {
+.sidebar-mini.sidebar-collapse .app-sidebar .brand-text,
+.sidebar-mini.sidebar-collapse .app-sidebar .sidebar-menu .nav-link p {
   visibility: visible !important;
 }

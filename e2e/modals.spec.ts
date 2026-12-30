@@ -19,7 +19,7 @@ test("«Editar registro»: fondo, foco dentro, Escape, la X y un clic fuera la c
   await expect(page.locator(".modal-backdrop")).toHaveCount(0);
 
   await opener.click();
-  await modal.locator(".close").click();
+  await modal.locator(".btn-close").click();
   await expect(modal).toBeHidden();
   await expect(page.locator("body")).not.toHaveClass(/modal-open/);
 
@@ -33,7 +33,7 @@ test("«Editar memoria» abre y la X la cierra", async ({ page }) => {
   await go(page, "/auth/memory");
   await page.locator("#editMemoryModalButton").click();
   await expect(page.locator("#editMemoryModal")).toBeVisible();
-  await page.locator("#editMemoryModal .close").click();
+  await page.locator("#editMemoryModal .btn-close").click();
   await expect(page.locator("#editMemoryModal")).toBeHidden();
 });
 

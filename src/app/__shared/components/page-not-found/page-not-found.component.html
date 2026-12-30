@@ -1,13 +1,13 @@
-<div class="wrapper">
-  <div class="content-wrapper" style="margin: 0 !important; min-height: 100vh;">
-    <section class="content-header">
+<div class="app-wrapper">
+  <div class="app-main" style="margin: 0 !important; min-height: 100vh;">
+    <section class="app-content-header">
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
             <h1>{{ 'NOT_FOUND.TITLE' | translate }}</h1>
           </div>
           <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
+            <ol class="breadcrumb float-sm-end">
               <li class="breadcrumb-item"><a [routerLink]="'/'">{{ 'HOME' | translate }}</a></li>
               <li class="breadcrumb-item active" aria-current="page">{{ 'NOT_FOUND.TITLE' | translate }}</li>
             </ol>
@@ -16,7 +16,7 @@
       </div>
     </section>
 
-    <section class="content">
+    <section class="app-content">
       <div class="error-page">
         <h2 class="headline text-warning">404</h2>
         <div class="error-content">

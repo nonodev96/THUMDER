@@ -86,8 +86,8 @@ export class RegisterView implements OnInit {
 
   static matchValues(matchTo: string): (arg: AbstractControl) => ValidationErrors | null {
     return (control: AbstractControl): ValidationErrors | null => {
-      return !!control.parent &&
-        !!control.parent.value &&
+      return control.parent &&
+        control.parent.value &&
         control.value === (control.parent.controls as Record<string, AbstractControl>)[matchTo]?.value
         ? null
         : { password_not_match: true };

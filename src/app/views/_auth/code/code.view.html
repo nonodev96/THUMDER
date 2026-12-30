@@ -52,10 +52,8 @@
         <div class="code-detail-head">
           <strong class="code-detail-instruction">{{ detail.row.address }} <span>{{ detail.row.instruction }}</span></strong>
           <code class="code-detail-summary">{{ detail.description.summary }}</code>
-          <span class="badge badge-secondary">{{ detail.description.format }}</span>
-          <button type="button" class="close ml-auto" [attr.aria-label]="'FORMS.CLOSE' | translate" (click)="select(null)">
-            <span aria-hidden="true">&times;</span>
-          </button>
+          <span class="badge text-bg-secondary">{{ detail.description.format }}</span>
+          <button type="button" class="btn-close ms-auto" [attr.aria-label]="'FORMS.CLOSE' | translate" (click)="select(null)"></button>
         </div>
         <p class="code-detail-text">{{ detail.description.text }}</p>
 

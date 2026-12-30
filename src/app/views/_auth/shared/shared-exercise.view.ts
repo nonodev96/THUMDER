@@ -25,7 +25,7 @@ import { TranslatePipe } from "@ngx-translate/core";
           </ul>
           @if (exercise.locked.length > 0) {
             <p class="small">{{ 'SHARE.LOCKED' | translate }}
-              @for (key of exercise.locked; track key) { <span class="badge badge-secondary mr-1">{{ 'SHARE.LOCK_' + key.toUpperCase() | translate }}</span> }
+              @for (key of exercise.locked; track key) { <span class="badge text-bg-secondary me-1">{{ 'SHARE.LOCK_' + key.toUpperCase() | translate }}</span> }
             </p>
           }
           <pre class="border rounded p-2 small shared-code">{{ exercise.content }}</pre>

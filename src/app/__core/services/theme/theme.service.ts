@@ -9,8 +9,8 @@ const CHOICES: ThemeChoice[] = ["light", "dark", "system"];
 
 /**
  * The theme of THUMDER (UI-07): light, dark or the one of the system (prefers-color-scheme, the default). The dark one
- * is `data-theme="dark"` on the html element (the variables of theme.scss) and the `dark-mode` of AdminLTE on the
- * body; Monaco, the canvases and the views of THUMDER follow `dark`.
+ * is `data-theme="dark"` on the html element (the variables of theme.scss), next to the `data-bs-theme`
+ * of Bootstrap; Monaco, the canvases and the views of THUMDER follow `dark`.
  *
  * In the desktop application the system is the desktop as the main process sees it (on Linux, also the theme of its panels,
  * which Chromium does not read), and the choice goes to the main process (src-electron): the window, its buttons and its menus follow it.
@@ -48,8 +48,9 @@ export class ThemeService {
    */
   private apply(): void {
     const dark = this.dark();
-    this.document.body.classList.toggle("dark-mode", dark);
-    this.document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const { dataset } = this.document.documentElement;
+    dataset.theme = dark ? "dark" : "light";
+    dataset.bsTheme = dataset.theme;
     // The scrollbars, the inputs and the menus of the browser
     this.document.documentElement.style.colorScheme = dark ? "dark" : "light";
     // The bar of the system on a phone, with the colour of the navbar

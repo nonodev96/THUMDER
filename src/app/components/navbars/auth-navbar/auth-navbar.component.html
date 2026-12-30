@@ -1,4 +1,4 @@
-<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+<nav class="app-header navbar navbar-expand">
   <!-- Left: the sidebar, and where to go -->
   <ul class="navbar-nav navbar-nav-start">
     <li class="nav-item">
@@ -53,21 +53,21 @@
   </ul>
 
   <!-- Right: the simulation (on phones it is in the bar at the bottom) and the preferences -->
-  <ul class="navbar-nav ml-auto align-items-center">
+  <ul class="navbar-nav ms-auto align-items-center">
     @if (!phone()) {
       <!-- The architecture simulated: DLX or SuperDLX -->
-      <li class="nav-item d-flex align-items-center mr-2">
+      <li class="nav-item d-flex align-items-center me-2">
         <thumder-architecture-selector variant="bar"></thumder-architecture-selector>
       </li>
       <li class="nav-item d-flex flex-nowrap align-items-center">
         <thumder-simulation-controls variant="bar"></thumder-simulation-controls>
-        <div class="dropdown d-inline-block ml-1" thumderDropdown>
+        <div class="dropdown d-inline-block ms-1" thumderDropdown>
           <button type="button" class="btn dropdown-toggle navbar-speed" id="simulationSpeed" aria-haspopup="true" aria-expanded="false"
             [attr.aria-label]="('SIMULATION.SPEED' | translate) + ': ' + (speedLabel() | translate)" [title]="('SIMULATION.SPEED' | translate) + ': ' + (speedLabel() | translate)">
             <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
             <span class="navbar-label small" aria-hidden="true">{{ speedLabel() | translate }}</span>
           </button>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="simulationSpeed">
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="simulationSpeed">
             <p class="dropdown-header" aria-hidden="true">{{ 'SIMULATION.SPEED' | translate }}</p>
             @for (speed of speeds; track speed.delay) {
               <button type="button" class="dropdown-item" (click)="machine.setSpeed(speed.delay)"
@@ -83,7 +83,7 @@
           </div>
         </div>
         @if (machine.state.quiet()) {
-          <span class="text-muted small ml-1 d-none d-md-inline" role="status">
+          <span class="text-muted small ms-1 d-none d-md-inline" role="status">
             <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> {{ 'SIMULATION.RUNNING_QUIET' | translate }}
           </span>
         }
@@ -97,7 +97,7 @@
         [title]="'NAVBAR.MORE' | translate" [attr.aria-label]="'NAVBAR.MORE' | translate">
         <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
       </button>
-      <div aria-labelledby="navbarMore" class="dropdown-menu dropdown-menu-right border-0 shadow navbar-more-menu">
+      <div aria-labelledby="navbarMore" class="dropdown-menu dropdown-menu-end border-0 shadow navbar-more-menu">
         <thumder-architecture-selector variant="menu"></thumder-architecture-selector>
         <div class="dropdown-divider" role="separator"></div>
         <p class="dropdown-header" aria-hidden="true">{{ 'SIMULATION.SPEED' | translate }}</p>
@@ -149,7 +149,7 @@
         [title]="'THEME.TITLE' | translate" [attr.aria-label]="'THEME.TITLE' | translate">
         <i class="fas" [class.fa-moon]="theme.dark()" [class.fa-sun]="!theme.dark()" aria-hidden="true"></i>
       </button>
-      <ul aria-labelledby="dropdownTheme" class="dropdown-menu dropdown-menu-right border-0 shadow">
+      <ul aria-labelledby="dropdownTheme" class="dropdown-menu dropdown-menu-end border-0 shadow">
         @for (option of themes; track option.choice) {
           <li>
             <button type="button" class="dropdown-item" [id]="'theme-' + option.choice" (click)="theme.set(option.choice)"
@@ -165,10 +165,10 @@
       <button type="button" id="dropdownSubMenuLang" aria-haspopup="true" aria-expanded="false"
       class="nav-link btn btn-link dropdown-toggle" [title]="'CONFIG.LANG' | translate">
         <i class="fas fa-language" aria-hidden="true"></i>
-        <span class="d-none d-xl-inline ml-1">{{ (app.lang === 'en' ? 'EN' : 'ES') }}</span>
-        <span class="sr-only">{{ 'CONFIG.LANG' | translate }}</span>
+        <span class="d-none d-xl-inline ms-1">{{ (app.lang === 'en' ? 'EN' : 'ES') }}</span>
+        <span class="visually-hidden">{{ 'CONFIG.LANG' | translate }}</span>
       </button>
-      <ul aria-labelledby="dropdownSubMenuLang" class="dropdown-menu dropdown-menu-right border-0 shadow">
+      <ul aria-labelledby="dropdownSubMenuLang" class="dropdown-menu dropdown-menu-end border-0 shadow">
         <li>
           <button type="button" class="dropdown-item" (click)="app.setLang('es')" id="changeLangToSpanish" lang="es" [class.active]="app.lang === 'es'">
             <span class="flag-icon flag-icon-esp" aria-hidden="true"></span>
@@ -186,7 +186,7 @@
 
     <li class="nav-item d-none d-sm-block">
       <a routerLink="/auth/config" class="nav-link" routerLinkActive="active" [title]="'NAVIGATION.CONFIG' | translate">
-        <i class="fas fa-wrench" aria-hidden="true"></i><span class="sr-only">{{ 'NAVIGATION.CONFIG' | translate }}</span>
+        <i class="fas fa-wrench" aria-hidden="true"></i><span class="visually-hidden">{{ 'NAVIGATION.CONFIG' | translate }}</span>
       </a>
     </li>
 

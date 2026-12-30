@@ -80,7 +80,7 @@
 
       @if (readOnlyHere) {
         <p class="file-manager-read-only small mb-2" id="fileManagerReadOnly">
-          <i class="fas fa-lock mr-1" aria-hidden="true"></i>{{ 'FILE_MANAGER.READ_ONLY_HELP' | translate: { folder: copyFolder } }}
+          <i class="fas fa-lock me-1" aria-hidden="true"></i>{{ 'FILE_MANAGER.READ_ONLY_HELP' | translate: { folder: copyFolder } }}
         </p>
       }
 
@@ -90,11 +90,11 @@
         <table class="table table-sm table-hover mb-0 file-table" [attr.aria-label]="'FILE_MANAGER.TITLE' | translate">
           <thead>
             <tr>
-              <th scope="col" class="file-icon"><span class="sr-only">{{ 'FILE_MANAGER.TYPE' | translate }}</span></th>
+              <th scope="col" class="file-icon"><span class="visually-hidden">{{ 'FILE_MANAGER.TYPE' | translate }}</span></th>
               <th scope="col">{{ 'FILE_MANAGER.NAME' | translate }}</th>
               <th scope="col" class="d-none d-md-table-cell">{{ 'FILE_MANAGER.MODIFIED' | translate }}</th>
-              <th scope="col" class="d-none d-sm-table-cell text-right">{{ 'FILE_MANAGER.SIZE' | translate }}</th>
-              <th scope="col" class="file-actions"><span class="sr-only">{{ 'FILE_MANAGER.ACTIONS' | translate }}</span></th>
+              <th scope="col" class="d-none d-sm-table-cell text-end">{{ 'FILE_MANAGER.SIZE' | translate }}</th>
+              <th scope="col" class="file-actions"><span class="visually-hidden">{{ 'FILE_MANAGER.ACTIONS' | translate }}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -107,23 +107,23 @@
                 <td class="file-icon">
                   <i class="fas fa-fw" [class.fa-folder]="item.isDirectory" [class.text-warning]="item.isDirectory"
                     [class.fa-file-code]="!item.isDirectory" [class.text-primary]="!item.isDirectory" aria-hidden="true"></i>
-                  <span class="sr-only">{{ (item.isDirectory ? 'FILE_MANAGER.FOLDER' : 'FILE_MANAGER.FILE') | translate }}</span>
+                  <span class="visually-hidden">{{ (item.isDirectory ? 'FILE_MANAGER.FOLDER' : 'FILE_MANAGER.FILE') | translate }}</span>
                 </td>
                 <td class="file-name-cell">
                   <span class="file-name">{{ item.name }}</span>
                   @if (isBuiltin(item) && item.isDirectory) {
-                    <span class="badge file-badge ml-1"><i class="fas fa-lock mr-1" aria-hidden="true"></i>{{ 'FILE_MANAGER.READ_ONLY' | translate }}</span>
+                    <span class="badge file-badge ms-1"><i class="fas fa-lock me-1" aria-hidden="true"></i>{{ 'FILE_MANAGER.READ_ONLY' | translate }}</span>
                   }
                 </td>
                 <td class="d-none d-md-table-cell text-nowrap">{{ isBuiltin(item) ? '' : (item.dateModified | date: 'short') }}</td>
-                <td class="d-none d-sm-table-cell text-right text-nowrap">{{ item.isDirectory ? '' : (item.size | number) + ' B' }}</td>
+                <td class="d-none d-sm-table-cell text-end text-nowrap">{{ item.isDirectory ? '' : (item.size | number) + ' B' }}</td>
                 <td class="file-actions" (click)="$event.stopPropagation()" (dblclick)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
                   <div class="dropdown" thumderDropdown>
                     <button type="button" class="btn btn-sm btn-light dropdown-toggle" aria-haspopup="true" aria-expanded="false"
                       [attr.aria-label]="('FILE_MANAGER.ACTIONS_OF' | translate: { name: item.name })">
                       <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
                     </button>
-                    <div class="dropdown-menu dropdown-menu-right">
+                    <div class="dropdown-menu dropdown-menu-end">
                       <button type="button" class="dropdown-item" (click)="onItemDoubleClick(item)">
                         <i class="fas fa-fw" [class.fa-folder-open]="item.isDirectory" [class.fa-edit]="!item.isDirectory" aria-hidden="true"></i>
                         {{ (item.isDirectory ? 'FILE_MANAGER.OPEN' : 'FILE_MANAGER.OPEN_IN_EDITOR') | translate }}
@@ -170,9 +170,7 @@
         <h2 class="modal-title h5" id="fileManagerNameTitle">
           {{ (nameMode === 'folder' ? 'FILE_MANAGER.NEW_FOLDER' : 'FILE_MANAGER.RENAME') | translate }}
         </h2>
-        <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
       </div>
       <div class="modal-body">
         <label for="fileManagerNameInput">{{ 'FILE_MANAGER.NAME' | translate }}</label>
@@ -194,9 +192,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h2 class="modal-title h5" id="fileManagerDeleteTitle">{{ 'FILE_MANAGER.DELETE' | translate }}</h2>
-        <button type="button" class="close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" thumderModalDismiss [attr.aria-label]="'FORMS.CLOSE' | translate"></button>
       </div>
       <div class="modal-body">
         <p>{{ 'FILE_MANAGER.DELETE_CONFIRM' | translate: { count: toDelete.length } }}</p>

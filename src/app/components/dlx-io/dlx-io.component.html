@@ -42,7 +42,7 @@
         @if (view() === 'screen') {
           <!-- The screen: only the bytes written (the errors in another colour) and the lines typed, then the cursor -->
           <div class="thumder-dlx-io-output tty-screen" role="log" aria-live="polite">@for (piece of machine.state.console(); track $index) {<span [class]="'tty-' + piece.kind">{{ piece.text }}@if (piece.kind === 'in') {
-}</span>}@if (machine.state.waitingForInput()) {<form class="tty-line" (ngSubmit)="send()"><label class="sr-only" for="thumderDlxIoLine">{{ 'IO.INPUT' | translate }}</label><input #lineInput id="thumderDlxIoLine" name="line" class="tty-input" autocomplete="off" spellcheck="false"
+}</span>}@if (machine.state.waitingForInput()) {<form class="tty-line" (ngSubmit)="send()"><label class="visually-hidden" for="thumderDlxIoLine">{{ 'IO.INPUT' | translate }}</label><input #lineInput id="thumderDlxIoLine" name="line" class="tty-input" autocomplete="off" spellcheck="false"
             [(ngModel)]="line" [style.width.ch]="line.length + 1" (keydown)="onKeydown($event)"></form>}</div>
           @if (machine.state.waitingForInput()) {
             <p class="tty-note">{{ 'IO.WAITING' | translate }}</p>
