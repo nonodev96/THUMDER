@@ -13,8 +13,8 @@ import {
 import type { InterfaceFileItem, TypeBreakpoints, TypeComponentStatus, TypeErrorInCode, TypeTags } from "@app/Types";
 import { THUMDER_FileItem } from "@core/services/file-system/file-system.service";
 import { ThemeService } from "@core/services/theme/theme.service";
-// The editor without the languages of Monaco (THUMDER has its own: DLX)
-import * as monaco from "monaco-editor/esm/vs/editor/edcore.main.js";
+// The editor without the languages of Monaco (THUMDER has its own: DLX); monaco-config.ts brings its features
+import * as monaco from "monaco-editor/editor";
 import { type Observable, ReplaySubject, Subject } from "rxjs";
 import MonacoConfig from "../../monaco-config";
 

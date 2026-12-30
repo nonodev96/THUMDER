@@ -203,22 +203,7 @@ export type TypeDataRegister = {
 };
 
 export type TypeRegisterControl =
-  | "PC"
-  | "IMAR"
-  | "IR"
-  | "A"
-  | "AHI"
-  | "B"
-  | "BHI"
-  | "BTA"
-  | "ALU"
-  | "ALUHI"
-  | "FPSR"
-  | "DMAR"
-  | "SDR"
-  | "SDRHI"
-  | "LDR"
-  | "LDRHI";
+  "PC" | "IMAR" | "IR" | "A" | "AHI" | "B" | "BHI" | "BTA" | "ALU" | "ALUHI" | "FPSR" | "DMAR" | "SDR" | "SDRHI" | "LDR" | "LDRHI";
 
 export type uint8 =
   | 0

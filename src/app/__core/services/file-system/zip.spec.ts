@@ -19,7 +19,7 @@ describe("zip", () => {
 
   it("reads the files compressed with deflate", async () => {
     const content = "addi r1,r0,1\n".repeat(50);
-    const body = new Response(content).body as ReadableStream<Uint8Array>;
+    const body = new Response(content).body as ReadableStream<BufferSource>;
     const data = new Uint8Array(await new Response(body.pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
     // A ZIP made by hand with one entry compressed (method 8)
     const stored = new Uint8Array(await createZip([{ path: "x.s", content }]).arrayBuffer());
