@@ -24,7 +24,7 @@ import { AppConfig } from "../environments/_environment";
 export const NPM_VERSION = npm.version.toString();
 
 /** The web version of THUMDER: the links to share exercises from the desktop application go there (EDU-07) */
-export const PUBLIC_WEB_URL = "https://thumder.netlify.app/";
+export const PUBLIC_WEB_URL = "https://nonodev96.github.io/THUMDER/";
 
 export const DEFAULT_INTERFACE_FILE_ITEM: InterfaceFileItem = {
   $key: "",

@@ -4,14 +4,14 @@ THUMDER is the same everywhere: the simulator, the examples and the exercises do
 
 | Where | How | Works offline |
 | :-- | :-- | :-- |
-| Browser | Open <https://thumder.netlify.app> | No: the page loads from the internet |
+| Browser | Open <https://nonodev96.github.io/THUMDER/> | No: the page loads from the internet |
 | Windows, Linux and macOS | The desktop application, from the [GitHub releases](https://github.com/nonodev96/THUMDER/releases) | Yes |
 | Android | The APK, from the same releases | Yes |
 | iPhone and iPad | In Safari, added to the home screen | No, as in the browser |
 
 ## In the browser
 
-Open <https://thumder.netlify.app> in an up to date browser (Chrome, Edge, Firefox or Safari). No account is needed: your files are kept in that browser.
+Open <https://nonodev96.github.io/THUMDER/> in an up to date browser (Chrome, Edge, Firefox or Safari). No account is needed: your files are kept in that browser.
 
 On a phone, the menu of the browser offers **Add to home screen**: THUMDER then opens full screen, like an application.
 

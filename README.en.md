@@ -144,7 +144,7 @@ in `test-results/`, and the report, in `playwright-report/`.
 
 | **Command**                    | **What it does**                                                                                   |
 | :----------------------------- | :------------------------------------------------------------------------------------------------- |
-| `pnpm run ng:build:production` | Optimised web application in `dist/browser` (the one deployed on Netlify)                          |
+| `pnpm run ng:build:production` | Optimised web application in `dist/browser` (the one of GitHub Pages and Netlify)                  |
 | `pnpm run build:prod`          | Application for Electron (`--base-href ./`) and the main process in `dist-electron/`               |
 | `pnpm run electron:build`      | Desktop executable in `release/`: AppImage, Windows installer and portable, macOS `.dmg` and `.zip` |
 | `pnpm run mobile:build`        | The web for the Android and iOS applications, copied into their projects (`src-mobile/`): see [docs/movil.en.md](docs/movil.en.md) |
@@ -157,7 +157,7 @@ conventional commits and creates the tag, and then with `git push --follow-tags`
 | `ci.yaml`             | each push to `dev` and `master` and each PR | lint, build, unit tests, Firestore rules, e2e (Chromium, WebKit and the desktop application) and the build of the Android and iOS applications |
 | `deploy-netlify.yaml` | `v*` tag or by hand (*Run workflow*)      | unit tests, build, attestations and SBOM of the web, and production deploy on Netlify                     |
 |                       | each PR and each push to `dev`            | preview at `https://pr-<number>--<site>.netlify.app` and `https://dev--<site>.netlify.app`                |
-| `deploy-pages.yaml`   | each push to `dev` or by hand             | the web of `dev` in GitHub Pages, at `https://nonodev96.github.io/<repository>/`                          |
+| `deploy-pages.yaml`   | each push to `dev` or by hand             | the web of `dev`, with its attestations and its SBOM, in GitHub Pages: `https://nonodev96.github.io/<repository>/` |
 | `create-release.yaml` | `v*` tag                                  | a draft release with the executables of Linux, Windows and macOS (and the Android AAB and APK, if its key is there), the `latest*.yml` files, the notes of the CHANGELOG, the SBOM and the attestations of each executable |
 
 The actions of the workflows are pinned by their commit (a tag can move; a commit cannot), and Dependabot proposes their new
@@ -197,19 +197,20 @@ cosign verify-blob-attestation --bundle THUMDER-v1.12.1-linux-provenance.sigstor
   --certificate-oidc-issuer https://token.actions.githubusercontent.com THUMDER-v1.12.1-linux-x86_64.AppImage
 ```
 
-The production web publishes its SHA-256 sums and its SBOM in `/integrity/` (`sha256sums.txt`, `sbom.cdx.json` and
+The web publishes its SHA-256 sums and its SBOM in `/integrity/` (`sha256sums.txt`, `sbom.cdx.json` and
 `sbom.spdx.json`), and each file has its attestation. For example, the main code of the application:
 
 ```sh
-curl -O https://thumder.netlify.app/integrity/sha256sums.txt
+curl -O https://nonodev96.github.io/THUMDER/integrity/sha256sums.txt
 main=$(grep -oE 'main-[A-Z0-9]+\.js$' sha256sums.txt)
-curl -O "https://thumder.netlify.app/$main"
+curl -O "https://nonodev96.github.io/THUMDER/$main"
 sha256sum -c --ignore-missing sha256sums.txt
-gh attestation verify "$main" --repo nonodev96/THUMDER --signer-workflow nonodev96/THUMDER/.github/workflows/deploy-netlify.yaml
+gh attestation verify "$main" --repo nonodev96/THUMDER --signer-workflow nonodev96/THUMDER/.github/workflows/deploy-pages.yaml
 ```
 
-The HTML pages are the exception: Netlify adds a comment to them when serving them, so they do not match the build byte by
-byte. And `_redirects` is the configuration of Netlify: it is in the sums, but it is not served.
+The copy on Netlify, `https://thumder.netlify.app`, is checked in the same way, with its address and its workflow
+(`deploy-netlify.yaml`), except the HTML pages, because Netlify adds a comment to them when serving them, and `_redirects`, which
+is its configuration and is not served.
 
 Deploying on Netlify needs two secrets of the repository:
 

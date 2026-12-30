@@ -1,6 +1,6 @@
 # Privacidad y cookies
 
-_Última actualización: 23 de octubre de 2026_
+_Última actualización: 31 de diciembre de 2026_
 
 THUMDER es un simulador educativo del procesador DLX, gratuito y de código abierto (licencia MIT). Esta página explica qué datos usa, para qué, y cómo decides tú. Tu elección se cambia en cualquier momento desde **Ajustes de privacidad**, en el pie de página.
 
@@ -63,7 +63,7 @@ No incluye tu cuenta, tus ficheros ni las carpetas de tu equipo, y no usa cookie
 
 ## Alojamiento y servicios externos
 
-- La web se sirve desde Netlify, que registra datos técnicos de cada petición (como la dirección IP) para entregar la página y protegerla.
+- La web se sirve desde GitHub Pages (y desde Netlify en su dirección anterior, `thumder.netlify.app`), que registra datos técnicos de cada petición (como la dirección IP) para entregar la página y protegerla.
 - Las animaciones de la documentación se cargan desde GitHub (`raw.githubusercontent.com`).
 - Si inicias sesión con Google, GitHub o Apple, se abre su ventana de inicio de sesión (en Android e iOS, la del sistema), con su propia política de privacidad.
 - La aplicación de escritorio no usa cookies ni analíticas.

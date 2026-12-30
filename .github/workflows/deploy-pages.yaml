@@ -9,6 +9,10 @@ name: Deploy to GitHub Pages
 # Repository secrets:
 #   ANGULAR_ENVIROTMENT_PRODUCTION optional, the one of deploy-netlify.yaml. With it, <owner>.github.io has to be an
 #                                  authorised domain of Firebase (Authentication → Settings → Authorised domains).
+#
+# The supply chain (README.md, «Verificar las descargas»): the SHA-256 of every file published, with a provenance
+# attestation (SLSA v1, in-toto) and an attestation of the SBOM for each one, signed with Sigstore through the identity of
+# this workflow; the sums and the SBOM (CycloneDX and SPDX, made with Syft) are published in integrity/.
 
 on:
   push:
@@ -30,11 +34,37 @@ jobs:
     permissions:
       contents: read
       pages: read
+      # The OIDC token of the workflow, for the short-lived certificate of Sigstore that signs the attestations
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Folder of the integrity files
+        run: mkdir -p "$RUNNER_TEMP/integrity"
+
+      # Before anything is installed: every package of pnpm-lock.yaml and the actions of the workflows
+      - name: SBOM (CycloneDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: ${{ runner.temp }}/integrity/sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: SBOM (SPDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: spdx-json
+          output-file: ${{ runner.temp }}/integrity/sbom.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -70,6 +100,26 @@ jobs:
         run: |
           cp dist/browser/index.html dist/browser/404.html
           rm dist/browser/_redirects
+
+      # As sha256sum writes them, with the names relative to the root of the web. An attestation takes at most 1024 subjects
+      # (the web has about 300 files)
+      - name: Sums of the web
+        working-directory: dist/browser
+        run: find . -type f -print0 | sort -z | xargs -0 sha256sum | sed 's#  \./#  #' > "$RUNNER_TEMP/integrity/sha256sums.txt"
+
+      - name: Provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/integrity/sha256sums.txt
+
+      - name: SBOM attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/integrity/sha256sums.txt
+          sbom-path: ${{ runner.temp }}/integrity/sbom.cdx.json
+
+      - name: Publish the integrity files
+        run: cp -r "$RUNNER_TEMP/integrity" dist/browser/integrity
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

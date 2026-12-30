@@ -27,6 +27,13 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="nonodev96.github.io" android:pathPrefix="/THUMDER/auth/shared" />
+            </intent-filter>
+            <!-- And the ones already shared with the former address of the web -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="thumder.netlify.app" android:pathPrefix="/auth/shared" />
             </intent-filter>
 

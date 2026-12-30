@@ -13,7 +13,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const WIKI = join(ROOT, "wiki");
 const REPOSITORY = "https://github.com/nonodev96/THUMDER/blob/dev/";
 const RAW = "https://raw.githubusercontent.com/nonodev96/THUMDER/dev/";
-const APP = "https://thumder.netlify.app";
+const APP = "https://nonodev96.github.io/THUMDER";
 /** Where the screenshots of docs/guide/img go in the wiki */
 const IMAGES = "wiki-assets/guide";
 const LANGS = ["es", "en"];

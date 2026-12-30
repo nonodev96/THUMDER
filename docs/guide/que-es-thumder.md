@@ -21,7 +21,7 @@ El mismo programa termina igual en las dos: solo cambian los ciclos. La arquitec
 
 ## Dónde se usa
 
-- **En el navegador**, en <https://thumder.netlify.app>, sin instalar nada.
+- **En el navegador**, en <https://nonodev96.github.io/THUMDER/>, sin instalar nada.
 - **En el escritorio**: Windows, Linux y macOS.
 - **En el móvil**: Android (APK) y, en iPhone y iPad, desde el navegador.
 
