@@ -5,6 +5,11 @@ import { AppConfig } from "../environments/_environment";
 import { DLX_DOCUMENTATION } from "./__core/DLX/Documentation";
 import { INSTRUCTIONS } from "./__core/engine/isa";
 
+// Without it Monaco looks for its worker with an import.meta.url that is not valid once it is bundled
+globalThis.MonacoEnvironment = {
+  getWorker: () => new Worker(new URL("./monaco.worker", import.meta.url), { type: "module" }),
+};
+
 type IStandaloneEditorConstructionOptions = monaco.editor.IStandaloneEditorConstructionOptions;
 
 type TypeMonacoConfig = {
