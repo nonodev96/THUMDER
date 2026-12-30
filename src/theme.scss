@@ -34,6 +34,12 @@
   --thumder-shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
   --thumder-radius: 0.5rem;
 
+  // The chip of the sign-in (components/login-chip), the same in both themes: it is the icon of THUMDER
+  --thumder-chip-body: #0f172a;
+  --thumder-chip-face: #1e293b;
+  --thumder-chip-line: #ffffff;
+  --thumder-chip-trace: #818cf8;
+
   // States: the background of a button or a badge (`-bg`, with white text) and the colour of a text on the surfaces
   --thumder-success-bg: #15803d;
   --thumder-success-text: #15803d;

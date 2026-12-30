@@ -31,7 +31,7 @@ import { ToastService } from "@core/services/toast/toast.service";
 import { TranslateService } from "@ngx-translate/core";
 import { type Observable, Subject, Subscription } from "rxjs";
 import { AppConfig } from "../../../environments/_environment";
-import { isCancelled, type SignInProvider, signedInRecently, signInProviders } from "./sign-in";
+import { isCancelled, type SignInProvider, type SignInResult, signedInRecently, signInProviders } from "./sign-in";
 
 /** What signing out removes from localStorage: the work of the person (current file, breakpoints) and old sessions */
 export const USER_DATA_KEYS = ["user", "UserCredential", "interfaceFileItem", "breakpoints"];
@@ -188,15 +188,15 @@ export class AuthService implements OnDestroy {
     return Promise.resolve();
   }
 
-  public async GoogleAuth(): Promise<void> {
+  public async GoogleAuth(): Promise<SignInResult> {
     return this.signInWith("google");
   }
 
-  public async GithubAuth(): Promise<void> {
+  public async GithubAuth(): Promise<SignInResult> {
     return this.signInWith("github");
   }
 
-  public async AppleAuth(): Promise<void> {
+  public async AppleAuth(): Promise<SignInResult> {
     return this.signInWith("apple");
   }
 
@@ -216,7 +216,7 @@ export class AuthService implements OnDestroy {
   }
 
   /** Signs in with Google, GitHub or Apple: a pop-up in the web, the native sign-in on Android and iOS */
-  private async signInWith(provider: SignInProvider): Promise<void> {
+  private async signInWith(provider: SignInProvider): Promise<SignInResult> {
     try {
       const userCredential =
         nativePlatform() !== null ? await this.nativeSignIn(provider) : await signInWithPopup(this.auth, AuthService.webProvider(provider));
@@ -224,10 +224,12 @@ export class AuthService implements OnDestroy {
       this.ngZone.run(() => {
         this.router.navigate(["/"]);
       });
+      return "signed-in";
     } catch (error) {
-      if (isCancelled(error)) return;
+      if (isCancelled(error)) return "cancelled";
       logger.error(error);
       this.displayError(error);
+      return "failed";
     }
   }
 
