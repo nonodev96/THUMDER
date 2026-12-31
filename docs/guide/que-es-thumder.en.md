@@ -21,7 +21,7 @@ The same program ends the same in both: only the cycles change. The architecture
 
 ## Where to use it
 
-- **In the browser**, at <https://thumder.netlify.app>, with nothing to install.
+- **In the browser**, at <https://nonodev96.github.io/THUMDER/>, with nothing to install.
 - **On the desktop**: Windows, Linux and macOS.
 - **On the phone**: Android (APK) and, on iPhone and iPad, in the browser.
 

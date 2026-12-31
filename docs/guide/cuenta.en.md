@@ -37,7 +37,7 @@ In **Profile**, press **Delete the account** and confirm it. Your account and al
 
 For your security, it can only be deleted for a few minutes after signing in. If it has been longer, THUMDER asks you to sign in again.
 
-What is deleted, what is not and how to ask for it if you cannot get in: [Delete your account](https://thumder.netlify.app/landing/delete-account).
+What is deleted, what is not and how to ask for it if you cannot get in: [Delete your account](https://nonodev96.github.io/THUMDER/landing/delete-account).
 
 ## Your privacy
 
@@ -46,4 +46,4 @@ The first time, THUMDER asks what you allow. What it needs to work (your files, 
 - **Analytics**: Google Analytics counts, in aggregate, the visits and the views used. It uses cookies.
 - **Error reports**: if THUMDER fails, it sends the error, the view, the version, the browser and the language, without your account or your files. It uses no cookies.
 
-You can change your choice whenever you want with **Privacy settings**, at the bottom of every page. All the details are in the [privacy policy](https://thumder.netlify.app/landing/privacy).
+You can change your choice whenever you want with **Privacy settings**, at the bottom of every page. All the details are in the [privacy policy](https://nonodev96.github.io/THUMDER/landing/privacy).

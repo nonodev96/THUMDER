@@ -4,14 +4,14 @@ THUMDER es el mismo en todas partes: el simulador, los ejemplos y los ejercicios
 
 | Dónde | Cómo | Funciona sin conexión |
 | :-- | :-- | :-- |
-| Navegador | Abre <https://thumder.netlify.app> | No: la página se carga de internet |
+| Navegador | Abre <https://nonodev96.github.io/THUMDER/> | No: la página se carga de internet |
 | Windows, Linux y macOS | La aplicación de escritorio, de las [versiones de GitHub](https://github.com/nonodev96/THUMDER/releases) | Sí |
 | Android | El APK, de las mismas versiones | Sí |
 | iPhone y iPad | En Safari, añadida a la pantalla de inicio | No, como en el navegador |
 
 ## En el navegador
 
-Abre <https://thumder.netlify.app> en un navegador actual (Chrome, Edge, Firefox o Safari). No hace falta cuenta: tus ficheros se guardan en ese navegador.
+Abre <https://nonodev96.github.io/THUMDER/> en un navegador actual (Chrome, Edge, Firefox o Safari). No hace falta cuenta: tus ficheros se guardan en ese navegador.
 
 En el móvil, el menú del navegador ofrece **Añadir a la pantalla de inicio**: THUMDER se abre entonces a pantalla completa, como una aplicación.
 

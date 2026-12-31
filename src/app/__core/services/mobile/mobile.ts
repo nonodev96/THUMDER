@@ -1,11 +1,15 @@
 // The applications of Android and iOS (Capacitor, src-mobile/): what they need decided without the native side, so it
 // can be tested in the browser
+import { PUBLIC_WEB_URL } from "@app/CONSTANTS";
 import { Capacitor } from "@capacitor/core";
 
 export type NativePlatform = "android" | "ios";
 
-/** The site of THUMDER: its links of shared exercises open the application (App Links and Universal Links) */
-export const WEB_ORIGIN = "https://thumder.netlify.app";
+/**
+ * The addresses of the web of THUMDER: their links of shared exercises open the application (App Links and Universal
+ * Links). The second one is the former address: the links already shared, and the applications before 1.17, use it
+ */
+export const WEB_URLS = [PUBLIC_WEB_URL, "https://thumder.netlify.app/"];
 
 /** The application of Android or iOS where THUMDER runs, or null in the web and in the desktop */
 export function nativePlatform(platform: string = Capacitor.getPlatform()): NativePlatform | null {
@@ -47,9 +51,9 @@ export function isExternalLink(href: string, pageOrigin: string): boolean {
 /** The route of THUMDER of a link that opened the application (a shared exercise), or null if it is not one */
 export function appRoute(link: string): string | null {
   try {
-    const url = new URL(link);
-    if (url.origin !== WEB_ORIGIN || !url.pathname.startsWith("/auth/shared")) return null;
-    return `${url.pathname}${url.search}${url.hash}`;
+    const { href } = new URL(link);
+    const web = WEB_URLS.find((url) => href.startsWith(`${url}auth/shared`));
+    return web ? href.slice(web.length - 1) : null;
   } catch {
     return null;
   }

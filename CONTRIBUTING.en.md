@@ -63,7 +63,7 @@ Before proposing a change: lint without errors, the unit tests and the e2e tests
 
 1. `pnpm version minor` (or `patch`): raises the version and adds to the CHANGELOG the `feat`, `fix` and `perf` since the previous one (`scripts/changelog.mjs`). If you write the section of that version in CHANGELOG.md by hand first, yours stays.
 2. `git push --follow-tags`: the `v*` tag starts two workflows:
-   - `deploy-netlify.yaml` deploys the web;
+   - `deploy-netlify.yaml` deploys the copy of the web on Netlify (the one of GitHub Pages is published with each push to `dev`);
    - `create-release.yaml` creates a draft *release* with the executables of Linux, Windows and macOS (and the Android AAB and APK, if its key is there), the `latest*.yml` files and the notes of the CHANGELOG.
 3. Review the draft on GitHub and publish it.
 

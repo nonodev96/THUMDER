@@ -6,7 +6,7 @@ THUMDER is the DLX processor simulator by Antonio Mudarra Machuca, on the web, o
 
 ## From THUMDER
 
-The same on the web (thumder.netlify.app), in the desktop application and in the Android and iOS applications:
+The same on the web (nonodev96.github.io/THUMDER), in the desktop application and in the Android and iOS applications:
 
 1. Sign in with your account.
 2. Open the side menu and, under **Account**, press **Profile**.

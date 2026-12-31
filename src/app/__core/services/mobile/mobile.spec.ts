@@ -33,7 +33,12 @@ describe("The applications of Android and iOS", () => {
   });
 
   it("open a shared exercise from its link, and nothing else", () => {
-    expect(appRoute("https://thumder.netlify.app/auth/shared?e=abc#x")).toBe("/auth/shared?e=abc#x");
+    expect(appRoute("https://nonodev96.github.io/THUMDER/auth/shared?d=abc#x")).toBe("/auth/shared?d=abc#x");
+    expect(appRoute("https://nonodev96.github.io/THUMDER/auth/registers")).toBeNull();
+    // Another project of the same domain
+    expect(appRoute("https://nonodev96.github.io/auth/shared?d=abc")).toBeNull();
+    // The former address
+    expect(appRoute("https://thumder.netlify.app/auth/shared?d=abc#x")).toBe("/auth/shared?d=abc#x");
     expect(appRoute("https://thumder.netlify.app/auth/registers")).toBeNull();
     expect(appRoute("https://evil.example/auth/shared?e=abc")).toBeNull();
     expect(appRoute("not a link")).toBeNull();

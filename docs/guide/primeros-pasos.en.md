@@ -1,6 +1,6 @@
 # First steps
 
-Your first simulation in five minutes. No account and nothing to install: open <https://thumder.netlify.app> or the desktop application.
+Your first simulation in five minutes. No account and nothing to install: open <https://nonodev96.github.io/THUMDER/> or the desktop application.
 
 ## 1. Open a program
 

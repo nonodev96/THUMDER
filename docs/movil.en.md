@@ -29,7 +29,7 @@ What changes in the applications (`html.thumder-mobile`, and `thumder-android` o
 - **Signing in with Google, GitHub and Apple is the system one** (`@capacitor-firebase/authentication`), and the session is
   the one of the Firebase web SDK (`signInWithCredential`), so Firestore works the same. Without the native configuration of
   Firebase (see below), the plugin does not load and the application offers email and password and guest, as the desktop.
-- **The links of shared exercises** (`https://thumder.netlify.app/auth/shared...`) open the exercise in the application.
+- **The links of shared exercises** (`https://nonodev96.github.io/THUMDER/auth/shared...`) open the exercise in the application.
 - **The splash screen** goes away when the page has been drawn.
 
 In every version, the web too, the **account can be deleted** from the profile (Apple and Google Play require it; the page
@@ -105,7 +105,7 @@ The configuration files of Firebase are not in git (like `src/environments`):
    Google generate its own, they are different signatures and to switch from one to the other you have to uninstall.
 4. In Google Play Console: upload the AAB to the internal testing track, with *Play App Signing*. Fill in the data safety
    (consistent with `src/assets/legal/privacy.*.md`), the content rating, the store listing in Spanish and English and the
-   account deletion URL: `https://thumder.netlify.app/landing/delete-account` (the steps, what is deleted and what is not,
+   account deletion URL: `https://nonodev96.github.io/THUMDER/landing/delete-account` (the steps, what is deleted and what is not,
    and how to ask for it without being able to get in). A new personal account has to go through a closed test first (check
    the current conditions: today, 12 testers for 14 days).
 
@@ -119,11 +119,13 @@ until there is an account.
 
 ## The links of shared exercises
 
-For a link `https://thumder.netlify.app/auth/shared...` to open the application without asking, the web has to say which
-applications are its own. It needs the fingerprints of the final keys, so they are not there yet:
+For a link `https://nonodev96.github.io/THUMDER/auth/shared...` to open the application without asking, the web has to say which
+applications are its own. It says so at the root of the domain, `https://nonodev96.github.io/.well-known/`, which the repository
+[nonodev96.github.io](https://github.com/nonodev96/nonodev96.github.io) publishes, not this one. It needs the fingerprints of
+the final keys, so they are not there yet:
 
-- **Android** (the intent filter is already in `AndroidManifest.xml`): `src/.well-known/assetlinks.json` with the SHA-256
-  fingerprint of the *Play App Signing* key, and add it to the `assets` of `angular.json`:
+- **Android** (the intent filter is already in `AndroidManifest.xml`): `assetlinks.json` with the SHA-256 fingerprint of the
+  *Play App Signing* key:
 
   ```json
   [{ "relation": ["delegate_permission/common.handle_all_urls"],
@@ -131,9 +133,12 @@ applications are its own. It needs the fingerprints of the final keys, so they a
                  "sha256_cert_fingerprints": ["<SHA-256 fingerprint>"] } }]
   ```
 
-- **iOS**: the *Associated Domains* capability with `applinks:thumder.netlify.app` in Xcode, and
-  `src/.well-known/apple-app-site-association` (no extension, served as JSON) with
-  `{ "applinks": { "details": [{ "appIDs": ["<TEAM_ID>.com.nonodev96.thumder"], "components": [{ "/": "/auth/shared*" }] }] } }`.
+- **iOS**: the *Associated Domains* capability with `applinks:nonodev96.github.io` in Xcode, and
+  `apple-app-site-association` (no extension, served as JSON) with
+  `{ "applinks": { "details": [{ "appIDs": ["<TEAM_ID>.com.nonodev96.thumder"], "components": [{ "/": "/THUMDER/auth/shared*" }] }] } }`.
+
+The links already shared with the former address, `https://thumder.netlify.app/auth/shared...`, open the application too: they are
+in `AndroidManifest.xml` and in `WEB_URLS` (`mobile.ts`). The applications before 1.17 only know that address.
 
 ## Pending
 

@@ -37,7 +37,7 @@ En **Perfil**, pulsa **Borrar la cuenta** y confírmalo. Se borran tu cuenta y t
 
 Por seguridad, solo se puede borrar durante unos minutos después de iniciar sesión. Si ha pasado más tiempo, THUMDER te pide que vuelvas a entrar.
 
-Qué se borra, qué no y cómo pedirlo si no puedes entrar: [Borrar tu cuenta](https://thumder.netlify.app/landing/delete-account).
+Qué se borra, qué no y cómo pedirlo si no puedes entrar: [Borrar tu cuenta](https://nonodev96.github.io/THUMDER/landing/delete-account).
 
 ## Tu privacidad
 
@@ -46,4 +46,4 @@ La primera vez, THUMDER pregunta qué permites. Lo necesario para funcionar (tus
 - **Analíticas**: Google Analytics cuenta de forma agregada las visitas y las vistas que se usan. Usa cookies.
 - **Informes de errores**: si THUMDER falla, envía el error, la vista, la versión, el navegador y el idioma, sin tu cuenta ni tus ficheros. No usa cookies.
 
-Puedes cambiar tu elección cuando quieras con **Ajustes de privacidad**, al pie de cada página. Todos los detalles están en la [política de privacidad](https://thumder.netlify.app/landing/privacy).
+Puedes cambiar tu elección cuando quieras con **Ajustes de privacidad**, al pie de cada página. Todos los detalles están en la [política de privacidad](https://nonodev96.github.io/THUMDER/landing/privacy).

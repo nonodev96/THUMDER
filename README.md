@@ -147,7 +147,7 @@ en `test-results/`, y el informe, en `playwright-report/`.
 
 | **Comando**                    | **Qué hace**                                                                                       |
 | :----------------------------- | :------------------------------------------------------------------------------------------------- |
-| `pnpm run ng:build:production` | Aplicación web optimizada en `dist/browser` (la que se despliega en Netlify)                       |
+| `pnpm run ng:build:production` | Aplicación web optimizada en `dist/browser` (la de GitHub Pages y Netlify)                         |
 | `pnpm run build:prod`          | Aplicación para Electron (`--base-href ./`) y el proceso principal en `dist-electron/`             |
 | `pnpm run electron:build`      | Ejecutable de escritorio en `release/`: AppImage, instalador y portable de Windows, `.dmg` y `.zip` de macOS |
 | `pnpm run mobile:build`        | La web para las aplicaciones de Android e iOS, copiada en sus proyectos (`src-mobile/`): ver [docs/movil.md](docs/movil.md) |
@@ -160,7 +160,7 @@ convencionales y crea la etiqueta, y luego con `git push --follow-tags`. Los flu
 | `ci.yaml`             | cada push a `dev` y `master` y cada PR    | lint, compilación, pruebas unitarias, reglas de Firestore, e2e (Chromium, WebKit y la aplicación de escritorio) y la compilación de las aplicaciones de Android e iOS |
 | `deploy-netlify.yaml` | etiqueta `v*` o a mano (*Run workflow*)   | pruebas unitarias, compilación, atestaciones y SBOM de la web, y despliegue en producción en Netlify      |
 |                       | cada PR y cada push a `dev`               | vista previa en `https://pr-<número>--<sitio>.netlify.app` y `https://dev--<sitio>.netlify.app`          |
-| `deploy-pages.yaml`   | cada push a `dev` o a mano                | la web de `dev` en GitHub Pages, en `https://nonodev96.github.io/<repositorio>/`                          |
+| `deploy-pages.yaml`   | cada push a `dev` o a mano                | la web de `dev`, con sus atestaciones y su SBOM, en GitHub Pages: `https://nonodev96.github.io/<repositorio>/` |
 | `create-release.yaml` | etiqueta `v*`                             | un borrador de versión con los ejecutables de Linux, Windows y macOS (y el AAB y el APK de Android, si está su clave), los `latest*.yml`, las notas del CHANGELOG, el SBOM y las atestaciones de cada ejecutable |
 
 Las acciones de los flujos están fijadas por su commit (una etiqueta se puede mover; un commit, no), y Dependabot propone cada
@@ -199,19 +199,19 @@ cosign verify-blob-attestation --bundle THUMDER-v1.12.1-linux-provenance.sigstor
   --certificate-oidc-issuer https://token.actions.githubusercontent.com THUMDER-v1.12.1-linux-x86_64.AppImage
 ```
 
-La web de producción publica sus sumas SHA-256 y su SBOM en `/integrity/` (`sha256sums.txt`, `sbom.cdx.json` y `sbom.spdx.json`),
+La web publica sus sumas SHA-256 y su SBOM en `/integrity/` (`sha256sums.txt`, `sbom.cdx.json` y `sbom.spdx.json`),
 y cada fichero tiene su atestación. Por ejemplo, el código principal de la aplicación:
 
 ```sh
-curl -O https://thumder.netlify.app/integrity/sha256sums.txt
+curl -O https://nonodev96.github.io/THUMDER/integrity/sha256sums.txt
 main=$(grep -oE 'main-[A-Z0-9]+\.js$' sha256sums.txt)
-curl -O "https://thumder.netlify.app/$main"
+curl -O "https://nonodev96.github.io/THUMDER/$main"
 sha256sum -c --ignore-missing sha256sums.txt
-gh attestation verify "$main" --repo nonodev96/THUMDER --signer-workflow nonodev96/THUMDER/.github/workflows/deploy-netlify.yaml
+gh attestation verify "$main" --repo nonodev96/THUMDER --signer-workflow nonodev96/THUMDER/.github/workflows/deploy-pages.yaml
 ```
 
-Las páginas HTML son la excepción: Netlify les añade un comentario al servirlas, así que no coinciden byte a byte con lo
-compilado. Y `_redirects` es la configuración de Netlify: está en las sumas, pero no se sirve.
+La copia de Netlify, `https://thumder.netlify.app`, se comprueba igual, con su dirección y su flujo (`deploy-netlify.yaml`), menos
+las páginas HTML, porque Netlify les añade un comentario al servirlas, y `_redirects`, que es su configuración y no se sirve.
 
 Para desplegar en Netlify hacen falta dos secretos del repositorio:
 
