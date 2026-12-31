@@ -3,6 +3,9 @@ import { expect, go, test } from "./fixtures";
 
 // Accessibility (axe, WCAG 2.1 A and AA) of every view
 
+// Without animations: axe measured the contrast of a notice while it faded in or out, depending on the speed of the machine
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const ROUTES = [
   "/",
   "/auth/code",
