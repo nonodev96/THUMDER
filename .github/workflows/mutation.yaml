@@ -1,0 +1,58 @@
+name: Mutation testing
+
+# StrykerJS changes the logic of the simulator (a < for a <=, an empty string, a condition that is always true...) and
+# checks that some unit test fails (stryker.config.json). It blocks nothing: the score is in the summary of the run, and
+# the report, with every change that no test noticed, in its artifact. Each Sunday, and on demand from Actions → Mutation
+# testing → Run workflow, where it can be limited to some files.
+on:
+  schedule:
+    - cron: "17 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      mutate:
+        description: Files to change, such as src/app/__core/engine/cpu.ts (all if empty)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  stryker:
+    name: StrykerJS
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+      - name: Try the mutants
+        env:
+          MUTATE: ${{ inputs.mutate }}
+        run: |
+          set -o pipefail
+          pnpm test:mutation --concurrency "$(nproc)" ${MUTATE:+--mutate "$MUTATE"} | tee mutation.txt
+
+      - name: Score
+        run: |
+          {
+            echo '```'
+            sed -n '/^-*|/,$p' mutation.txt | grep '|'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report
+          path: reports/mutation/mutation.html
+          retention-days: 30

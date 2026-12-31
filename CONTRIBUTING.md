@@ -55,9 +55,12 @@ La arquitectura del simulador y el protocolo entre la página y el Web Worker es
 | `pnpm test:rules` | Las reglas de Firestore en el emulador (necesita Java) |
 | `pnpm e2e` | La aplicación web en escritorio, móvil y tableta, con axe; móvil y tableta también con WebKit (iOS) |
 | `xvfb-run -a pnpm e2e:electron` | La aplicación de escritorio (en Linux sin pantalla, con `xvfb-run`) |
+| `pnpm test:mutation` | Las propias pruebas, con [StrykerJS](https://stryker-mutator.io): cambia la lógica del simulador y comprueba que alguna prueba falla |
 | `pnpm run lint` | Lint y formato |
 
 Antes de proponer un cambio: lint sin errores, las pruebas unitarias y las e2e que toquen lo cambiado. Un fallo nuevo del simulador se corrige con una prueba en `src/app/__core/engine/*.spec.ts` que lo reproduzca; los ejemplos de `src/assets/examples-dlx` se comprueban en `classics.spec.ts` y los ejercicios en `exercises.spec.ts`.
+
+`pnpm test:mutation` tarda mucho si lo prueba todo; para un solo fichero, `pnpm test:mutation --mutate src/app/__core/numbers.ts`. El informe, `reports/mutation/mutation.html`, marca en el código cada cambio que ninguna prueba ha notado: ahí falta una comprobación. Solo usa las pruebas que no necesitan Angular ni navegador (`vitest.mutation.config.ts`). GitHub lo ejecuta entero cada domingo (Actions → Mutation testing) y no bloquea nada.
 
 ## Publicar
 
