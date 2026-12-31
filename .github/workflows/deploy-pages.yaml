@@ -105,7 +105,8 @@ jobs:
       # (the web has about 300 files)
       - name: Sums of the web
         working-directory: dist/browser
-        run: find . -type f -print0 | sort -z | xargs -0 sha256sum | sed 's#  \./#  #' > "$RUNNER_TEMP/integrity/sha256sums.txt"
+        run: |
+          find . -type f -print0 | sort -z | xargs -0 sha256sum | sed 's#  \./#  #' > "$RUNNER_TEMP/integrity/sha256sums.txt"
 
       - name: Provenance attestation
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
