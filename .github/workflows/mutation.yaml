@@ -1,0 +1,71 @@
+name: Mutation testing
+
+# StrykerJS changes the logic of the simulator (a < for a <=, an empty string, a condition that is always true...) and
+# checks that some unit test fails (stryker.config.json). The score does not block anything: it is in the summary of the
+# run, and the reports, with every change that no test noticed, in its artifacts. Each Sunday, on demand from Actions →
+# Mutation testing → Run workflow, and in the pull requests that change how it runs.
+#
+# All of it in one job takes over an hour and a half, so the files are shared out between four.
+on:
+  schedule:
+    - cron: "17 4 * * 0"
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/mutation.yaml, stryker.config.json, vitest.mutation.config.ts]
+
+permissions:
+  contents: read
+
+jobs:
+  stryker:
+    name: StrykerJS (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: superscalar
+            mutate: '["src/app/__core/engine/superscalar{,-config}.ts"]'
+          - part: pipeline
+            mutate: '["src/app/__core/engine/{pipeline,runner}.ts"]'
+          - part: simulator
+            mutate: '["src/app/__core/engine/{simulator,cpu}.ts"]'
+          # The files of stryker.config.json that are not in the other parts
+          - part: others
+            mutate: '.mutate + ["!src/app/__core/engine/{superscalar,superscalar-config,pipeline,runner,simulator,cpu}.ts"]'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+      - name: Try the mutants
+        env:
+          MUTATE: ${{ matrix.mutate }}
+        run: |
+          set -o pipefail
+          jq ".mutate = ($MUTATE)" stryker.config.json > stryker.part.json
+          pnpm test:mutation stryker.part.json --concurrency "$(nproc)" | tee mutation.txt
+
+      - name: Score
+        run: |
+          {
+            echo '```'
+            sed -n '/^-*|/,$p' mutation.txt | grep '|'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report-${{ matrix.part }}
+          path: reports/mutation/mutation.html
+          retention-days: 30

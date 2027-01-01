@@ -55,9 +55,12 @@ The architecture of the simulator and the protocol between the page and the Web 
 | `pnpm test:rules` | The Firestore rules in the emulator (needs Java) |
 | `pnpm e2e` | The web application on desktop, phone and tablet, with axe; phone and tablet also with WebKit (iOS) |
 | `xvfb-run -a pnpm e2e:electron` | The desktop application (on Linux without a screen, with `xvfb-run`) |
+| `pnpm test:mutation` | The tests themselves, with [StrykerJS](https://stryker-mutator.io): it changes the logic of the simulator and checks that some test fails |
 | `pnpm run lint` | Lint and format |
 
 Before proposing a change: lint without errors, the unit tests and the e2e tests that touch what changed. A new bug of the simulator is fixed with a test in `src/app/__core/engine/*.spec.ts` that reproduces it; the examples of `src/assets/examples-dlx` are checked in `classics.spec.ts` and the exercises in `exercises.spec.ts`.
+
+`pnpm test:mutation` takes long if it tries everything; for a single file, `pnpm test:mutation --mutate src/app/__core/numbers.ts`. The report, `reports/mutation/mutation.html`, marks in the code each change that no test noticed: a check is missing there. It only uses the tests that need neither Angular nor a browser (`vitest.mutation.config.ts`). GitHub runs it whole each Sunday (Actions → Mutation testing) and it blocks nothing.
 
 ## Publish
 

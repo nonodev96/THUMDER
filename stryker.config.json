@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "pnpm",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.mutation.config.ts", "related": false },
+  "mutate": [
+    "src/app/__core/{numbers,ieee754,TypesData}.ts",
+    "src/app/__core/{engine,exercises}/*.ts",
+    "src/app/__core/DLX/{Manager*,typeDataValues}.ts",
+    "src/app/__core/machine/{cycle-*,execution-marks,log-description,stall-explanation,superscalar-timeline}.ts",
+    "src/app/__core/services/file-system/{file-names,file-store,zip}.ts",
+    "!src/**/*.{spec,spec-helper,worker,service}.ts"
+  ],
+  "ignorePatterns": ["/dist*", "/.angular", "/src-mobile", "/src-electron", "/docs", "/wiki", "/UML", "/assets", "/build", "/e2e"],
+  "reporters": ["clear-text", "progress", "html", "json"],
+  "clearTextReporter": { "logTests": false, "reportTests": false, "reportMutants": false },
+  "ignoreStatic": true,
+  "incremental": true,
+  "incrementalFile": "reports/mutation/incremental.json",
+  "tempDirName": ".stryker-tmp"
+}
