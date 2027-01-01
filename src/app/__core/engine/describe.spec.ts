@@ -109,3 +109,57 @@ describe("the description of an instruction", () => {
     expect(es("NOP").summary).toBe("nada");
   });
 });
+
+// The whole explanation of every instruction, in describe.spec.es.txt and describe.spec.en.txt: if a text changes, update
+// them with `pnpm exec vitest run --config vitest.mutation.config.ts describe.spec -u` and review the difference
+describe("the explanations, word by word", () => {
+  const LABELS = new Map([
+    [0xfc, "atras"],
+    [0x124, "adelante"],
+    [0x20, "datos"],
+  ]);
+  const print = (mnemonic: string, fields: Parameters<typeof encode>[1], lang: "es" | "en") => {
+    const { summary, text, stages: [fetch, ...stages], format, fields: parts } = explain(decode(word(mnemonic, fields))!, { address: 0x100, labels: LABELS, lang });
+    expect(fetch).toEqual({
+      stage: "IF",
+      text: { es: "Se lee la instrucción de la dirección 0x00000100 y PC pasa a 0x00000104.", en: "The instruction is fetched from address 0x00000100 and PC becomes 0x00000104." }[lang],
+    });
+    return [
+      summary,
+      text,
+      ...stages.map((stage) => `${stage.stage}: ${stage.text}`),
+      `${format}: ${parts.map((field) => `${field.name} ${field.bits} ${field.meaning}`).join(" | ")}`,
+    ].join("\n");
+  };
+
+  it.each(["es", "en"] as const)("every instruction, and what depends on its operands (%s)", async (lang) => {
+    const cases: [string, string, Parameters<typeof encode>[1]][] = [
+      ...INSTRUCTIONS.map(({ mnemonic, format }): (typeof cases)[number] => [
+        mnemonic,
+        mnemonic,
+        format === "J" ? { offset: 0x20 } : { rs1: 2, rs2: 4, rd: 6, imm: 0x20 },
+      ]),
+      // The result goes to R0, which discards it
+      ...["ADD", "MULT", "MOVFP2I"].map((m): (typeof cases)[number] => [`${m} to R0`, m, { rs1: 2, rs2: 4 }]),
+      ...["ADDI", "LHI", "LW"].map((m): (typeof cases)[number] => [`${m} to R0`, m, { rs1: 2, imm: 8 }]),
+      // From R0: a constant, or an absolute address
+      ...["ADDI", "ADDUI", "SUBI", "ANDI", "ORI", "XORI"].map((m): (typeof cases)[number] => [`${m} from R0`, m, { rs2: 4, imm: -2 }]),
+      ...["LW", "LD", "SW", "SD"].map((m): (typeof cases)[number] => [`${m} with a label`, m, { rs2: 4, imm: 0x20 }]),
+      ["LW without a label", "LW", { rs2: 4, imm: 0x24 }],
+      // Displacements
+      ...["LW", "SF", "BEQZ", "J"].map((m): (typeof cases)[number] => [`${m} without displacement`, m, { rs1: 2, rs2: 4 }]),
+      ...["LW", "SF", "BEQZ", "BFPF"].map((m): (typeof cases)[number] => [`${m} backwards`, m, { rs1: 2, rs2: 4, imm: -8 }]),
+      ...["J", "JAL"].map((m): (typeof cases)[number] => [`${m} backwards`, m, { offset: -8 }]),
+      // F0 is a register like the others
+      ["LF to F0", "LF", { rs1: 2, imm: 8 }],
+      ["SLLI of 1 bit", "SLLI", { rs1: 2, rs2: 4, imm: 1 }],
+      ["SRAI of 33 bits", "SRAI", { rs1: 2, rs2: 4, imm: 33 }],
+      ["JR R31", "JR", { rs1: 31 }],
+      ...[0, 1, 2, 3, 4, 5, 6].map((n): (typeof cases)[number] => [`TRAP ${n}`, "TRAP", { offset: n }]),
+      ["the last trap", "TRAP", { offset: -1 }],
+    ];
+    const all = cases.map(([name, mnemonic, fields]) => `── ${name}\n${print(mnemonic, fields, lang)}\n`).join("\n");
+    // From the root of the project: ng test runs the tests from its own folder
+    await expect(all).toMatchFileSnapshot(`${process.cwd()}/src/app/__core/engine/describe.spec.${lang}.txt`);
+  });
+});

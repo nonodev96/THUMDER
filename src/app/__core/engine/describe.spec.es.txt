@@ -1,0 +1,1268 @@
+── NOP
+nada
+No hace nada: pasa por el pipeline sin leer ni escribir registros ni memoria.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 sin uso | rs2 00100 sin uso | rd 00110 sin uso | función 00000000000 0x00 NOP
+
+── SLL
+R6 ← R2 << R4
+Desplaza R2 a la izquierda tantos bits como indican los 5 bits bajos de R4 (de 0 a 31), entrando ceros por la derecha (multiplica por 2^n), y guarda el resultado en R6.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 << R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000000100 0x04 SLL
+
+── SRL
+R6 ← R2 >>> R4
+Desplaza R2 a la derecha tantos bits como indican los 5 bits bajos de R4 (de 0 a 31), entrando ceros por la izquierda (desplazamiento lógico), y guarda el resultado en R6.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 >>> R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000000110 0x06 SRL
+
+── SRA
+R6 ← R2 >> R4
+Desplaza R2 a la derecha tantos bits como indican los 5 bits bajos de R4 (de 0 a 31), copiando el bit de signo (desplazamiento aritmético: divide entre 2^n redondeando hacia abajo), y guarda el resultado en R6.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 >> R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000000111 0x07 SRA
+
+── MULT
+R6 ← R2 × R4
+Multiplica los enteros con signo R2 y R4 y guarda en R6 los 32 bits bajos del producto. En DLX la multiplicación de enteros se hace en la unidad de multiplicación de coma flotante.
+ID: Se decodifica y se leen R2 y R4.
+fmultEX: En fmultEX, la unidad de multiplicación: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000011000 0x18 MULT
+
+── MULTU
+R6 ← R2 × R4
+Multiplica los enteros sin signo R2 y R4 y guarda en R6 los 32 bits bajos del producto. En DLX la multiplicación de enteros se hace en la unidad de multiplicación de coma flotante.
+ID: Se decodifica y se leen R2 y R4.
+fmultEX: En fmultEX, la unidad de multiplicación: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000011001 0x19 MULTU
+
+── DIV
+R6 ← R2 ÷ R4
+Divide R2 entre R4 (enteros con signo) y guarda en R6 el cociente, truncado hacia cero. Dividir entre 0 detiene la simulación con un error. En DLX la división de enteros se hace en la unidad de división de coma flotante.
+ID: Se decodifica y se leen R2 y R4.
+fdivEX: En fdivEX, la unidad de división: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000011010 0x1A DIV
+
+── DIVU
+R6 ← R2 ÷ R4
+Divide R2 entre R4 (enteros sin signo) y guarda en R6 el cociente, truncado hacia cero. Dividir entre 0 detiene la simulación con un error. En DLX la división de enteros se hace en la unidad de división de coma flotante.
+ID: Se decodifica y se leen R2 y R4.
+fdivEX: En fdivEX, la unidad de división: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000011011 0x1B DIVU
+
+── ADD
+R6 ← R2 + R4
+Suma R2 y R4 (enteros con signo) y guarda el resultado en R6. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 + R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100000 0x20 ADD
+
+── ADDU
+R6 ← R2 + R4
+Suma R2 y R4 (enteros sin signo) y guarda el resultado en R6. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 + R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100001 0x21 ADDU
+
+── SUB
+R6 ← R2 - R4
+Resta R4 a R2 (enteros con signo) y guarda el resultado en R6. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 - R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100010 0x22 SUB
+
+── SUBU
+R6 ← R2 - R4
+Resta R4 a R2 (enteros sin signo) y guarda el resultado en R6. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 - R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100011 0x23 SUBU
+
+── AND
+R6 ← R2 AND R4
+Hace la operación AND bit a bit entre R2 y R4 y guarda el resultado en R6.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 AND R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100100 0x24 AND
+
+── OR
+R6 ← R2 OR R4
+Hace la operación OR bit a bit entre R2 y R4 y guarda el resultado en R6.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 OR R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100101 0x25 OR
+
+── XOR
+R6 ← R2 XOR R4
+Hace la operación XOR bit a bit entre R2 y R4 y guarda el resultado en R6.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 XOR R4.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000100110 0x26 XOR
+
+── SEQ
+R6 ← (R2 = R4) ? 1 : 0
+Compara R2 con R4 como enteros con signo: si R2 es igual a R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 = R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000101000 0x28 SEQ
+
+── SNE
+R6 ← (R2 ≠ R4) ? 1 : 0
+Compara R2 con R4 como enteros con signo: si R2 es distinto de R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≠ R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000101001 0x29 SNE
+
+── SLT
+R6 ← (R2 < R4) ? 1 : 0
+Compara R2 con R4 como enteros con signo: si R2 es menor que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 < R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000101010 0x2A SLT
+
+── SGT
+R6 ← (R2 > R4) ? 1 : 0
+Compara R2 con R4 como enteros con signo: si R2 es mayor que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 > R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000101011 0x2B SGT
+
+── SLE
+R6 ← (R2 ≤ R4) ? 1 : 0
+Compara R2 con R4 como enteros con signo: si R2 es menor o igual que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≤ R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000101100 0x2C SLE
+
+── SGE
+R6 ← (R2 ≥ R4) ? 1 : 0
+Compara R2 con R4 como enteros con signo: si R2 es mayor o igual que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≥ R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000101101 0x2D SGE
+
+── MOVF
+F6 ← F2
+Copia F2 en F6 (un número de simple precisión).
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula F2.
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 F2 | rs2 00100 sin uso | rd 00110 F6 | función 00000110010 0x32 MOVF
+
+── MOVD
+F6:F7 ← F2:F3
+Copia el par F2:F3 en F6:F7 (un número de doble precisión).
+ID: Se decodifica y se leen F2 y F3.
+EX: En intEX, la unidad de enteros: se calcula F2:F3.
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 F2:F3 | rs2 00100 sin uso | rd 00110 F6:F7 | función 00000110011 0x33 MOVD
+
+── MOVFP2I
+R6 ← F2
+Copia los 32 bits de F2 en el registro entero R6, sin convertirlos.
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula F2.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 F2 | rs2 00100 sin uso | rd 00110 R6 | función 00000110100 0x34 MOVFP2I
+
+── MOVI2FP
+F6 ← R2
+Copia los 32 bits de R2 en el registro de coma flotante F6, sin convertirlos.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2.
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 sin uso | rd 00110 F6 | función 00000110101 0x35 MOVI2FP
+
+── SEQU
+R6 ← (R2 = R4) ? 1 : 0
+Compara R2 con R4 como enteros sin signo: si R2 es igual a R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 = R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000010000 0x10 SEQU
+
+── SNEU
+R6 ← (R2 ≠ R4) ? 1 : 0
+Compara R2 con R4 como enteros sin signo: si R2 es distinto de R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≠ R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000010001 0x11 SNEU
+
+── SLTU
+R6 ← (R2 < R4) ? 1 : 0
+Compara R2 con R4 como enteros sin signo: si R2 es menor que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 < R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000010010 0x12 SLTU
+
+── SGTU
+R6 ← (R2 > R4) ? 1 : 0
+Compara R2 con R4 como enteros sin signo: si R2 es mayor que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 > R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000010011 0x13 SGTU
+
+── SLEU
+R6 ← (R2 ≤ R4) ? 1 : 0
+Compara R2 con R4 como enteros sin signo: si R2 es menor o igual que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≤ R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000010100 0x14 SLEU
+
+── SGEU
+R6 ← (R2 ≥ R4) ? 1 : 0
+Compara R2 con R4 como enteros sin signo: si R2 es mayor o igual que R4, R6 vale 1; si no, 0.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≥ R4) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R6.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | función 00000010101 0x15 SGEU
+
+── ADDF
+F6 ← F2 + F4
+Suma los números de simple precisión (32 bits) F2 y F4 y guarda el resultado en F6, redondeado según IEEE 754.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | función 00000000000 0x00 ADDF
+
+── SUBF
+F6 ← F2 - F4
+Resta F4 a F2, números de simple precisión (32 bits), y guarda el resultado en F6.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | función 00000000001 0x01 SUBF
+
+── MULTF
+F6 ← F2 × F4
+Multiplica los números de simple precisión (32 bits) F2 y F4 y guarda el resultado en F6, redondeado según IEEE 754.
+ID: Se decodifica y se leen F2 y F4.
+fmultEX: En fmultEX, la unidad de multiplicación: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | función 00000000010 0x02 MULTF
+
+── DIVF
+F6 ← F2 ÷ F4
+Divide F2 entre F4, números de simple precisión (32 bits), y guarda el resultado en F6. Dividir entre 0 da ±Infinito (o NaN si F2 también es 0), como dice IEEE 754.
+ID: Se decodifica y se leen F2 y F4.
+fdivEX: En fdivEX, la unidad de división: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | función 00000000011 0x03 DIVF
+
+── ADDD
+F6:F7 ← F2:F3 + F4:F5
+Suma los números de doble precisión (64 bits) F2:F3 y F4:F5 y guarda el resultado en F6:F7, redondeado según IEEE 754.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | función 00000000100 0x04 ADDD
+
+── SUBD
+F6:F7 ← F2:F3 - F4:F5
+Resta F4:F5 a F2:F3, números de doble precisión (64 bits), y guarda el resultado en F6:F7.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | función 00000000101 0x05 SUBD
+
+── MULTD
+F6:F7 ← F2:F3 × F4:F5
+Multiplica los números de doble precisión (64 bits) F2:F3 y F4:F5 y guarda el resultado en F6:F7, redondeado según IEEE 754.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+fmultEX: En fmultEX, la unidad de multiplicación: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | función 00000000110 0x06 MULTD
+
+── DIVD
+F6:F7 ← F2:F3 ÷ F4:F5
+Divide F2:F3 entre F4:F5, números de doble precisión (64 bits), y guarda el resultado en F6:F7. Dividir entre 0 da ±Infinito (o NaN si F2:F3 también es 0), como dice IEEE 754.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+fdivEX: En fdivEX, la unidad de división: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | función 00000000111 0x07 DIVD
+
+── CVTF2D
+F6:F7 ← double(F2)
+Convierte el número de simple precisión de F2 a doble precisión y lo guarda en F6:F7 (sin perder precisión).
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula double(F2).
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 sin uso | fd 00110 F6:F7 | función 00000001000 0x08 CVTF2D
+
+── CVTF2I
+F6 ← int(F2)
+Convierte el número de simple precisión de F2 en un entero de 32 bits con signo (trunca los decimales; NaN da 0 y lo que no cabe se satura) y lo guarda en F6. Para usarlo como entero, se mueve después con MOVFP2I.
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula int(F2).
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 sin uso | fd 00110 F6 | función 00000001001 0x09 CVTF2I
+
+── CVTD2F
+F6 ← float(F2:F3)
+Convierte el número de doble precisión de F2:F3 a simple precisión (redondeando al más cercano) y lo guarda en F6.
+ID: Se decodifica y se leen F2 y F3.
+EX: En intEX, la unidad de enteros: se calcula float(F2:F3).
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 sin uso | fd 00110 F6 | función 00000001010 0x0A CVTD2F
+
+── CVTD2I
+F6 ← int(F2:F3)
+Convierte el número de doble precisión de F2:F3 en un entero de 32 bits con signo (trunca los decimales; NaN da 0 y lo que no cabe se satura) y lo guarda en F6. Para usarlo como entero, se mueve después con MOVFP2I.
+ID: Se decodifica y se leen F2 y F3.
+EX: En intEX, la unidad de enteros: se calcula int(F2:F3).
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 sin uso | fd 00110 F6 | función 00000001011 0x0B CVTD2I
+
+── CVTI2F
+F6 ← float(F2)
+Toma F2 como un entero de 32 bits con signo y lo convierte a simple precisión en F6. El entero suele llegar a F2 con MOVI2FP.
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula float(F2).
+MEM: No accede a la memoria.
+WB: Se escribe F6.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 sin uso | fd 00110 F6 | función 00000001100 0x0C CVTI2F
+
+── CVTI2D
+F6:F7 ← double(F2)
+Toma F2 como un entero de 32 bits con signo y lo convierte a doble precisión en F6:F7 (sin perder precisión). El entero suele llegar a F2 con MOVI2FP.
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula double(F2).
+MEM: No accede a la memoria.
+WB: Se escriben F6 y F7.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 sin uso | fd 00110 F6:F7 | función 00000001101 0x0D CVTI2D
+
+── EQF
+FPSR ← (F2 = F4) ? 1 : 0
+Compara F2 con F4 (números de simple precisión): si F2 es igual a F4, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 sin uso | función 00000010000 0x10 EQF
+
+── NEF
+FPSR ← (F2 ≠ F4) ? 1 : 0
+Compara F2 con F4 (números de simple precisión): si F2 es distinto de F4, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 sin uso | función 00000010001 0x11 NEF
+
+── LTF
+FPSR ← (F2 < F4) ? 1 : 0
+Compara F2 con F4 (números de simple precisión): si F2 es menor que F4, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 sin uso | función 00000010010 0x12 LTF
+
+── GTF
+FPSR ← (F2 > F4) ? 1 : 0
+Compara F2 con F4 (números de simple precisión): si F2 es mayor que F4, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 sin uso | función 00000010011 0x13 GTF
+
+── LEF
+FPSR ← (F2 ≤ F4) ? 1 : 0
+Compara F2 con F4 (números de simple precisión): si F2 es menor o igual que F4, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 sin uso | función 00000010100 0x14 LEF
+
+── GEF
+FPSR ← (F2 ≥ F4) ? 1 : 0
+Compara F2 con F4 (números de simple precisión): si F2 es mayor o igual que F4, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2 y F4.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 sin uso | función 00000010101 0x15 GEF
+
+── EQD
+FPSR ← (F2:F3 = F4:F5) ? 1 : 0
+Compara F2:F3 con F4:F5 (números de doble precisión): si F2:F3 es igual a F4:F5, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 sin uso | función 00000011000 0x18 EQD
+
+── NED
+FPSR ← (F2:F3 ≠ F4:F5) ? 1 : 0
+Compara F2:F3 con F4:F5 (números de doble precisión): si F2:F3 es distinto de F4:F5, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 sin uso | función 00000011001 0x19 NED
+
+── LTD
+FPSR ← (F2:F3 < F4:F5) ? 1 : 0
+Compara F2:F3 con F4:F5 (números de doble precisión): si F2:F3 es menor que F4:F5, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 sin uso | función 00000011010 0x1A LTD
+
+── GTD
+FPSR ← (F2:F3 > F4:F5) ? 1 : 0
+Compara F2:F3 con F4:F5 (números de doble precisión): si F2:F3 es mayor que F4:F5, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 sin uso | función 00000011011 0x1B GTD
+
+── LED
+FPSR ← (F2:F3 ≤ F4:F5) ? 1 : 0
+Compara F2:F3 con F4:F5 (números de doble precisión): si F2:F3 es menor o igual que F4:F5, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 sin uso | función 00000011100 0x1C LED
+
+── GED
+FPSR ← (F2:F3 ≥ F4:F5) ? 1 : 0
+Compara F2:F3 con F4:F5 (números de doble precisión): si F2:F3 es mayor o igual que F4:F5, pone el bit FPSR a 1; si no, a 0. Después, BFPT y BFPF saltan según FPSR.
+ID: Se decodifica y se leen F2, F3, F4 y F5.
+faddEX: En faddEX, la unidad de suma de coma flotante: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: Se escribe FPSR.
+Tipo F (coma flotante): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 sin uso | función 00000011101 0x1D GED
+
+── J
+PC ← 0x00000124 «adelante»
+Salta siempre a 0x00000124 «adelante». El destino es relativo a la instrucción siguiente: PC + 4 + 32.
+ID: Se decodifica y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo J (salto): opcode 000010 0x02 J | desplazamiento 00000000000000000000100000 32
+
+── JAL
+R31 ← 0x00000104; PC ← 0x00000124 «adelante»
+Guarda en R31 la dirección de vuelta (0x00000104) y salta a 0x00000124 «adelante»: es la llamada a una subrutina, que vuelve con JR R31.
+ID: Se decodifica y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: Se escribe R31.
+Tipo J (salto): opcode 000011 0x03 JAL | desplazamiento 00000000000000000000100000 32
+
+── BEQZ
+si R2 = 0: PC ← 0x00000124 «adelante»
+Si R2 vale 0, salta a 0x00000124 «adelante»; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 + 32. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee R2 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000100 0x04 BEQZ | rs1 00010 R2 | rd 00100 sin uso | inmediato 0000000000100000 32 (0x0020)
+
+── BNEZ
+si R2 ≠ 0: PC ← 0x00000124 «adelante»
+Si R2 no vale 0, salta a 0x00000124 «adelante»; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 + 32. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee R2 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000101 0x05 BNEZ | rs1 00010 R2 | rd 00100 sin uso | inmediato 0000000000100000 32 (0x0020)
+
+── BFPT
+si FPSR = 1: PC ← 0x00000124 «adelante»
+Si el bit FPSR vale 1 (la última comparación de coma flotante fue cierta), salta a 0x00000124 «adelante»; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 + 32. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee FPSR y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000110 0x06 BFPT | rs1 00010 sin uso | rd 00100 sin uso | inmediato 0000000000100000 32 (0x0020)
+
+── BFPF
+si FPSR = 0: PC ← 0x00000124 «adelante»
+Si el bit FPSR vale 0 (la última comparación de coma flotante fue falsa), salta a 0x00000124 «adelante»; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 + 32. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee FPSR y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000111 0x07 BFPF | rs1 00010 sin uso | rd 00100 sin uso | inmediato 0000000000100000 32 (0x0020)
+
+── ADDI
+R4 ← R2 + 32
+Suma a R2 el inmediato 32 (16 bits, extendido con su signo a 32) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 + 32.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001000 0x08 ADDI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── ADDUI
+R4 ← R2 + 0x0020
+Suma a R2 el inmediato 0x0020 (32; 16 bits, extendido con ceros) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 + 0x0020.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001001 0x09 ADDUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SUBI
+R4 ← R2 - 32
+Resta a R2 el inmediato 32 (16 bits, extendido con su signo a 32) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 - 32.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001010 0x0A SUBI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SUBUI
+R4 ← R2 - 0x0020
+Resta a R2 el inmediato 0x0020 (32; 16 bits, extendido con ceros) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 - 0x0020.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001011 0x0B SUBUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── ANDI
+R4 ← R2 AND 0x0020
+Hace la operación AND bit a bit entre R2 y el inmediato 0x0020 (32; 16 bits, extendido con ceros) y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 AND 0x0020.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001100 0x0C ANDI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── ORI
+R4 ← R2 OR 0x0020
+Hace la operación OR bit a bit entre R2 y el inmediato 0x0020 (32; 16 bits, extendido con ceros) y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 OR 0x0020.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001101 0x0D ORI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── XORI
+R4 ← R2 XOR 0x0020
+Hace la operación XOR bit a bit entre R2 y el inmediato 0x0020 (32; 16 bits, extendido con ceros) y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 XOR 0x0020.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001110 0x0E XORI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LHI
+R4 ← 0x0020 << 16
+Pone el inmediato 0x0020 en los 16 bits altos de R4 y los 16 bajos a 0: R4 = 0x00200000. Con ORI se completan después los 16 bits bajos (así se carga una constante de 32 bits).
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula 0x0020 << 16 = 0x00200000.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001111 0x0F LHI | rs1 00010 sin uso | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── RFE
+RFE
+Vuelve de una excepción (Return From Exception). THUMDER no tiene excepciones: detiene la simulación con un error.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo J (salto): opcode 010000 0x10 RFE | desplazamiento 00000000000000000000100000 sin uso
+
+── TRAP
+TRAP 32
+El trap 32 no existe en DLX: detiene la simulación con un error.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000100000 32
+
+── JR
+PC ← R2
+Salta a la dirección que hay en R2.
+ID: Se decodifica, se lee R2 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 010010 0x12 JR | rs1 00010 R2 | rd 00100 sin uso | inmediato 0000000000100000 sin uso
+
+── JALR
+R31 ← 0x00000104; PC ← R2
+Guarda en R31 la dirección de vuelta (0x00000104) y salta a la dirección que hay en R2: llama a una subrutina cuya dirección se calcula al ejecutar.
+ID: Se decodifica, se lee R2 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: Se escribe R31.
+Tipo I (inmediato): opcode 010011 0x13 JALR | rs1 00010 R2 | rd 00100 sin uso | inmediato 0000000000100000 sin uso
+
+── SLLI
+R4 ← R2 << 0
+Desplaza R2 a la izquierda 0 bits, entrando ceros por la derecha (multiplica por 2^n), y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 << 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 010100 0x14 SLLI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SRLI
+R4 ← R2 >>> 0
+Desplaza R2 a la derecha 0 bits, entrando ceros por la izquierda (desplazamiento lógico), y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 >>> 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 010110 0x16 SRLI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SRAI
+R4 ← R2 >> 0
+Desplaza R2 a la derecha 0 bits, copiando el bit de signo (desplazamiento aritmético: divide entre 2^n redondeando hacia abajo), y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 >> 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 010111 0x17 SRAI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SEQI
+R4 ← (R2 = 32) ? 1 : 0
+Compara R2 con el inmediato 32 (16 bits, extendido con su signo a 32) como enteros con signo: si R2 es igual a el inmediato 32 (16 bits, extendido con su signo a 32), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 = 32) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 011000 0x18 SEQI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SNEI
+R4 ← (R2 ≠ 32) ? 1 : 0
+Compara R2 con el inmediato 32 (16 bits, extendido con su signo a 32) como enteros con signo: si R2 es distinto de el inmediato 32 (16 bits, extendido con su signo a 32), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≠ 32) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 011001 0x19 SNEI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SLTI
+R4 ← (R2 < 32) ? 1 : 0
+Compara R2 con el inmediato 32 (16 bits, extendido con su signo a 32) como enteros con signo: si R2 es menor que el inmediato 32 (16 bits, extendido con su signo a 32), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 < 32) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 011010 0x1A SLTI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SGTI
+R4 ← (R2 > 32) ? 1 : 0
+Compara R2 con el inmediato 32 (16 bits, extendido con su signo a 32) como enteros con signo: si R2 es mayor que el inmediato 32 (16 bits, extendido con su signo a 32), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 > 32) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 011011 0x1B SGTI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SLEI
+R4 ← (R2 ≤ 32) ? 1 : 0
+Compara R2 con el inmediato 32 (16 bits, extendido con su signo a 32) como enteros con signo: si R2 es menor o igual que el inmediato 32 (16 bits, extendido con su signo a 32), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≤ 32) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 011100 0x1C SLEI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SGEI
+R4 ← (R2 ≥ 32) ? 1 : 0
+Compara R2 con el inmediato 32 (16 bits, extendido con su signo a 32) como enteros con signo: si R2 es mayor o igual que el inmediato 32 (16 bits, extendido con su signo a 32), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≥ 32) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 011101 0x1D SGEI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LB
+R4 ← Mem[R2 + 32]
+Lee 1 byte de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo), lo extiende con su signo a 32 bits y lo guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se lee 1 byte de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100000 0x20 LB | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LH
+R4 ← Mem[R2 + 32]
+Lee 2 bytes (media palabra) de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo), los extiende con su signo a 32 bits y los guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se leen 2 bytes (media palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100001 0x21 LH | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LW
+R4 ← Mem[R2 + 32]
+Lee 4 bytes (una palabra) de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo), y los guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LBU
+R4 ← Mem[R2 + 32]
+Lee 1 byte de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo), lo extiende con ceros a 32 bits y lo guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se lee 1 byte de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100100 0x24 LBU | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LHU
+R4 ← Mem[R2 + 32]
+Lee 2 bytes (media palabra) de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo), los extiende con ceros a 32 bits y los guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se leen 2 bytes (media palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100101 0x25 LHU | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LF
+F4 ← Mem[R2 + 32]
+Lee 4 bytes (una palabra) de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo): un número de simple precisión, que guarda en F4 sin convertirlo.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe F4.
+Tipo I (inmediato): opcode 100110 0x26 LF | rs1 00010 R2 | rd 00100 F4 | inmediato 0000000000100000 32 (0x0020)
+
+── LD
+F4:F5 ← Mem[R2 + 32]
+Lee 8 bytes (una doble palabra) de la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo): un número de doble precisión, que guarda en el par F4:F5 (el primer registro, los 4 bytes de la dirección; el segundo, los 4 siguientes).
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se leen 8 bytes (una doble palabra) de la memoria.
+WB: Se escriben F4 y F5.
+Tipo I (inmediato): opcode 100111 0x27 LD | rs1 00010 R2 | rd 00100 F4:F5 | inmediato 0000000000100000 32 (0x0020)
+
+── SB
+Mem[R2 + 32] ← R4
+Escribe el byte bajo (8 bits) de R4 en la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se escribe 1 byte en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101000 0x28 SB | rs1 00010 R2 | rs2 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SH
+Mem[R2 + 32] ← R4
+Escribe los 16 bits bajos de R4 en la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se escriben 2 bytes (media palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101001 0x29 SH | rs1 00010 R2 | rs2 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SW
+Mem[R2 + 32] ← R4
+Escribe la palabra (32 bits) de R4 en la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se escriben 4 bytes (una palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101011 0x2B SW | rs1 00010 R2 | rs2 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SF
+Mem[R2 + 32] ← F4
+Escribe los 4 bytes de F4 (simple precisión) en la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2 y F4.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se escriben 4 bytes (una palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101110 0x2E SF | rs1 00010 R2 | rs2 00100 F4 | inmediato 0000000000100000 32 (0x0020)
+
+── SD
+Mem[R2 + 32] ← F4:F5
+Escribe los 8 bytes del par F4:F5 (doble precisión) en la memoria, en la dirección R2 + 32 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2, F4 y F5.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 32.
+MEM: Se escriben 8 bytes (una doble palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101111 0x2F SD | rs1 00010 R2 | rs2 00100 F4:F5 | inmediato 0000000000100000 32 (0x0020)
+
+── SEQUI
+R4 ← (R2 = 0x0020) ? 1 : 0
+Compara R2 con el inmediato 0x0020 (32; 16 bits, extendido con ceros) como enteros sin signo: si R2 es igual a el inmediato 0x0020 (32; 16 bits, extendido con ceros), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 = 0x0020) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 110000 0x30 SEQUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SNEUI
+R4 ← (R2 ≠ 0x0020) ? 1 : 0
+Compara R2 con el inmediato 0x0020 (32; 16 bits, extendido con ceros) como enteros sin signo: si R2 es distinto de el inmediato 0x0020 (32; 16 bits, extendido con ceros), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≠ 0x0020) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 110001 0x31 SNEUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SLTUI
+R4 ← (R2 < 0x0020) ? 1 : 0
+Compara R2 con el inmediato 0x0020 (32; 16 bits, extendido con ceros) como enteros sin signo: si R2 es menor que el inmediato 0x0020 (32; 16 bits, extendido con ceros), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 < 0x0020) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 110010 0x32 SLTUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SGTUI
+R4 ← (R2 > 0x0020) ? 1 : 0
+Compara R2 con el inmediato 0x0020 (32; 16 bits, extendido con ceros) como enteros sin signo: si R2 es mayor que el inmediato 0x0020 (32; 16 bits, extendido con ceros), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 > 0x0020) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 110011 0x33 SGTUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SLEUI
+R4 ← (R2 ≤ 0x0020) ? 1 : 0
+Compara R2 con el inmediato 0x0020 (32; 16 bits, extendido con ceros) como enteros sin signo: si R2 es menor o igual que el inmediato 0x0020 (32; 16 bits, extendido con ceros), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≤ 0x0020) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 110100 0x34 SLEUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SGEUI
+R4 ← (R2 ≥ 0x0020) ? 1 : 0
+Compara R2 con el inmediato 0x0020 (32; 16 bits, extendido con ceros) como enteros sin signo: si R2 es mayor o igual que el inmediato 0x0020 (32; 16 bits, extendido con ceros), R4 vale 1; si no, 0.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula (R2 ≥ 0x0020) ? 1 : 0.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 110101 0x35 SGEUI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── ADD to R0
+R0 ← R2 + R4
+Suma R2 y R4 (enteros con signo) y guarda el resultado en R0. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento). R0 vale siempre 0: el resultado se descarta.
+ID: Se decodifica y se leen R2 y R4.
+EX: En intEX, la unidad de enteros: se calcula R2 + R4.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00000 R0 | función 00000100000 0x20 ADD
+
+── MULT to R0
+R0 ← R2 × R4
+Multiplica los enteros con signo R2 y R4 y guarda en R0 los 32 bits bajos del producto. En DLX la multiplicación de enteros se hace en la unidad de multiplicación de coma flotante. R0 vale siempre 0: el resultado se descarta.
+ID: Se decodifica y se leen R2 y R4.
+fmultEX: En fmultEX, la unidad de multiplicación: tarda los ciclos que tenga esa unidad en la configuración.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00000 R0 | función 00000011000 0x18 MULT
+
+── MOVFP2I to R0
+R0 ← F2
+Copia los 32 bits de F2 en el registro entero R0, sin convertirlos. R0 vale siempre 0: el resultado se descarta.
+ID: Se decodifica y se lee F2.
+EX: En intEX, la unidad de enteros: se calcula F2.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo R (registro-registro): opcode 000000 0x00 | rs1 00010 F2 | rs2 00100 sin uso | rd 00000 R0 | función 00000110100 0x34 MOVFP2I
+
+── ADDI to R0
+R0 ← R2 + 8
+Suma a R2 el inmediato 8 (16 bits, extendido con su signo a 32) y guarda el resultado en R0. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento). R0 vale siempre 0: el resultado se descarta.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 + 8.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 001000 0x08 ADDI | rs1 00010 R2 | rd 00000 R0 | inmediato 0000000000001000 8 (0x0008)
+
+── LHI to R0
+R0 ← 0x0008 << 16
+Pone el inmediato 0x0008 en los 16 bits altos de R0 y los 16 bajos a 0: R0 = 0x00080000. Con ORI se completan después los 16 bits bajos (así se carga una constante de 32 bits). R0 vale siempre 0: el resultado se descarta.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula 0x0008 << 16 = 0x00080000.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 001111 0x0F LHI | rs1 00010 sin uso | rd 00000 R0 | inmediato 0000000000001000 8 (0x0008)
+
+── LW to R0
+R0 ← Mem[R2 + 8]
+Lee 4 bytes (una palabra) de la memoria, en la dirección R2 + 8 (la base más el desplazamiento, extendido con su signo), y los guarda en R0. R0 vale siempre 0: el resultado se descarta.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 8.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00000 R0 | inmediato 0000000000001000 8 (0x0008)
+
+── ADDI from R0
+R4 ← R0 + -2
+Suma a R0 el inmediato -2 (16 bits, extendido con su signo a 32) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento). Como R0 vale siempre 0, R4 recibe -2: así se carga una constante de 16 bits.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula R0 + -2.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001000 0x08 ADDI | rs1 00000 R0 | rd 00100 R4 | inmediato 1111111111111110 -2 (0xFFFE)
+
+── ADDUI from R0
+R4 ← R0 + 0xFFFE
+Suma a R0 el inmediato 0xFFFE (65534; 16 bits, extendido con ceros) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento). Como R0 vale siempre 0, R4 recibe 0xFFFE: así se carga una constante de 16 bits.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula R0 + 0xFFFE.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001001 0x09 ADDUI | rs1 00000 R0 | rd 00100 R4 | inmediato 1111111111111110 -2 (0xFFFE)
+
+── SUBI from R0
+R4 ← R0 - -2
+Resta a R0 el inmediato -2 (16 bits, extendido con su signo a 32) y guarda el resultado en R4. Es una operación de 32 bits: si el resultado no cabe, se queda con sus 32 bits bajos (no hay excepción por desbordamiento).
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula R0 - -2.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001010 0x0A SUBI | rs1 00000 R0 | rd 00100 R4 | inmediato 1111111111111110 -2 (0xFFFE)
+
+── ANDI from R0
+R4 ← R0 AND 0xFFFE
+Hace la operación AND bit a bit entre R0 y el inmediato 0xFFFE (65534; 16 bits, extendido con ceros) y guarda el resultado en R4.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula R0 AND 0xFFFE.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001100 0x0C ANDI | rs1 00000 R0 | rd 00100 R4 | inmediato 1111111111111110 -2 (0xFFFE)
+
+── ORI from R0
+R4 ← R0 OR 0xFFFE
+Hace la operación OR bit a bit entre R0 y el inmediato 0xFFFE (65534; 16 bits, extendido con ceros) y guarda el resultado en R4. Como R0 vale siempre 0, R4 recibe 0xFFFE: así se carga una constante de 16 bits.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula R0 OR 0xFFFE.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001101 0x0D ORI | rs1 00000 R0 | rd 00100 R4 | inmediato 1111111111111110 -2 (0xFFFE)
+
+── XORI from R0
+R4 ← R0 XOR 0xFFFE
+Hace la operación XOR bit a bit entre R0 y el inmediato 0xFFFE (65534; 16 bits, extendido con ceros) y guarda el resultado en R4. Como R0 vale siempre 0, R4 recibe 0xFFFE: así se carga una constante de 16 bits.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula R0 XOR 0xFFFE.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 001110 0x0E XORI | rs1 00000 R0 | rd 00100 R4 | inmediato 1111111111111110 -2 (0xFFFE)
+
+── LW with a label
+R4 ← Mem[0x00000020 «datos»]
+Lee 4 bytes (una palabra) de la memoria, en la dirección 0x00000020 «datos» (la base es R0, que vale 0), y los guarda en R4.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula la dirección 0x00000020.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100011 0x23 LW | rs1 00000 R0 | rd 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── LD with a label
+F4:F5 ← Mem[0x00000020 «datos»]
+Lee 8 bytes (una doble palabra) de la memoria, en la dirección 0x00000020 «datos» (la base es R0, que vale 0): un número de doble precisión, que guarda en el par F4:F5 (el primer registro, los 4 bytes de la dirección; el segundo, los 4 siguientes).
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula la dirección 0x00000020.
+MEM: Se leen 8 bytes (una doble palabra) de la memoria.
+WB: Se escriben F4 y F5.
+Tipo I (inmediato): opcode 100111 0x27 LD | rs1 00000 R0 | rd 00100 F4:F5 | inmediato 0000000000100000 32 (0x0020)
+
+── SW with a label
+Mem[0x00000020 «datos»] ← R4
+Escribe la palabra (32 bits) de R4 en la memoria, en la dirección 0x00000020 «datos» (la base es R0, que vale 0).
+ID: Se decodifica y se lee R4.
+EX: En intEX, la unidad de enteros: se calcula la dirección 0x00000020.
+MEM: Se escriben 4 bytes (una palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101011 0x2B SW | rs1 00000 R0 | rs2 00100 R4 | inmediato 0000000000100000 32 (0x0020)
+
+── SD with a label
+Mem[0x00000020 «datos»] ← F4:F5
+Escribe los 8 bytes del par F4:F5 (doble precisión) en la memoria, en la dirección 0x00000020 «datos» (la base es R0, que vale 0).
+ID: Se decodifica y se leen F4 y F5.
+EX: En intEX, la unidad de enteros: se calcula la dirección 0x00000020.
+MEM: Se escriben 8 bytes (una doble palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101111 0x2F SD | rs1 00000 R0 | rs2 00100 F4:F5 | inmediato 0000000000100000 32 (0x0020)
+
+── LW without a label
+R4 ← Mem[0x00000024]
+Lee 4 bytes (una palabra) de la memoria, en la dirección 0x00000024 (la base es R0, que vale 0), y los guarda en R4.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se calcula la dirección 0x00000024.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100011 0x23 LW | rs1 00000 R0 | rd 00100 R4 | inmediato 0000000000100100 36 (0x0024)
+
+── LW without displacement
+R4 ← Mem[R2]
+Lee 4 bytes (una palabra) de la memoria, en la dirección R2 (la base más el desplazamiento, extendido con su signo), y los guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000000000 0 (0x0000)
+
+── SF without displacement
+Mem[R2] ← F4
+Escribe los 4 bytes de F4 (simple precisión) en la memoria, en la dirección R2 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2 y F4.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2.
+MEM: Se escriben 4 bytes (una palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101110 0x2E SF | rs1 00010 R2 | rs2 00100 F4 | inmediato 0000000000000000 0 (0x0000)
+
+── BEQZ without displacement
+si R2 = 0: PC ← 0x00000104
+Si R2 vale 0, salta a 0x00000104; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 + 0. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee R2 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000100 0x04 BEQZ | rs1 00010 R2 | rd 00100 sin uso | inmediato 0000000000000000 0 (0x0000)
+
+── J without displacement
+PC ← 0x00000104
+Salta siempre a 0x00000104. El destino es relativo a la instrucción siguiente: PC + 4 + 0.
+ID: Se decodifica y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo J (salto): opcode 000010 0x02 J | desplazamiento 00000000000000000000000000 0
+
+── LW backwards
+R4 ← Mem[R2 - 8]
+Lee 4 bytes (una palabra) de la memoria, en la dirección R2 - 8 (la base más el desplazamiento, extendido con su signo), y los guarda en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 - 8.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00100 R4 | inmediato 1111111111111000 -8 (0xFFF8)
+
+── SF backwards
+Mem[R2 - 8] ← F4
+Escribe los 4 bytes de F4 (simple precisión) en la memoria, en la dirección R2 - 8 (la base más el desplazamiento, extendido con su signo).
+ID: Se decodifica y se leen R2 y F4.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 - 8.
+MEM: Se escriben 4 bytes (una palabra) en la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 101110 0x2E SF | rs1 00010 R2 | rs2 00100 F4 | inmediato 1111111111111000 -8 (0xFFF8)
+
+── BEQZ backwards
+si R2 = 0: PC ← 0x000000FC «atras»
+Si R2 vale 0, salta a 0x000000FC «atras»; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 - 8. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee R2 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000100 0x04 BEQZ | rs1 00010 R2 | rd 00100 sin uso | inmediato 1111111111111000 -8 (0xFFF8)
+
+── BFPF backwards
+si FPSR = 0: PC ← 0x000000FC «atras»
+Si el bit FPSR vale 0 (la última comparación de coma flotante fue falsa), salta a 0x000000FC «atras»; si no, sigue con la instrucción siguiente (0x00000104). El destino es relativo a la instrucción siguiente: PC + 4 - 8. THUMDER lo resuelve en ID y supone que no se salta: si se salta, se anula la instrucción que ya se había leído.
+ID: Se decodifica, se lee FPSR y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 000111 0x07 BFPF | rs1 00010 sin uso | rd 00100 sin uso | inmediato 1111111111111000 -8 (0xFFF8)
+
+── J backwards
+PC ← 0x000000FC «atras»
+Salta siempre a 0x000000FC «atras». El destino es relativo a la instrucción siguiente: PC + 4 - 8.
+ID: Se decodifica y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo J (salto): opcode 000010 0x02 J | desplazamiento 11111111111111111111111000 -8
+
+── JAL backwards
+R31 ← 0x00000104; PC ← 0x000000FC «atras»
+Guarda en R31 la dirección de vuelta (0x00000104) y salta a 0x000000FC «atras»: es la llamada a una subrutina, que vuelve con JR R31.
+ID: Se decodifica y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: Se escribe R31.
+Tipo J (salto): opcode 000011 0x03 JAL | desplazamiento 11111111111111111111111000 -8
+
+── LF to F0
+F0 ← Mem[R2 + 8]
+Lee 4 bytes (una palabra) de la memoria, en la dirección R2 + 8 (la base más el desplazamiento, extendido con su signo): un número de simple precisión, que guarda en F0 sin convertirlo.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula la dirección R2 + 8.
+MEM: Se leen 4 bytes (una palabra) de la memoria.
+WB: Se escribe F0.
+Tipo I (inmediato): opcode 100110 0x26 LF | rs1 00010 R2 | rd 00000 F0 | inmediato 0000000000001000 8 (0x0008)
+
+── SLLI of 1 bit
+R4 ← R2 << 1
+Desplaza R2 a la izquierda 1 bit, entrando ceros por la derecha (multiplica por 2^n), y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 << 1.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 010100 0x14 SLLI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000000001 1 (0x0001)
+
+── SRAI of 33 bits
+R4 ← R2 >> 1
+Desplaza R2 a la derecha 1 bit, copiando el bit de signo (desplazamiento aritmético: divide entre 2^n redondeando hacia abajo), y guarda el resultado en R4.
+ID: Se decodifica y se lee R2.
+EX: En intEX, la unidad de enteros: se calcula R2 >> 1.
+MEM: No accede a la memoria.
+WB: Se escribe R4.
+Tipo I (inmediato): opcode 010111 0x17 SRAI | rs1 00010 R2 | rd 00100 R4 | inmediato 0000000000100001 33 (0x0021)
+
+── JR R31
+PC ← R31
+Salta a la dirección que hay en R31. Con R31 vuelve de una subrutina llamada con JAL o JALR.
+ID: Se decodifica, se lee R31 y se decide el salto: si se salta, PC pasa al destino.
+EX: En intEX, la unidad de enteros: no hay nada que calcular.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo I (inmediato): opcode 010010 0x12 JR | rs1 11111 R31 | rd 00000 sin uso | inmediato 0000000000000000 sin uso
+
+── TRAP 0
+TRAP 0: fin del programa
+Termina el programa: la simulación se para cuando acaban las instrucciones anteriores.
+ID: Se decodifica; no lee ningún registro.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: No escribe ningún registro.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000000 0
+
+── TRAP 1
+TRAP 1: open()
+Abre un fichero (open). En THUMDER no hay ficheros: escribe un aviso en la consola y devuelve -1 en R1. Los parámetros están en la memoria, a partir de la dirección que hay en R14 (R14, R14 + 4, R14 + 8...), y el resultado va a R1.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000001 1
+
+── TRAP 2
+TRAP 2: close()
+Cierra un fichero (close): el primer parámetro es el descriptor; devuelve 0 en R1 para la entrada y las salidas (0, 1 y 2) y -1 para los demás. Los parámetros están en la memoria, a partir de la dirección que hay en R14 (R14, R14 + 4, R14 + 8...), y el resultado va a R1.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000010 2
+
+── TRAP 3
+TRAP 3: read()
+Lee de la entrada (read): los parámetros son el descriptor (0, la consola), la dirección del búfer y el número máximo de bytes. Copia la línea escrita al búfer y devuelve en R1 los bytes leídos; si no hay ninguna, espera a que la escribas en la consola. Los parámetros están en la memoria, a partir de la dirección que hay en R14 (R14, R14 + 4, R14 + 8...), y el resultado va a R1.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000011 3
+
+── TRAP 4
+TRAP 4: write()
+Escribe en la consola (write): los parámetros son el descriptor (1, la salida, o 2, los errores), la dirección del texto y su número de bytes; devuelve en R1 los bytes escritos. Los parámetros están en la memoria, a partir de la dirección que hay en R14 (R14, R14 + 4, R14 + 8...), y el resultado va a R1.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000100 4
+
+── TRAP 5
+TRAP 5: printf()
+Escribe un texto con formato (printf): el primer parámetro es la dirección de la cadena de formato (%d, %u, %x, %c, %s, %f...) y los siguientes, sus valores (los dobles ocupan 8 bytes). Devuelve en R1 la longitud del texto. Los parámetros están en la memoria, a partir de la dirección que hay en R14 (R14, R14 + 4, R14 + 8...), y el resultado va a R1.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000101 5
+
+── TRAP 6
+TRAP 6
+El trap 6 no existe en DLX: detiene la simulación con un error.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 00000000000000000000000110 6
+
+── the last trap
+TRAP 67108863
+El trap 67108863 no existe en DLX: detiene la simulación con un error.
+ID: Se decodifica y se lee R14.
+EX: En intEX, la unidad de enteros: se pide el servicio al sistema cuando terminan las instrucciones anteriores.
+MEM: No accede a la memoria.
+WB: Se escribe R1.
+Tipo J (salto): opcode 010001 0x11 TRAP | trap 11111111111111111111111111 67108863

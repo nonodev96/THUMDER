@@ -94,8 +94,8 @@ const TEXTS = {
       number,
       string
     >,
-    load: (size: string, where: string, d: string, extension: "signed" | "zero" | "none") =>
-      `Lee ${size} de la memoria, en la dirección ${where}, ${extension === "signed" ? "los extiende con su signo a 32 bits " : extension === "zero" ? "los extiende con ceros a 32 bits " : ""}y los guarda en ${d}.`,
+    load: (size: string, where: string, d: string, extension: "signed" | "zero" | "none", one: boolean) =>
+      `Lee ${size} de la memoria, en la dirección ${where}, ${extension === "none" ? "" : `${one ? "lo" : "los"} extiende con ${extension === "signed" ? "su signo" : "ceros"} a 32 bits `}y ${one ? "lo" : "los"} guarda en ${d}.`,
     fload: (size: string, where: string, d: string, isDouble: boolean) =>
       isDouble
         ? `Lee ${size} de la memoria, en la dirección ${where}: un número de doble precisión, que guarda en el par ${d} (el primer registro, los 4 bytes de la dirección; el segundo, los 4 siguientes).`
@@ -185,8 +185,8 @@ const TEXTS = {
     stageEXOperation: (summary: string) => `se calcula ${summary}.`,
     stageEXNothing: "no hay nada que calcular.",
     stageEXTrap: "se pide el servicio al sistema cuando terminan las instrucciones anteriores.",
-    stageMEMRead: (size: string) => `Se leen ${size} de la memoria.`,
-    stageMEMWrite: (size: string) => `Se escriben ${size} en la memoria.`,
+    stageMEMRead: (size: string, one: boolean) => `Se ${one ? "lee" : "leen"} ${size} de la memoria.`,
+    stageMEMWrite: (size: string, one: boolean) => `Se ${one ? "escribe" : "escriben"} ${size} en la memoria.`,
     stageMEMNothing: "No accede a la memoria.",
     stageWB: (writes: string, count: number) =>
       count ? `Se ${count === 1 ? "escribe" : "escriben"} ${writes}.` : "No escribe ningún registro.",
@@ -243,8 +243,8 @@ const TEXTS = {
     lhi: (value: number, d: string) =>
       `Puts the immediate ${hex(value, 4)} in the high 16 bits of ${d} and zeros in the low 16: ${d} = ${hex(value << 16)}. An ORI then fills the low 16 bits (this is how a 32-bit constant is loaded).`,
     sizes: { 1: "1 byte", 2: "2 bytes (a half word)", 4: "4 bytes (a word)", 8: "8 bytes (a double word)" } as Record<number, string>,
-    load: (size: string, where: string, d: string, extension: "signed" | "zero" | "none") =>
-      `Reads ${size} from memory at address ${where}, ${extension === "signed" ? "sign-extends them to 32 bits " : extension === "zero" ? "zero-extends them to 32 bits " : ""}and puts them in ${d}.`,
+    load: (size: string, where: string, d: string, extension: "signed" | "zero" | "none", one: boolean) =>
+      `Reads ${size} from memory at address ${where}, ${extension === "none" ? "" : `${extension === "signed" ? "sign" : "zero"}-extends ${one ? "it" : "them"} to 32 bits `}and puts ${one ? "it" : "them"} in ${d}.`,
     fload: (size: string, where: string, d: string, isDouble: boolean) =>
       isDouble
         ? `Reads ${size} from memory at address ${where}: a double precision number, which goes to the pair ${d} (the first register gets the 4 bytes at the address; the second, the next 4).`
@@ -336,8 +336,8 @@ const TEXTS = {
     stageEXOperation: (summary: string) => `${summary} is computed.`,
     stageEXNothing: "there is nothing to compute.",
     stageEXTrap: "the service is requested when the instructions before it finish.",
-    stageMEMRead: (size: string) => `${size} are read from memory.`,
-    stageMEMWrite: (size: string) => `${size} are written to memory.`,
+    stageMEMRead: (size: string, one: boolean) => `${size} ${one ? "is" : "are"} read from memory.`,
+    stageMEMWrite: (size: string, one: boolean) => `${size} ${one ? "is" : "are"} written to memory.`,
     stageMEMNothing: "It does not access memory.",
     stageWB: (writes: string, count: number) => (count ? `${writes} ${count === 1 ? "is" : "are"} written.` : "No register is written."),
     and: " and ",
@@ -475,7 +475,7 @@ export function describe(decoded: Decoded, context: DescriptionContext): Instruc
       summary = `${destination} ← Mem[${rs1 === 0 ? named(imm) : plus(R(rs1), imm)}]`;
       text =
         def.syntax === "load"
-          ? t.load(t.sizes[size.bytes], where, destination, size.extension)
+          ? t.load(t.sizes[size.bytes], where, destination, size.extension, size.bytes === 1)
           : t.fload(t.sizes[size.bytes], where, destination, isDouble);
       ex = t.stageEXAddress(rs1 === 0 ? hex(imm) : plus(R(rs1), imm));
       memory = { read: size.bytes };
@@ -606,7 +606,11 @@ export function describe(decoded: Decoded, context: DescriptionContext): Instruc
     },
     {
       stage: "MEM",
-      text: memory.read ? t.stageMEMRead(t.sizes[memory.read]) : memory.write ? t.stageMEMWrite(t.sizes[memory.write]) : t.stageMEMNothing,
+      text: memory.read
+        ? t.stageMEMRead(t.sizes[memory.read], memory.read === 1)
+        : memory.write
+          ? t.stageMEMWrite(t.sizes[memory.write], memory.write === 1)
+          : t.stageMEMNothing,
     },
     { stage: "WB", text: t.stageWB(list(written), written.length) },
   ];

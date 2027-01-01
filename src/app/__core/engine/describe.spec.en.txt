@@ -1,0 +1,1268 @@
+── NOP
+nothing
+Does nothing: it goes through the pipeline without reading or writing registers or memory.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 unused | rs2 00100 unused | rd 00110 unused | function 00000000000 0x00 NOP
+
+── SLL
+R6 ← R2 << R4
+Shifts R2 left by the low 5 bits of R4 (0 to 31), filling with zeros from the right (multiplies by 2^n), and puts the result in R6.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 << R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000000100 0x04 SLL
+
+── SRL
+R6 ← R2 >>> R4
+Shifts R2 right by the low 5 bits of R4 (0 to 31), filling with zeros from the left (logical shift), and puts the result in R6.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 >>> R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000000110 0x06 SRL
+
+── SRA
+R6 ← R2 >> R4
+Shifts R2 right by the low 5 bits of R4 (0 to 31), copying the sign bit (arithmetic shift: divides by 2^n rounding down), and puts the result in R6.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 >> R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000000111 0x07 SRA
+
+── MULT
+R6 ← R2 × R4
+Multiplies the signed integers R2 and R4 and puts the low 32 bits of the product in R6. In DLX, integer multiplication runs in the floating point multiplication unit.
+ID: It is decoded and R2 and R4 are read.
+fmultEX: In fmultEX, the multiplication unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000011000 0x18 MULT
+
+── MULTU
+R6 ← R2 × R4
+Multiplies the unsigned integers R2 and R4 and puts the low 32 bits of the product in R6. In DLX, integer multiplication runs in the floating point multiplication unit.
+ID: It is decoded and R2 and R4 are read.
+fmultEX: In fmultEX, the multiplication unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000011001 0x19 MULTU
+
+── DIV
+R6 ← R2 ÷ R4
+Divides R2 by R4 (signed integers) and puts the quotient, truncated towards zero, in R6. Dividing by 0 stops the simulation with an error. In DLX, integer division runs in the floating point division unit.
+ID: It is decoded and R2 and R4 are read.
+fdivEX: In fdivEX, the division unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000011010 0x1A DIV
+
+── DIVU
+R6 ← R2 ÷ R4
+Divides R2 by R4 (unsigned integers) and puts the quotient, truncated towards zero, in R6. Dividing by 0 stops the simulation with an error. In DLX, integer division runs in the floating point division unit.
+ID: It is decoded and R2 and R4 are read.
+fdivEX: In fdivEX, the division unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000011011 0x1B DIVU
+
+── ADD
+R6 ← R2 + R4
+Adds R2 and R4 (signed integers) and puts the result in R6. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 + R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100000 0x20 ADD
+
+── ADDU
+R6 ← R2 + R4
+Adds R2 and R4 (unsigned integers) and puts the result in R6. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 + R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100001 0x21 ADDU
+
+── SUB
+R6 ← R2 - R4
+Subtracts R4 from R2 (signed integers) and puts the result in R6. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 - R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100010 0x22 SUB
+
+── SUBU
+R6 ← R2 - R4
+Subtracts R4 from R2 (unsigned integers) and puts the result in R6. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 - R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100011 0x23 SUBU
+
+── AND
+R6 ← R2 AND R4
+Computes the bitwise AND of R2 and R4 and puts the result in R6.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 AND R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100100 0x24 AND
+
+── OR
+R6 ← R2 OR R4
+Computes the bitwise OR of R2 and R4 and puts the result in R6.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 OR R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100101 0x25 OR
+
+── XOR
+R6 ← R2 XOR R4
+Computes the bitwise XOR of R2 and R4 and puts the result in R6.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 XOR R4 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000100110 0x26 XOR
+
+── SEQ
+R6 ← (R2 = R4) ? 1 : 0
+Compares R2 with R4 as signed integers: if R2 is equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 = R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000101000 0x28 SEQ
+
+── SNE
+R6 ← (R2 ≠ R4) ? 1 : 0
+Compares R2 with R4 as signed integers: if R2 is not equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 ≠ R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000101001 0x29 SNE
+
+── SLT
+R6 ← (R2 < R4) ? 1 : 0
+Compares R2 with R4 as signed integers: if R2 is less than R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 < R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000101010 0x2A SLT
+
+── SGT
+R6 ← (R2 > R4) ? 1 : 0
+Compares R2 with R4 as signed integers: if R2 is greater than R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 > R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000101011 0x2B SGT
+
+── SLE
+R6 ← (R2 ≤ R4) ? 1 : 0
+Compares R2 with R4 as signed integers: if R2 is less than or equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 ≤ R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000101100 0x2C SLE
+
+── SGE
+R6 ← (R2 ≥ R4) ? 1 : 0
+Compares R2 with R4 as signed integers: if R2 is greater than or equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 ≥ R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000101101 0x2D SGE
+
+── MOVF
+F6 ← F2
+Copies F2 to F6 (a single precision number).
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: F2 is computed.
+MEM: It does not access memory.
+WB: F6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 F2 | rs2 00100 unused | rd 00110 F6 | function 00000110010 0x32 MOVF
+
+── MOVD
+F6:F7 ← F2:F3
+Copies the pair F2:F3 to F6:F7 (a double precision number).
+ID: It is decoded and F2 and F3 are read.
+EX: In intEX, the integer unit: F2:F3 is computed.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 F2:F3 | rs2 00100 unused | rd 00110 F6:F7 | function 00000110011 0x33 MOVD
+
+── MOVFP2I
+R6 ← F2
+Copies the 32 bits of F2 to the integer register R6, unconverted.
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: F2 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 F2 | rs2 00100 unused | rd 00110 R6 | function 00000110100 0x34 MOVFP2I
+
+── MOVI2FP
+F6 ← R2
+Copies the 32 bits of R2 to the floating point register F6, unconverted.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 is computed.
+MEM: It does not access memory.
+WB: F6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 unused | rd 00110 F6 | function 00000110101 0x35 MOVI2FP
+
+── SEQU
+R6 ← (R2 = R4) ? 1 : 0
+Compares R2 with R4 as unsigned integers: if R2 is equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 = R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000010000 0x10 SEQU
+
+── SNEU
+R6 ← (R2 ≠ R4) ? 1 : 0
+Compares R2 with R4 as unsigned integers: if R2 is not equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 ≠ R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000010001 0x11 SNEU
+
+── SLTU
+R6 ← (R2 < R4) ? 1 : 0
+Compares R2 with R4 as unsigned integers: if R2 is less than R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 < R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000010010 0x12 SLTU
+
+── SGTU
+R6 ← (R2 > R4) ? 1 : 0
+Compares R2 with R4 as unsigned integers: if R2 is greater than R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 > R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000010011 0x13 SGTU
+
+── SLEU
+R6 ← (R2 ≤ R4) ? 1 : 0
+Compares R2 with R4 as unsigned integers: if R2 is less than or equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 ≤ R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000010100 0x14 SLEU
+
+── SGEU
+R6 ← (R2 ≥ R4) ? 1 : 0
+Compares R2 with R4 as unsigned integers: if R2 is greater than or equal to R4, R6 becomes 1; otherwise 0.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: (R2 ≥ R4) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R6 is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00110 R6 | function 00000010101 0x15 SGEU
+
+── ADDF
+F6 ← F2 + F4
+Adds the 32-bit single precision numbers F2 and F4 and puts the result in F6, rounded as IEEE 754 says.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | function 00000000000 0x00 ADDF
+
+── SUBF
+F6 ← F2 - F4
+Subtracts F4 from F2 (32-bit single precision numbers) and puts the result in F6.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | function 00000000001 0x01 SUBF
+
+── MULTF
+F6 ← F2 × F4
+Multiplies the 32-bit single precision numbers F2 and F4 and puts the result in F6, rounded as IEEE 754 says.
+ID: It is decoded and F2 and F4 are read.
+fmultEX: In fmultEX, the multiplication unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | function 00000000010 0x02 MULTF
+
+── DIVF
+F6 ← F2 ÷ F4
+Divides F2 by F4 (32-bit single precision numbers) and puts the result in F6. Dividing by 0 gives ±Infinity (or NaN if F2 is also 0), as IEEE 754 says.
+ID: It is decoded and F2 and F4 are read.
+fdivEX: In fdivEX, the division unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 F6 | function 00000000011 0x03 DIVF
+
+── ADDD
+F6:F7 ← F2:F3 + F4:F5
+Adds the 64-bit double precision numbers F2:F3 and F4:F5 and puts the result in F6:F7, rounded as IEEE 754 says.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | function 00000000100 0x04 ADDD
+
+── SUBD
+F6:F7 ← F2:F3 - F4:F5
+Subtracts F4:F5 from F2:F3 (64-bit double precision numbers) and puts the result in F6:F7.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | function 00000000101 0x05 SUBD
+
+── MULTD
+F6:F7 ← F2:F3 × F4:F5
+Multiplies the 64-bit double precision numbers F2:F3 and F4:F5 and puts the result in F6:F7, rounded as IEEE 754 says.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+fmultEX: In fmultEX, the multiplication unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | function 00000000110 0x06 MULTD
+
+── DIVD
+F6:F7 ← F2:F3 ÷ F4:F5
+Divides F2:F3 by F4:F5 (64-bit double precision numbers) and puts the result in F6:F7. Dividing by 0 gives ±Infinity (or NaN if F2:F3 is also 0), as IEEE 754 says.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+fdivEX: In fdivEX, the division unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 F6:F7 | function 00000000111 0x07 DIVD
+
+── CVTF2D
+F6:F7 ← double(F2)
+Converts the single precision number in F2 to double precision and puts it in F6:F7 (without losing precision).
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: double(F2) is computed.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 unused | fd 00110 F6:F7 | function 00000001000 0x08 CVTF2D
+
+── CVTF2I
+F6 ← int(F2)
+Converts the single precision number in F2 to a signed 32-bit integer (it truncates the decimals; NaN gives 0 and what does not fit saturates) and puts it in F6. To use it as an integer, move it then with MOVFP2I.
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: int(F2) is computed.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 unused | fd 00110 F6 | function 00000001001 0x09 CVTF2I
+
+── CVTD2F
+F6 ← float(F2:F3)
+Converts the double precision number in F2:F3 to single precision (rounding to the nearest) and puts it in F6.
+ID: It is decoded and F2 and F3 are read.
+EX: In intEX, the integer unit: float(F2:F3) is computed.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 unused | fd 00110 F6 | function 00000001010 0x0A CVTD2F
+
+── CVTD2I
+F6 ← int(F2:F3)
+Converts the double precision number in F2:F3 to a signed 32-bit integer (it truncates the decimals; NaN gives 0 and what does not fit saturates) and puts it in F6. To use it as an integer, move it then with MOVFP2I.
+ID: It is decoded and F2 and F3 are read.
+EX: In intEX, the integer unit: int(F2:F3) is computed.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 unused | fd 00110 F6 | function 00000001011 0x0B CVTD2I
+
+── CVTI2F
+F6 ← float(F2)
+Takes F2 as a signed 32-bit integer and converts it to single precision in F6. The integer usually reaches F2 with MOVI2FP.
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: float(F2) is computed.
+MEM: It does not access memory.
+WB: F6 is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 unused | fd 00110 F6 | function 00000001100 0x0C CVTI2F
+
+── CVTI2D
+F6:F7 ← double(F2)
+Takes F2 as a signed 32-bit integer and converts it to double precision in F6:F7 (without losing precision). The integer usually reaches F2 with MOVI2FP.
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: double(F2) is computed.
+MEM: It does not access memory.
+WB: F6 and F7 are written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 unused | fd 00110 F6:F7 | function 00000001101 0x0D CVTI2D
+
+── EQF
+FPSR ← (F2 = F4) ? 1 : 0
+Compares F2 with F4 (single precision numbers): if F2 is equal to F4, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 unused | function 00000010000 0x10 EQF
+
+── NEF
+FPSR ← (F2 ≠ F4) ? 1 : 0
+Compares F2 with F4 (single precision numbers): if F2 is not equal to F4, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 unused | function 00000010001 0x11 NEF
+
+── LTF
+FPSR ← (F2 < F4) ? 1 : 0
+Compares F2 with F4 (single precision numbers): if F2 is less than F4, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 unused | function 00000010010 0x12 LTF
+
+── GTF
+FPSR ← (F2 > F4) ? 1 : 0
+Compares F2 with F4 (single precision numbers): if F2 is greater than F4, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 unused | function 00000010011 0x13 GTF
+
+── LEF
+FPSR ← (F2 ≤ F4) ? 1 : 0
+Compares F2 with F4 (single precision numbers): if F2 is less than or equal to F4, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 unused | function 00000010100 0x14 LEF
+
+── GEF
+FPSR ← (F2 ≥ F4) ? 1 : 0
+Compares F2 with F4 (single precision numbers): if F2 is greater than or equal to F4, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2 and F4 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2 | fs2 00100 F4 | fd 00110 unused | function 00000010101 0x15 GEF
+
+── EQD
+FPSR ← (F2:F3 = F4:F5) ? 1 : 0
+Compares F2:F3 with F4:F5 (double precision numbers): if F2:F3 is equal to F4:F5, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 unused | function 00000011000 0x18 EQD
+
+── NED
+FPSR ← (F2:F3 ≠ F4:F5) ? 1 : 0
+Compares F2:F3 with F4:F5 (double precision numbers): if F2:F3 is not equal to F4:F5, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 unused | function 00000011001 0x19 NED
+
+── LTD
+FPSR ← (F2:F3 < F4:F5) ? 1 : 0
+Compares F2:F3 with F4:F5 (double precision numbers): if F2:F3 is less than F4:F5, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 unused | function 00000011010 0x1A LTD
+
+── GTD
+FPSR ← (F2:F3 > F4:F5) ? 1 : 0
+Compares F2:F3 with F4:F5 (double precision numbers): if F2:F3 is greater than F4:F5, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 unused | function 00000011011 0x1B GTD
+
+── LED
+FPSR ← (F2:F3 ≤ F4:F5) ? 1 : 0
+Compares F2:F3 with F4:F5 (double precision numbers): if F2:F3 is less than or equal to F4:F5, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 unused | function 00000011100 0x1C LED
+
+── GED
+FPSR ← (F2:F3 ≥ F4:F5) ? 1 : 0
+Compares F2:F3 with F4:F5 (double precision numbers): if F2:F3 is greater than or equal to F4:F5, it sets the FPSR bit to 1; otherwise to 0. Then BFPT and BFPF jump depending on FPSR.
+ID: It is decoded and F2, F3, F4 and F5 are read.
+faddEX: In faddEX, the floating point addition unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: FPSR is written.
+F-type (floating point): opcode 000001 0x01 | fs1 00010 F2:F3 | fs2 00100 F4:F5 | fd 00110 unused | function 00000011101 0x1D GED
+
+── J
+PC ← 0x00000124 "adelante"
+Always jumps to 0x00000124 "adelante". The target is relative to the next instruction: PC + 4 + 32.
+ID: It is decoded and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+J-type (jump): opcode 000010 0x02 J | offset 00000000000000000000100000 32
+
+── JAL
+R31 ← 0x00000104; PC ← 0x00000124 "adelante"
+Saves the return address (0x00000104) in R31 and jumps to 0x00000124 "adelante": it calls a subroutine, which returns with JR R31.
+ID: It is decoded and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: R31 is written.
+J-type (jump): opcode 000011 0x03 JAL | offset 00000000000000000000100000 32
+
+── BEQZ
+if R2 = 0: PC ← 0x00000124 "adelante"
+If R2 is 0, it jumps to 0x00000124 "adelante"; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 + 32. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, R2 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000100 0x04 BEQZ | rs1 00010 R2 | rd 00100 unused | immediate 0000000000100000 32 (0x0020)
+
+── BNEZ
+if R2 ≠ 0: PC ← 0x00000124 "adelante"
+If R2 is not 0, it jumps to 0x00000124 "adelante"; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 + 32. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, R2 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000101 0x05 BNEZ | rs1 00010 R2 | rd 00100 unused | immediate 0000000000100000 32 (0x0020)
+
+── BFPT
+if FPSR = 1: PC ← 0x00000124 "adelante"
+If the FPSR bit is 1 (the last floating point comparison was true), it jumps to 0x00000124 "adelante"; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 + 32. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, FPSR is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000110 0x06 BFPT | rs1 00010 unused | rd 00100 unused | immediate 0000000000100000 32 (0x0020)
+
+── BFPF
+if FPSR = 0: PC ← 0x00000124 "adelante"
+If the FPSR bit is 0 (the last floating point comparison was false), it jumps to 0x00000124 "adelante"; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 + 32. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, FPSR is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000111 0x07 BFPF | rs1 00010 unused | rd 00100 unused | immediate 0000000000100000 32 (0x0020)
+
+── ADDI
+R4 ← R2 + 32
+Adds the immediate 32 (16 bits, sign-extended to 32) to R2 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 + 32 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001000 0x08 ADDI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── ADDUI
+R4 ← R2 + 0x0020
+Adds the immediate 0x0020 (32; 16 bits, zero-extended) to R2 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 + 0x0020 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001001 0x09 ADDUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SUBI
+R4 ← R2 - 32
+Subtracts the immediate 32 (16 bits, sign-extended to 32) from R2 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 - 32 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001010 0x0A SUBI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SUBUI
+R4 ← R2 - 0x0020
+Subtracts the immediate 0x0020 (32; 16 bits, zero-extended) from R2 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 - 0x0020 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001011 0x0B SUBUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── ANDI
+R4 ← R2 AND 0x0020
+Computes the bitwise AND of R2 and the immediate 0x0020 (32; 16 bits, zero-extended) and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 AND 0x0020 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001100 0x0C ANDI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── ORI
+R4 ← R2 OR 0x0020
+Computes the bitwise OR of R2 and the immediate 0x0020 (32; 16 bits, zero-extended) and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 OR 0x0020 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001101 0x0D ORI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── XORI
+R4 ← R2 XOR 0x0020
+Computes the bitwise XOR of R2 and the immediate 0x0020 (32; 16 bits, zero-extended) and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 XOR 0x0020 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001110 0x0E XORI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LHI
+R4 ← 0x0020 << 16
+Puts the immediate 0x0020 in the high 16 bits of R4 and zeros in the low 16: R4 = 0x00200000. An ORI then fills the low 16 bits (this is how a 32-bit constant is loaded).
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: 0x0020 << 16 = 0x00200000 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001111 0x0F LHI | rs1 00010 unused | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── RFE
+RFE
+Returns from an exception (Return From Exception). THUMDER has no exceptions: it stops the simulation with an error.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+J-type (jump): opcode 010000 0x10 RFE | offset 00000000000000000000100000 unused
+
+── TRAP
+TRAP 32
+Trap 32 does not exist in DLX: it stops the simulation with an error.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000100000 32
+
+── JR
+PC ← R2
+Jumps to the address in R2.
+ID: It is decoded, R2 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 010010 0x12 JR | rs1 00010 R2 | rd 00100 unused | immediate 0000000000100000 unused
+
+── JALR
+R31 ← 0x00000104; PC ← R2
+Saves the return address (0x00000104) in R31 and jumps to the address in R2: it calls a subroutine whose address is computed at run time.
+ID: It is decoded, R2 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: R31 is written.
+I-type (immediate): opcode 010011 0x13 JALR | rs1 00010 R2 | rd 00100 unused | immediate 0000000000100000 unused
+
+── SLLI
+R4 ← R2 << 0
+Shifts R2 left 0 bits, filling with zeros from the right (multiplies by 2^n), and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 << 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 010100 0x14 SLLI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SRLI
+R4 ← R2 >>> 0
+Shifts R2 right 0 bits, filling with zeros from the left (logical shift), and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 >>> 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 010110 0x16 SRLI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SRAI
+R4 ← R2 >> 0
+Shifts R2 right 0 bits, copying the sign bit (arithmetic shift: divides by 2^n rounding down), and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 >> 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 010111 0x17 SRAI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SEQI
+R4 ← (R2 = 32) ? 1 : 0
+Compares R2 with the immediate 32 (16 bits, sign-extended to 32) as signed integers: if R2 is equal to the immediate 32 (16 bits, sign-extended to 32), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 = 32) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 011000 0x18 SEQI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SNEI
+R4 ← (R2 ≠ 32) ? 1 : 0
+Compares R2 with the immediate 32 (16 bits, sign-extended to 32) as signed integers: if R2 is not equal to the immediate 32 (16 bits, sign-extended to 32), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 ≠ 32) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 011001 0x19 SNEI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SLTI
+R4 ← (R2 < 32) ? 1 : 0
+Compares R2 with the immediate 32 (16 bits, sign-extended to 32) as signed integers: if R2 is less than the immediate 32 (16 bits, sign-extended to 32), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 < 32) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 011010 0x1A SLTI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SGTI
+R4 ← (R2 > 32) ? 1 : 0
+Compares R2 with the immediate 32 (16 bits, sign-extended to 32) as signed integers: if R2 is greater than the immediate 32 (16 bits, sign-extended to 32), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 > 32) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 011011 0x1B SGTI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SLEI
+R4 ← (R2 ≤ 32) ? 1 : 0
+Compares R2 with the immediate 32 (16 bits, sign-extended to 32) as signed integers: if R2 is less than or equal to the immediate 32 (16 bits, sign-extended to 32), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 ≤ 32) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 011100 0x1C SLEI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SGEI
+R4 ← (R2 ≥ 32) ? 1 : 0
+Compares R2 with the immediate 32 (16 bits, sign-extended to 32) as signed integers: if R2 is greater than or equal to the immediate 32 (16 bits, sign-extended to 32), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 ≥ 32) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 011101 0x1D SGEI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LB
+R4 ← Mem[R2 + 32]
+Reads 1 byte from memory at address R2 + 32 (the base plus the sign-extended displacement), sign-extends it to 32 bits and puts it in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 1 byte is read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100000 0x20 LB | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LH
+R4 ← Mem[R2 + 32]
+Reads 2 bytes (a half word) from memory at address R2 + 32 (the base plus the sign-extended displacement), sign-extends them to 32 bits and puts them in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 2 bytes (a half word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100001 0x21 LH | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LW
+R4 ← Mem[R2 + 32]
+Reads 4 bytes (a word) from memory at address R2 + 32 (the base plus the sign-extended displacement), and puts them in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LBU
+R4 ← Mem[R2 + 32]
+Reads 1 byte from memory at address R2 + 32 (the base plus the sign-extended displacement), zero-extends it to 32 bits and puts it in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 1 byte is read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100100 0x24 LBU | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LHU
+R4 ← Mem[R2 + 32]
+Reads 2 bytes (a half word) from memory at address R2 + 32 (the base plus the sign-extended displacement), zero-extends them to 32 bits and puts them in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 2 bytes (a half word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100101 0x25 LHU | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LF
+F4 ← Mem[R2 + 32]
+Reads 4 bytes (a word) from memory at address R2 + 32 (the base plus the sign-extended displacement): a single precision number, which goes to F4 unconverted.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: F4 is written.
+I-type (immediate): opcode 100110 0x26 LF | rs1 00010 R2 | rd 00100 F4 | immediate 0000000000100000 32 (0x0020)
+
+── LD
+F4:F5 ← Mem[R2 + 32]
+Reads 8 bytes (a double word) from memory at address R2 + 32 (the base plus the sign-extended displacement): a double precision number, which goes to the pair F4:F5 (the first register gets the 4 bytes at the address; the second, the next 4).
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 8 bytes (a double word) are read from memory.
+WB: F4 and F5 are written.
+I-type (immediate): opcode 100111 0x27 LD | rs1 00010 R2 | rd 00100 F4:F5 | immediate 0000000000100000 32 (0x0020)
+
+── SB
+Mem[R2 + 32] ← R4
+Writes the low byte (8 bits) of R4 to memory at address R2 + 32 (the base plus the sign-extended displacement).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 1 byte is written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101000 0x28 SB | rs1 00010 R2 | rs2 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SH
+Mem[R2 + 32] ← R4
+Writes the low 16 bits of R4 to memory at address R2 + 32 (the base plus the sign-extended displacement).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 2 bytes (a half word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101001 0x29 SH | rs1 00010 R2 | rs2 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SW
+Mem[R2 + 32] ← R4
+Writes the word (32 bits) of R4 to memory at address R2 + 32 (the base plus the sign-extended displacement).
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 4 bytes (a word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101011 0x2B SW | rs1 00010 R2 | rs2 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SF
+Mem[R2 + 32] ← F4
+Writes the 4 bytes of F4 (single precision) to memory at address R2 + 32 (the base plus the sign-extended displacement).
+ID: It is decoded and R2 and F4 are read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 4 bytes (a word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101110 0x2E SF | rs1 00010 R2 | rs2 00100 F4 | immediate 0000000000100000 32 (0x0020)
+
+── SD
+Mem[R2 + 32] ← F4:F5
+Writes the 8 bytes of the pair F4:F5 (double precision) to memory at address R2 + 32 (the base plus the sign-extended displacement).
+ID: It is decoded and R2, F4 and F5 are read.
+EX: In intEX, the integer unit: the address R2 + 32 is computed.
+MEM: 8 bytes (a double word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101111 0x2F SD | rs1 00010 R2 | rs2 00100 F4:F5 | immediate 0000000000100000 32 (0x0020)
+
+── SEQUI
+R4 ← (R2 = 0x0020) ? 1 : 0
+Compares R2 with the immediate 0x0020 (32; 16 bits, zero-extended) as unsigned integers: if R2 is equal to the immediate 0x0020 (32; 16 bits, zero-extended), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 = 0x0020) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 110000 0x30 SEQUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SNEUI
+R4 ← (R2 ≠ 0x0020) ? 1 : 0
+Compares R2 with the immediate 0x0020 (32; 16 bits, zero-extended) as unsigned integers: if R2 is not equal to the immediate 0x0020 (32; 16 bits, zero-extended), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 ≠ 0x0020) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 110001 0x31 SNEUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SLTUI
+R4 ← (R2 < 0x0020) ? 1 : 0
+Compares R2 with the immediate 0x0020 (32; 16 bits, zero-extended) as unsigned integers: if R2 is less than the immediate 0x0020 (32; 16 bits, zero-extended), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 < 0x0020) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 110010 0x32 SLTUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SGTUI
+R4 ← (R2 > 0x0020) ? 1 : 0
+Compares R2 with the immediate 0x0020 (32; 16 bits, zero-extended) as unsigned integers: if R2 is greater than the immediate 0x0020 (32; 16 bits, zero-extended), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 > 0x0020) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 110011 0x33 SGTUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SLEUI
+R4 ← (R2 ≤ 0x0020) ? 1 : 0
+Compares R2 with the immediate 0x0020 (32; 16 bits, zero-extended) as unsigned integers: if R2 is less than or equal to the immediate 0x0020 (32; 16 bits, zero-extended), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 ≤ 0x0020) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 110100 0x34 SLEUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SGEUI
+R4 ← (R2 ≥ 0x0020) ? 1 : 0
+Compares R2 with the immediate 0x0020 (32; 16 bits, zero-extended) as unsigned integers: if R2 is greater than or equal to the immediate 0x0020 (32; 16 bits, zero-extended), R4 becomes 1; otherwise 0.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: (R2 ≥ 0x0020) ? 1 : 0 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 110101 0x35 SGEUI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── ADD to R0
+R0 ← R2 + R4
+Adds R2 and R4 (signed integers) and puts the result in R0. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception). R0 is always 0: the result is discarded.
+ID: It is decoded and R2 and R4 are read.
+EX: In intEX, the integer unit: R2 + R4 is computed.
+MEM: It does not access memory.
+WB: No register is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00000 R0 | function 00000100000 0x20 ADD
+
+── MULT to R0
+R0 ← R2 × R4
+Multiplies the signed integers R2 and R4 and puts the low 32 bits of the product in R0. In DLX, integer multiplication runs in the floating point multiplication unit. R0 is always 0: the result is discarded.
+ID: It is decoded and R2 and R4 are read.
+fmultEX: In fmultEX, the multiplication unit: it takes the cycles of that unit in the configuration.
+MEM: It does not access memory.
+WB: No register is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 R2 | rs2 00100 R4 | rd 00000 R0 | function 00000011000 0x18 MULT
+
+── MOVFP2I to R0
+R0 ← F2
+Copies the 32 bits of F2 to the integer register R0, unconverted. R0 is always 0: the result is discarded.
+ID: It is decoded and F2 is read.
+EX: In intEX, the integer unit: F2 is computed.
+MEM: It does not access memory.
+WB: No register is written.
+R-type (register-register): opcode 000000 0x00 | rs1 00010 F2 | rs2 00100 unused | rd 00000 R0 | function 00000110100 0x34 MOVFP2I
+
+── ADDI to R0
+R0 ← R2 + 8
+Adds the immediate 8 (16 bits, sign-extended to 32) to R2 and puts the result in R0. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception). R0 is always 0: the result is discarded.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 + 8 is computed.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 001000 0x08 ADDI | rs1 00010 R2 | rd 00000 R0 | immediate 0000000000001000 8 (0x0008)
+
+── LHI to R0
+R0 ← 0x0008 << 16
+Puts the immediate 0x0008 in the high 16 bits of R0 and zeros in the low 16: R0 = 0x00080000. An ORI then fills the low 16 bits (this is how a 32-bit constant is loaded). R0 is always 0: the result is discarded.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: 0x0008 << 16 = 0x00080000 is computed.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 001111 0x0F LHI | rs1 00010 unused | rd 00000 R0 | immediate 0000000000001000 8 (0x0008)
+
+── LW to R0
+R0 ← Mem[R2 + 8]
+Reads 4 bytes (a word) from memory at address R2 + 8 (the base plus the sign-extended displacement), and puts them in R0. R0 is always 0: the result is discarded.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 8 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: No register is written.
+I-type (immediate): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00000 R0 | immediate 0000000000001000 8 (0x0008)
+
+── ADDI from R0
+R4 ← R0 + -2
+Adds the immediate -2 (16 bits, sign-extended to 32) to R0 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception). As R0 is always 0, R4 gets -2: this is how a 16-bit constant is loaded.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: R0 + -2 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001000 0x08 ADDI | rs1 00000 R0 | rd 00100 R4 | immediate 1111111111111110 -2 (0xFFFE)
+
+── ADDUI from R0
+R4 ← R0 + 0xFFFE
+Adds the immediate 0xFFFE (65534; 16 bits, zero-extended) to R0 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception). As R0 is always 0, R4 gets 0xFFFE: this is how a 16-bit constant is loaded.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: R0 + 0xFFFE is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001001 0x09 ADDUI | rs1 00000 R0 | rd 00100 R4 | immediate 1111111111111110 -2 (0xFFFE)
+
+── SUBI from R0
+R4 ← R0 - -2
+Subtracts the immediate -2 (16 bits, sign-extended to 32) from R0 and puts the result in R4. It is a 32-bit operation: if the result does not fit, it keeps its low 32 bits (there is no overflow exception).
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: R0 - -2 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001010 0x0A SUBI | rs1 00000 R0 | rd 00100 R4 | immediate 1111111111111110 -2 (0xFFFE)
+
+── ANDI from R0
+R4 ← R0 AND 0xFFFE
+Computes the bitwise AND of R0 and the immediate 0xFFFE (65534; 16 bits, zero-extended) and puts the result in R4.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: R0 AND 0xFFFE is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001100 0x0C ANDI | rs1 00000 R0 | rd 00100 R4 | immediate 1111111111111110 -2 (0xFFFE)
+
+── ORI from R0
+R4 ← R0 OR 0xFFFE
+Computes the bitwise OR of R0 and the immediate 0xFFFE (65534; 16 bits, zero-extended) and puts the result in R4. As R0 is always 0, R4 gets 0xFFFE: this is how a 16-bit constant is loaded.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: R0 OR 0xFFFE is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001101 0x0D ORI | rs1 00000 R0 | rd 00100 R4 | immediate 1111111111111110 -2 (0xFFFE)
+
+── XORI from R0
+R4 ← R0 XOR 0xFFFE
+Computes the bitwise XOR of R0 and the immediate 0xFFFE (65534; 16 bits, zero-extended) and puts the result in R4. As R0 is always 0, R4 gets 0xFFFE: this is how a 16-bit constant is loaded.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: R0 XOR 0xFFFE is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 001110 0x0E XORI | rs1 00000 R0 | rd 00100 R4 | immediate 1111111111111110 -2 (0xFFFE)
+
+── LW with a label
+R4 ← Mem[0x00000020 "datos"]
+Reads 4 bytes (a word) from memory at address 0x00000020 "datos" (the base is R0, which is 0), and puts them in R4.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: the address 0x00000020 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100011 0x23 LW | rs1 00000 R0 | rd 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── LD with a label
+F4:F5 ← Mem[0x00000020 "datos"]
+Reads 8 bytes (a double word) from memory at address 0x00000020 "datos" (the base is R0, which is 0): a double precision number, which goes to the pair F4:F5 (the first register gets the 4 bytes at the address; the second, the next 4).
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: the address 0x00000020 is computed.
+MEM: 8 bytes (a double word) are read from memory.
+WB: F4 and F5 are written.
+I-type (immediate): opcode 100111 0x27 LD | rs1 00000 R0 | rd 00100 F4:F5 | immediate 0000000000100000 32 (0x0020)
+
+── SW with a label
+Mem[0x00000020 "datos"] ← R4
+Writes the word (32 bits) of R4 to memory at address 0x00000020 "datos" (the base is R0, which is 0).
+ID: It is decoded and R4 is read.
+EX: In intEX, the integer unit: the address 0x00000020 is computed.
+MEM: 4 bytes (a word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101011 0x2B SW | rs1 00000 R0 | rs2 00100 R4 | immediate 0000000000100000 32 (0x0020)
+
+── SD with a label
+Mem[0x00000020 "datos"] ← F4:F5
+Writes the 8 bytes of the pair F4:F5 (double precision) to memory at address 0x00000020 "datos" (the base is R0, which is 0).
+ID: It is decoded and F4 and F5 are read.
+EX: In intEX, the integer unit: the address 0x00000020 is computed.
+MEM: 8 bytes (a double word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101111 0x2F SD | rs1 00000 R0 | rs2 00100 F4:F5 | immediate 0000000000100000 32 (0x0020)
+
+── LW without a label
+R4 ← Mem[0x00000024]
+Reads 4 bytes (a word) from memory at address 0x00000024 (the base is R0, which is 0), and puts them in R4.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: the address 0x00000024 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100011 0x23 LW | rs1 00000 R0 | rd 00100 R4 | immediate 0000000000100100 36 (0x0024)
+
+── LW without displacement
+R4 ← Mem[R2]
+Reads 4 bytes (a word) from memory at address R2 (the base plus the sign-extended displacement), and puts them in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000000000 0 (0x0000)
+
+── SF without displacement
+Mem[R2] ← F4
+Writes the 4 bytes of F4 (single precision) to memory at address R2 (the base plus the sign-extended displacement).
+ID: It is decoded and R2 and F4 are read.
+EX: In intEX, the integer unit: the address R2 is computed.
+MEM: 4 bytes (a word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101110 0x2E SF | rs1 00010 R2 | rs2 00100 F4 | immediate 0000000000000000 0 (0x0000)
+
+── BEQZ without displacement
+if R2 = 0: PC ← 0x00000104
+If R2 is 0, it jumps to 0x00000104; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 + 0. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, R2 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000100 0x04 BEQZ | rs1 00010 R2 | rd 00100 unused | immediate 0000000000000000 0 (0x0000)
+
+── J without displacement
+PC ← 0x00000104
+Always jumps to 0x00000104. The target is relative to the next instruction: PC + 4 + 0.
+ID: It is decoded and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+J-type (jump): opcode 000010 0x02 J | offset 00000000000000000000000000 0
+
+── LW backwards
+R4 ← Mem[R2 - 8]
+Reads 4 bytes (a word) from memory at address R2 - 8 (the base plus the sign-extended displacement), and puts them in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 - 8 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: R4 is written.
+I-type (immediate): opcode 100011 0x23 LW | rs1 00010 R2 | rd 00100 R4 | immediate 1111111111111000 -8 (0xFFF8)
+
+── SF backwards
+Mem[R2 - 8] ← F4
+Writes the 4 bytes of F4 (single precision) to memory at address R2 - 8 (the base plus the sign-extended displacement).
+ID: It is decoded and R2 and F4 are read.
+EX: In intEX, the integer unit: the address R2 - 8 is computed.
+MEM: 4 bytes (a word) are written to memory.
+WB: No register is written.
+I-type (immediate): opcode 101110 0x2E SF | rs1 00010 R2 | rs2 00100 F4 | immediate 1111111111111000 -8 (0xFFF8)
+
+── BEQZ backwards
+if R2 = 0: PC ← 0x000000FC "atras"
+If R2 is 0, it jumps to 0x000000FC "atras"; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 - 8. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, R2 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000100 0x04 BEQZ | rs1 00010 R2 | rd 00100 unused | immediate 1111111111111000 -8 (0xFFF8)
+
+── BFPF backwards
+if FPSR = 0: PC ← 0x000000FC "atras"
+If the FPSR bit is 0 (the last floating point comparison was false), it jumps to 0x000000FC "atras"; otherwise it goes on with the next instruction (0x00000104). The target is relative to the next instruction: PC + 4 - 8. THUMDER resolves it in ID and predicts not taken: if it is taken, the instruction already fetched is aborted.
+ID: It is decoded, FPSR is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 000111 0x07 BFPF | rs1 00010 unused | rd 00100 unused | immediate 1111111111111000 -8 (0xFFF8)
+
+── J backwards
+PC ← 0x000000FC "atras"
+Always jumps to 0x000000FC "atras". The target is relative to the next instruction: PC + 4 - 8.
+ID: It is decoded and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+J-type (jump): opcode 000010 0x02 J | offset 11111111111111111111111000 -8
+
+── JAL backwards
+R31 ← 0x00000104; PC ← 0x000000FC "atras"
+Saves the return address (0x00000104) in R31 and jumps to 0x000000FC "atras": it calls a subroutine, which returns with JR R31.
+ID: It is decoded and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: R31 is written.
+J-type (jump): opcode 000011 0x03 JAL | offset 11111111111111111111111000 -8
+
+── LF to F0
+F0 ← Mem[R2 + 8]
+Reads 4 bytes (a word) from memory at address R2 + 8 (the base plus the sign-extended displacement): a single precision number, which goes to F0 unconverted.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: the address R2 + 8 is computed.
+MEM: 4 bytes (a word) are read from memory.
+WB: F0 is written.
+I-type (immediate): opcode 100110 0x26 LF | rs1 00010 R2 | rd 00000 F0 | immediate 0000000000001000 8 (0x0008)
+
+── SLLI of 1 bit
+R4 ← R2 << 1
+Shifts R2 left 1 bit, filling with zeros from the right (multiplies by 2^n), and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 << 1 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 010100 0x14 SLLI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000000001 1 (0x0001)
+
+── SRAI of 33 bits
+R4 ← R2 >> 1
+Shifts R2 right 1 bit, copying the sign bit (arithmetic shift: divides by 2^n rounding down), and puts the result in R4.
+ID: It is decoded and R2 is read.
+EX: In intEX, the integer unit: R2 >> 1 is computed.
+MEM: It does not access memory.
+WB: R4 is written.
+I-type (immediate): opcode 010111 0x17 SRAI | rs1 00010 R2 | rd 00100 R4 | immediate 0000000000100001 33 (0x0021)
+
+── JR R31
+PC ← R31
+Jumps to the address in R31. With R31 it returns from a subroutine called with JAL or JALR.
+ID: It is decoded, R31 is read and the jump is decided: if it is taken, PC becomes the target.
+EX: In intEX, the integer unit: there is nothing to compute.
+MEM: It does not access memory.
+WB: No register is written.
+I-type (immediate): opcode 010010 0x12 JR | rs1 11111 R31 | rd 00000 unused | immediate 0000000000000000 unused
+
+── TRAP 0
+TRAP 0: end of the program
+Ends the program: the simulation stops when the instructions before it finish.
+ID: It is decoded; no register is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: No register is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000000 0
+
+── TRAP 1
+TRAP 1: open()
+Opens a file (open). There are no files in THUMDER: it writes a warning to the console and returns -1 in R1. The parameters are in memory, from the address in R14 (R14, R14 + 4, R14 + 8...), and the result goes to R1.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000001 1
+
+── TRAP 2
+TRAP 2: close()
+Closes a file (close): the first parameter is the descriptor; it returns 0 in R1 for the input and the outputs (0, 1 and 2) and -1 for the others. The parameters are in memory, from the address in R14 (R14, R14 + 4, R14 + 8...), and the result goes to R1.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000010 2
+
+── TRAP 3
+TRAP 3: read()
+Reads from the input (read): the parameters are the descriptor (0, the console), the address of the buffer and the maximum number of bytes. It copies the line typed to the buffer and returns in R1 the bytes read; if there is none, it waits for you to type it in the console. The parameters are in memory, from the address in R14 (R14, R14 + 4, R14 + 8...), and the result goes to R1.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000011 3
+
+── TRAP 4
+TRAP 4: write()
+Writes to the console (write): the parameters are the descriptor (1, the output, or 2, the errors), the address of the text and its number of bytes; it returns in R1 the bytes written. The parameters are in memory, from the address in R14 (R14, R14 + 4, R14 + 8...), and the result goes to R1.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000100 4
+
+── TRAP 5
+TRAP 5: printf()
+Writes a formatted text (printf): the first parameter is the address of the format string (%d, %u, %x, %c, %s, %f...) and the next ones, its values (doubles take 8 bytes). It returns in R1 the length of the text. The parameters are in memory, from the address in R14 (R14, R14 + 4, R14 + 8...), and the result goes to R1.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000101 5
+
+── TRAP 6
+TRAP 6
+Trap 6 does not exist in DLX: it stops the simulation with an error.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 00000000000000000000000110 6
+
+── the last trap
+TRAP 67108863
+Trap 67108863 does not exist in DLX: it stops the simulation with an error.
+ID: It is decoded and R14 is read.
+EX: In intEX, the integer unit: the service is requested when the instructions before it finish.
+MEM: It does not access memory.
+WB: R1 is written.
+J-type (jump): opcode 010001 0x11 TRAP | trap 11111111111111111111111111 67108863
