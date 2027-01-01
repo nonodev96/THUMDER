@@ -593,7 +593,8 @@ export class Superscalar {
   }
 
   private commit(op: Op, side: Side, k: number): void {
-    this.retireUpTo(op.row, k);
+    // Not up to this one: the other ROB may still hold an instruction older than a NOP
+    this.retireUpTo(this.oldestInFlight(), k);
     this.rob[side].shift();
     const decoded = op.decoded;
     if (decoded !== null) {

@@ -1,0 +1,2576 @@
+── operands, units and the instructions done at fetch (nop, j)
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 ADD: F0 D1 I3 W4 C5 (committed)
+  2 108 MULT: F0 D1 I4 W9 C10 (committed)
+  3 10c SLL: F0 D1 I4 W5 C10 (committed)
+  4 110 SLT: F0 D2 I4 W5 C10 (committed)
+  5 114 NOP: F0 C10 (committed)
+  6 118 J: F1 C10 (taken, committed)
+  7 120 TRAP: F1 D2 I3 W4 C10 (committed)
+  0: control PC=118
+  1: control PC=124
+  4: int R1=1
+  5: int R2=2
+  10: int R3=4, int R4=4, int R5=1, int R1=1, halted
+  after cycle 0, 6 in flight
+    pc: 118 stop null
+    queue:
+      {row:0,pc:100}
+      {row:1,pc:104}
+      {row:2,pc:108}
+      {row:3,pc:10c}
+      {row:4,pc:110}
+  after cycle 1, 8 in flight
+    pc: 124 stop null
+    queue:
+      {row:4,pc:110}
+      {row:7,pc:120}
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+      {row:1,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:0,side:int,slot:0},{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:2,pc:108,pool:fp.mult,sources:[{name:R2,ready:false,row:1,side:int,slot:1},{name:R2,ready:false,row:1,side:int,slot:1}],waiting:operands}
+      {row:3,pc:10c,pool:int.shift,sources:[{name:R2,ready:false,row:1,side:int,slot:1},{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+      {row:1,pc:104,slot:1,dest:R2,state:window}
+      {row:2,pc:108,slot:2,dest:R3,state:window}
+      {row:3,pc:10c,slot:3,dest:R4,state:window}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:R3,row:2,side:int,slot:2,ready:false}
+      {register:R4,row:3,side:int,slot:3,ready:false}
+  after cycle 3, 8 in flight
+    pc: 124 stop halt
+    window int:
+      {row:2,pc:108,pool:fp.mult,sources:[{name:R2,ready:false,row:1,side:int,slot:1},{name:R2,ready:false,row:1,side:int,slot:1}],waiting:operands}
+      {row:3,pc:10c,pool:int.shift,sources:[{name:R2,ready:false,row:1,side:int,slot:1},{name:R1,ready:true}],waiting:operands}
+      {row:4,pc:110,pool:int.comp,sources:[{name:R1,ready:true},{name:R2,ready:false,row:1,side:int,slot:1}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:1,pc:104,slot:1,dest:R2,state:executing}
+      {row:2,pc:108,slot:2,dest:R3,state:window}
+      {row:3,pc:10c,slot:3,dest:R4,state:window}
+      {row:4,pc:110,slot:4,dest:R5,state:window}
+      {row:7,pc:120,slot:5,dest:R1,state:executing}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:1,pc:104,left:1},null,null,null]}
+    rename:
+      {register:R1,row:7,side:int,slot:5,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:R3,row:2,side:int,slot:2,ready:false}
+      {register:R4,row:3,side:int,slot:3,ready:false}
+      {register:R5,row:4,side:int,slot:4,ready:false}
+  after cycle 4, 7 in flight
+    pc: 124 stop halt
+    rob int, head 1:
+      {row:1,pc:104,slot:1,dest:R2,state:done,value:0x00000002}
+      {row:2,pc:108,slot:2,dest:R3,state:executing}
+      {row:3,pc:10c,slot:3,dest:R4,state:executing}
+      {row:4,pc:110,slot:4,dest:R5,state:executing}
+      {row:7,pc:120,slot:5,dest:R1,state:done}
+    units:
+      {pool:int.shift,latency:1,slots:[{row:3,pc:10c,left:1},null]}
+      {pool:int.comp,latency:1,slots:[{row:4,pc:110,left:1}]}
+      {pool:fp.mult,latency:5,slots:[{row:2,pc:108,left:5},null,null,null]}
+    rename:
+      {register:R2,row:1,side:int,slot:1,ready:true}
+      {register:R3,row:2,side:int,slot:2,ready:false}
+      {register:R4,row:3,side:int,slot:3,ready:false}
+      {register:R5,row:4,side:int,slot:4,ready:false}
+      {register:R1,row:7,side:int,slot:5,ready:false}
+  cycles 11
+  instructions 8
+  fetched 8
+  dispatched 6
+  issued 6
+  jumps 1
+  traps 1
+  byPool int.alu=2 int.shift=1 int.comp=1 int.branch=1 fp.mult=1
+  fetchHistogram 8 0 1 0 0 0 1
+  dispatchHistogram 8 0 1 0 1
+  issueHistogram 7 1 1 1
+  commitHistogram 8 2 0 0 1 0 0 0 0
+  fetchStalls halt=8
+  dispatchStalls queueEmpty=8
+  commitStalls notDone=6
+  waitOperands 6
+  unitBusy int.alu=2 int.shift=1 int.comp=1 fp.mult=5
+  occupancy queue=7 robInt=41 windowInt=12
+
+── the loads wait for the older stores to the same bytes
+  0 100 LD: F0 D1 I2 M3 W4 C5 (committed)
+  1 104 ADDD: F0 D1 I4 W6 C7 (committed)
+  2 108 SD: F0 D1 I2 W3 C7 M7 (committed)
+  3 10c LD: F0 D1 I2 M8 W9 C10 (blocked, committed)
+  4 110 LW: F0 D2 I3 M4 W5 C6 (committed)
+  5 114 SW: F0 D2 I3 W4 C6 M7 (committed)
+  6 118 LB: F1 D2 I3 M8 W9 C10 (blocked, committed)
+  7 11c LW: F1 D2 I3 M4 W5 C10 (committed)
+  8 120 TRAP: F1 D3 I4 W5 C11 (committed)
+  0: control PC=118
+  1: control PC=124
+  3: reads 8 at 100c
+  4: reads 4 at 1000, reads 4 at 1004
+  5: fp F2=40000000, fp F3=0
+  6: int R1=7
+  7: fp F4=40100000, fp F5=0, writes fp 40100000,0 (8) at 100c, writes 7 (4) at 1000
+  8: reads 8 at 100c, reads 1 at 1003
+  10: int R2=7, int R3=9, fp F6=40100000, fp F7=0
+  11: int R1=7, halted
+  after cycle 2, 9 in flight
+    pc: 124 stop halt
+    queue:
+      {row:8,pc:120}
+    window int:
+      {row:4,pc:110,pool:int.address,sources:[],waiting:null}
+      {row:5,pc:114,pool:int.address,sources:[{name:R1,ready:false,row:4,side:int,slot:0}],waiting:null}
+      {row:6,pc:118,pool:int.address,sources:[],waiting:null}
+      {row:7,pc:11c,pool:int.address,sources:[],waiting:null}
+    window fp:
+      {row:1,pc:104,pool:fp.add,sources:[{name:F2-F3,ready:false,row:0,side:fp,slot:0},{name:F2-F3,ready:false,row:0,side:fp,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:4,pc:110,slot:0,dest:R1,state:window}
+      {row:5,pc:114,slot:1,dest:,state:window}
+      {row:6,pc:118,slot:2,dest:R2,state:window}
+      {row:7,pc:11c,slot:3,dest:R3,state:window}
+    rob fp, head 0:
+      {row:0,pc:100,slot:0,dest:F2-F3,state:executing}
+      {row:1,pc:104,slot:1,dest:F4-F5,state:window}
+      {row:2,pc:108,slot:2,dest:,state:executing}
+      {row:3,pc:10c,slot:3,dest:F6-F7,state:executing}
+    loads:
+      {row:0,pc:100,state:address}
+      {row:3,pc:10c,state:address}
+      {row:4,pc:110,state:address}
+      {row:6,pc:118,state:address}
+      {row:7,pc:11c,state:address}
+    stores:
+      {row:2,pc:108,state:address,data:false}
+      {row:5,pc:114,state:address,data:false}
+    units:
+      {pool:fp.address,latency:1,slots:[{row:0,pc:100,left:1},{row:2,pc:108,left:1},{row:3,pc:10c,left:1},null]}
+    rename:
+      {register:R1,row:4,side:int,slot:0,ready:false}
+      {register:R2,row:6,side:int,slot:2,ready:false}
+      {register:R3,row:7,side:int,slot:3,ready:false}
+      {register:F2,row:0,side:fp,slot:0,ready:false}
+      {register:F3,row:0,side:fp,slot:0,ready:false}
+      {register:F4,row:1,side:fp,slot:1,ready:false}
+      {register:F5,row:1,side:fp,slot:1,ready:false}
+      {register:F6,row:3,side:fp,slot:3,ready:false}
+      {register:F7,row:3,side:fp,slot:3,ready:false}
+  after cycle 4, 9 in flight
+    pc: 124 stop halt
+    rob int, head 0:
+      {row:4,pc:110,slot:0,dest:R1,state:memory}
+      {row:5,pc:114,slot:1,dest:,state:done}
+      {row:6,pc:118,slot:2,dest:R2,state:address}
+      {row:7,pc:11c,slot:3,dest:R3,state:memory}
+      {row:8,pc:120,slot:4,dest:R1,state:executing}
+    rob fp, head 0:
+      {row:0,pc:100,slot:0,dest:F2-F3,state:done,value:0x40000000 0x00000000}
+      {row:1,pc:104,slot:1,dest:F4-F5,state:executing}
+      {row:2,pc:108,slot:2,dest:,state:done}
+      {row:3,pc:10c,slot:3,dest:F6-F7,state:address}
+    loads:
+      {row:3,pc:10c,state:blocked,address:100c,bytes:8}
+      {row:4,pc:110,state:memory,address:1000,bytes:4}
+      {row:6,pc:118,state:blocked,address:1003,bytes:1}
+      {row:7,pc:11c,state:memory,address:1004,bytes:4}
+    stores:
+      {row:2,pc:108,state:ready,address:100c,bytes:8,data:false}
+      {row:5,pc:114,state:ready,address:1000,bytes:4,data:false}
+    units:
+      {pool:fp.add,latency:2,slots:[{row:1,pc:104,left:2},null,null,null]}
+    rename:
+      {register:R1,row:8,side:int,slot:4,ready:false}
+      {register:R2,row:6,side:int,slot:2,ready:false}
+      {register:R3,row:7,side:int,slot:3,ready:false}
+      {register:F2,row:0,side:fp,slot:0,ready:true}
+      {register:F3,row:0,side:fp,slot:0,ready:true}
+      {register:F4,row:1,side:fp,slot:1,ready:false}
+      {register:F5,row:1,side:fp,slot:1,ready:false}
+      {register:F6,row:3,side:fp,slot:3,ready:false}
+      {register:F7,row:3,side:fp,slot:3,ready:false}
+  after cycle 5, 8 in flight
+    pc: 124 stop halt
+    rob int, head 0:
+      {row:4,pc:110,slot:0,dest:R1,state:done,value:0x00000007}
+      {row:5,pc:114,slot:1,dest:,state:done}
+      {row:6,pc:118,slot:2,dest:R2,state:address}
+      {row:7,pc:11c,slot:3,dest:R3,state:done,value:0x00000009}
+      {row:8,pc:120,slot:4,dest:R1,state:done}
+    rob fp, head 1:
+      {row:1,pc:104,slot:1,dest:F4-F5,state:executing}
+      {row:2,pc:108,slot:2,dest:,state:done}
+      {row:3,pc:10c,slot:3,dest:F6-F7,state:address}
+    loads:
+      {row:3,pc:10c,state:blocked,address:100c,bytes:8}
+      {row:6,pc:118,state:blocked,address:1003,bytes:1}
+    stores:
+      {row:2,pc:108,state:ready,address:100c,bytes:8,data:false}
+      {row:5,pc:114,state:ready,address:1000,bytes:4,data:true}
+    units:
+      {pool:fp.add,latency:2,slots:[{row:1,pc:104,left:1},null,null,null]}
+    rename:
+      {register:R1,row:8,side:int,slot:4,ready:false}
+      {register:R2,row:6,side:int,slot:2,ready:false}
+      {register:R3,row:7,side:int,slot:3,ready:true}
+      {register:F4,row:1,side:fp,slot:1,ready:false}
+      {register:F5,row:1,side:fp,slot:1,ready:false}
+      {register:F6,row:3,side:fp,slot:3,ready:false}
+      {register:F7,row:3,side:fp,slot:3,ready:false}
+  after cycle 6, 6 in flight
+    pc: 124 stop halt
+    rob int, head 2:
+      {row:6,pc:118,slot:2,dest:R2,state:address}
+      {row:7,pc:11c,slot:3,dest:R3,state:done,value:0x00000009}
+      {row:8,pc:120,slot:4,dest:R1,state:done}
+    rob fp, head 1:
+      {row:1,pc:104,slot:1,dest:F4-F5,state:done,value:0x40100000 0x00000000}
+      {row:2,pc:108,slot:2,dest:,state:done}
+      {row:3,pc:10c,slot:3,dest:F6-F7,state:address}
+    loads:
+      {row:3,pc:10c,state:blocked,address:100c,bytes:8}
+      {row:6,pc:118,state:blocked,address:1003,bytes:1}
+    stores:
+      {row:2,pc:108,state:ready,address:100c,bytes:8,data:true}
+      {row:5,pc:114,state:released,address:1000,bytes:4,data:true}
+    rename:
+      {register:R2,row:6,side:int,slot:2,ready:false}
+      {register:R3,row:7,side:int,slot:3,ready:true}
+      {register:R1,row:8,side:int,slot:4,ready:false}
+      {register:F4,row:1,side:fp,slot:1,ready:true}
+      {register:F5,row:1,side:fp,slot:1,ready:true}
+      {register:F6,row:3,side:fp,slot:3,ready:false}
+      {register:F7,row:3,side:fp,slot:3,ready:false}
+  after cycle 8, 4 in flight
+    pc: 124 stop halt
+    rob int, head 2:
+      {row:6,pc:118,slot:2,dest:R2,state:memory}
+      {row:7,pc:11c,slot:3,dest:R3,state:done,value:0x00000009}
+      {row:8,pc:120,slot:4,dest:R1,state:done}
+    rob fp, head 3:
+      {row:3,pc:10c,slot:3,dest:F6-F7,state:memory}
+    loads:
+      {row:3,pc:10c,state:memory,address:100c,bytes:8}
+      {row:6,pc:118,state:memory,address:1003,bytes:1}
+    rename:
+      {register:R2,row:6,side:int,slot:2,ready:false}
+      {register:R3,row:7,side:int,slot:3,ready:true}
+      {register:R1,row:8,side:int,slot:4,ready:false}
+      {register:F6,row:3,side:fp,slot:3,ready:false}
+      {register:F7,row:3,side:fp,slot:3,ready:false}
+  cycles 12
+  instructions 9
+  fetched 9
+  dispatched 9
+  issued 9
+  loads 5
+  stores 2
+  blockedLoads 2
+  traps 1
+  byPool int.address=4 fp.add=1 fp.address=3
+  fetchHistogram 9 0 0 1 0 0 1
+  dispatchHistogram 8 1 0 0 2
+  issueHistogram 8 0 1 1 1
+  commitHistogram 7 2 2 1 0 0 0 0 0
+  fetchStalls halt=9
+  dispatchStalls queueEmpty=8
+  commitStalls notDone=5
+  waitOperands 2
+  unitBusy int.address=4 fp.add=2 fp.address=3
+  occupancy queue=12 robInt=32 robFp=25 windowInt=5 windowFp=6 loadBuffer=19 storeBuffer=11
+
+── the bytes next to a store are free
+  0 100 SH: F0 D1 I2 W3 C4 M4 (committed)
+  1 104 LH: F0 D1 I2 M3 W4 C5 (committed)
+  2 108 LH: F0 D1 I2 M3 W4 C5 (committed)
+  3 10c LB: F0 D1 I2 M5 W6 C7 (blocked, committed)
+  4 110 LW: F0 D2 I3 M5 W6 C7 (blocked, committed)
+  5 114 TRAP: F0 D2 I3 W4 C7 (committed)
+  0: control PC=118
+  3: reads 2 at 1002, reads 2 at 1006
+  4: writes 0 (2) at 1004
+  5: int R1=7, int R2=9, reads 1 at 1005, reads 4 at 1004
+  7: int R3=0, int R4=9, int R1=7, halted
+  cycles 8
+  instructions 6
+  fetched 6
+  dispatched 6
+  issued 6
+  loads 4
+  stores 1
+  blockedLoads 2
+  traps 1
+  byPool int.address=5
+  fetchHistogram 6 0 0 0 0 0 1
+  dispatchHistogram 5 0 1 0 1
+  issueHistogram 5 0 1 0 1
+  commitHistogram 5 1 1 1 0 0 0 0 0
+  fetchStalls halt=6
+  dispatchStalls queueEmpty=5
+  commitStalls notDone=3
+  unitBusy int.address=5
+  occupancy queue=8 robInt=27 windowInt=6 loadBuffer=11 storeBuffer=3
+
+── a slow memory with one access
+  0 100 LW: F0 D1 I2 M3 W6 C7 (committed)
+  1 104 LW: F0 D1 I2 M4 W7 C8 (committed)
+  2 108 SW: F0 D1 I2 W3 C8 M8 (committed)
+  3 10c SW: F0 D1 I2 W3 C8 M9 (committed)
+  4 110 LW: F0 D2 I3 M5 W8 C9 (committed)
+  5 114 TRAP: F0 D2 I3 W4 C10 (committed)
+  0: control PC=118
+  3: reads 4 at 1000
+  4: reads 4 at 1004
+  5: reads 4 at 1004
+  7: int R1=7
+  8: int R2=9, writes 0 (4) at 1008
+  9: int R3=9, writes 0 (4) at 1000
+  10: int R1=7, halted
+  after cycle 3, 6 in flight
+    pc: 118 stop halt
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:memory}
+      {row:1,pc:104,slot:1,dest:R2,state:address}
+      {row:2,pc:108,slot:2,dest:,state:done}
+      {row:3,pc:10c,slot:3,dest:,state:done}
+      {row:4,pc:110,slot:4,dest:R3,state:executing}
+      {row:5,pc:114,slot:5,dest:R1,state:executing}
+    loads:
+      {row:0,pc:100,state:memory,address:1000,bytes:4}
+      {row:1,pc:104,state:waiting,address:1004,bytes:4}
+      {row:4,pc:110,state:address}
+    stores:
+      {row:2,pc:108,state:ready,address:1008,bytes:4,data:true}
+      {row:3,pc:10c,state:ready,address:1000,bytes:4,data:true}
+    units:
+      {pool:int.address,latency:1,slots:[{row:4,pc:110,left:1},null,null,null]}
+    rename:
+      {register:R1,row:5,side:int,slot:5,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:R3,row:4,side:int,slot:4,ready:false}
+  after cycle 4, 6 in flight
+    pc: 118 stop halt
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:memory}
+      {row:1,pc:104,slot:1,dest:R2,state:memory}
+      {row:2,pc:108,slot:2,dest:,state:done}
+      {row:3,pc:10c,slot:3,dest:,state:done}
+      {row:4,pc:110,slot:4,dest:R3,state:address}
+      {row:5,pc:114,slot:5,dest:R1,state:done}
+    loads:
+      {row:0,pc:100,state:memory,address:1000,bytes:4}
+      {row:1,pc:104,state:memory,address:1004,bytes:4}
+      {row:4,pc:110,state:waiting,address:1004,bytes:4}
+    stores:
+      {row:2,pc:108,state:ready,address:1008,bytes:4,data:true}
+      {row:3,pc:10c,state:ready,address:1000,bytes:4,data:true}
+    rename:
+      {register:R1,row:5,side:int,slot:5,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:R3,row:4,side:int,slot:4,ready:false}
+  cycles 11
+  instructions 6
+  fetched 6
+  dispatched 6
+  issued 6
+  loads 3
+  stores 2
+  traps 1
+  byPool int.address=5
+  fetchHistogram 9 0 0 0 0 0 1
+  dispatchHistogram 8 0 1 0 1
+  issueHistogram 8 0 1 0 1
+  commitHistogram 7 3 0 1 0 0 0 0 0
+  fetchStalls halt=9
+  dispatchStalls queueEmpty=8
+  commitStalls notDone=5
+  unitBusy int.address=5
+  occupancy queue=8 robInt=42 windowInt=6 loadBuffer=8 storeBuffer=15
+
+── a store and a load whose address is not known
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 SW: F0 D1 I7 W8 C9 M9 (committed)
+  2 108 LW: F0 D1 I2 M8 W9 C10 (blocked, committed)
+  3 10c MULT: F0 D1 I7 W12 C13 (committed)
+  4 110 LW: F0 D2 I12 M13 W14 C15 (committed)
+  5 114 LW: F0 D2 I3 M13 W14 C15 (committed)
+  6 118 TRAP: F1 D2 I3 W4 C15 (committed)
+  0: control PC=118
+  1: control PC=11c
+  8: int R2=0, reads 4 at 1004
+  9: writes 0 (4) at 1000
+  10: int R1=9
+  13: int R3=0, reads 4 at 1000, reads 4 at 1000
+  15: int R4=0, int R5=0, int R1=9, halted
+  after cycle 3, 7 in flight
+    pc: 11c stop halt
+    window int:
+      {row:1,pc:104,pool:int.address,sources:[{name:R2,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:3,pc:10c,pool:fp.mult,sources:[{name:R2,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:4,pc:110,pool:int.address,sources:[{name:R3,ready:false,row:3,side:int,slot:3}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R2,state:executing}
+      {row:1,pc:104,slot:1,dest:,state:window}
+      {row:2,pc:108,slot:2,dest:R1,state:address}
+      {row:3,pc:10c,slot:3,dest:R3,state:window}
+      {row:4,pc:110,slot:4,dest:R4,state:window}
+      {row:5,pc:114,slot:5,dest:R5,state:executing}
+      {row:6,pc:118,slot:6,dest:R1,state:executing}
+    loads:
+      {row:2,pc:108,state:blocked,address:1004,bytes:4}
+      {row:4,pc:110,state:address}
+      {row:5,pc:114,state:address}
+    stores:
+      {row:1,pc:104,state:address,data:true}
+    units:
+      {pool:int.address,latency:1,slots:[{row:5,pc:114,left:1},null,null,null]}
+      {pool:fp.mult,latency:5,slots:[{row:0,pc:100,left:4},null,null,null]}
+    rename:
+      {register:R2,row:0,side:int,slot:0,ready:false}
+      {register:R1,row:6,side:int,slot:6,ready:false}
+      {register:R3,row:3,side:int,slot:3,ready:false}
+      {register:R4,row:4,side:int,slot:4,ready:false}
+      {register:R5,row:5,side:int,slot:5,ready:false}
+  after cycle 9, 5 in flight
+    pc: 11c stop halt
+    window int:
+      {row:4,pc:110,pool:int.address,sources:[{name:R3,ready:false,row:3,side:int,slot:3}],waiting:operands}
+    rob int, head 2:
+      {row:2,pc:108,slot:2,dest:R1,state:done,value:0x00000009}
+      {row:3,pc:10c,slot:3,dest:R3,state:executing}
+      {row:4,pc:110,slot:4,dest:R4,state:window}
+      {row:5,pc:114,slot:5,dest:R5,state:address}
+      {row:6,pc:118,slot:6,dest:R1,state:done}
+    loads:
+      {row:4,pc:110,state:address}
+      {row:5,pc:114,state:waiting,address:1000,bytes:4}
+    units:
+      {pool:fp.mult,latency:5,slots:[{row:3,pc:10c,left:3},null,null,null]}
+    rename:
+      {register:R1,row:6,side:int,slot:6,ready:false}
+      {register:R3,row:3,side:int,slot:3,ready:false}
+      {register:R4,row:4,side:int,slot:4,ready:false}
+      {register:R5,row:5,side:int,slot:5,ready:false}
+  cycles 16
+  instructions 7
+  fetched 7
+  dispatched 7
+  issued 7
+  loads 3
+  stores 1
+  blockedLoads 1
+  traps 1
+  byPool int.address=4 fp.mult=2
+  fetchHistogram 13 1 0 0 0 0 1
+  dispatchHistogram 13 0 0 1 1
+  issueHistogram 11 1 3
+  commitHistogram 11 4 0 1 0 0 0 0 0
+  fetchStalls halt=13
+  dispatchStalls queueEmpty=13
+  commitStalls notDone=9
+  waitOperands 19
+  unitBusy int.address=4 fp.mult=10
+  occupancy queue=9 robInt=75 windowInt=26 loadBuffer=29 storeBuffer=8
+
+── a store waits for its data at the head
+  0 100 DIVD: F0 D1 I2 W12 C13 (committed)
+  1 104 SD: F0 D1 I2 W3 C13 M13 (committed)
+  2 108 LW: F0 D1 I2 M3 W4 C5 (committed)
+  3 10c TRAP: F0 D1 I2 W3 C14 (committed)
+  0: control PC=110
+  3: reads 4 at 1000
+  5: int R1=7
+  13: fp F2=NaN, fp F3=0, writes fp NaN,0 (8) at 100c
+  14: int R1=7, halted
+  after cycle 5, 3 in flight
+    pc: 110 stop halt
+    rob int, head 1:
+      {row:3,pc:10c,slot:1,dest:R1,state:done}
+    rob fp, head 0:
+      {row:0,pc:100,slot:0,dest:F2-F3,state:executing}
+      {row:1,pc:104,slot:1,dest:,state:done}
+    stores:
+      {row:1,pc:104,state:ready,address:100c,bytes:8,data:false}
+    units:
+      {pool:fp.div,latency:10,slots:[{row:0,pc:100,left:7},null]}
+    rename:
+      {register:R1,row:3,side:int,slot:1,ready:false}
+      {register:F2,row:0,side:fp,slot:0,ready:false}
+      {register:F3,row:0,side:fp,slot:0,ready:false}
+  cycles 15
+  instructions 4
+  fetched 4
+  dispatched 4
+  issued 4
+  loads 1
+  stores 1
+  traps 1
+  byPool int.address=1 fp.div=1 fp.address=1
+  fetchHistogram 13 0 0 0 1 0 0
+  dispatchHistogram 13 0 0 0 1
+  issueHistogram 13 0 0 0 1
+  commitHistogram 12 2 1 0 0 0 0 0 0
+  fetchStalls halt=13
+  dispatchStalls queueEmpty=13
+  commitStalls notDone=3 trap=7
+  unitBusy int.address=1 fp.div=10 fp.address=1
+  occupancy queue=4 robInt=17 robFp=24 windowInt=2 windowFp=2 loadBuffer=2 storeBuffer=12
+
+── a loop: the prediction, and the instructions squashed
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 SUBI: F0 D1 I3 W4 C5 (committed)
+  2 108 BNEZ: F0 D1 I4 W5 C6 (taken, committed)
+  3 104 SUBI: F0 D1 I4 W5 C6 (committed)
+  4 108 BNEZ: F0 D2 I5 W6 C7 (taken, committed)
+  5 104 SUBI: F0 D2 I5 W6 C7 (committed)
+  6 108 BNEZ: F1 D2 I6 W7 C8 (mispredicted, committed)
+  7 104 SUBI: F1 D2 X6 (squashed)
+  8 108 BNEZ: F1 D3 X6 (squashed)
+  9 104 SUBI: F1 D3 X6 (squashed)
+  10 108 BNEZ: F1 D3 X6 (squashed)
+  11 104 SUBI: F1 D3 X6 (squashed)
+  12 108 BNEZ: F2 D4 X6 (squashed)
+  13 104 SUBI: F2 D4 X6 (squashed)
+  14 108 BNEZ: F2 D4 X6 (squashed)
+  15 104 SUBI: F2 D4 X6 (squashed)
+  16 108 BNEZ: F2 D5 X6 (squashed)
+  17 104 SUBI: F2 D5 X6 (squashed)
+  18 108 BNEZ: F3 D5 X6 (squashed)
+  19 104 SUBI: F3 D5 X6 (squashed)
+  20 108 BNEZ: F3 X6 (squashed)
+  21 104 SUBI: F3 X6 (squashed)
+  22 108 BNEZ: F3 X6 (squashed)
+  23 104 SUBI: F3 X6 (squashed)
+  24 108 BNEZ: F4 X6 (squashed)
+  25 104 SUBI: F4 X6 (squashed)
+  26 108 BNEZ: F4 X6 (squashed)
+  27 104 SUBI: F4 X6 (squashed)
+  28 108 BNEZ: F4 X6 (squashed)
+  29 104 SUBI: F4 X6 (squashed)
+  30 108 BNEZ: F5 X6 (squashed)
+  31 104 SUBI: F5 X6 (squashed)
+  32 108 BNEZ: F5 X6 (squashed)
+  33 104 SUBI: F5 X6 (squashed)
+  34 108 BNEZ: F5 X6 (squashed)
+  35 104 SUBI: F5 X6 (squashed)
+  36 10c BEQZ: F7 D8 I9 W10 C11 (taken, committed)
+  37 114 ADDI: F7 D8 I9 W10 C11 (committed)
+  38 118 TRAP: F7 D8 I9 W10 C11 (committed)
+  0: control PC=108
+  4: int R1=3
+  5: int R1=2
+  6: int R1=1, control PC=10c
+  7: int R1=0, control PC=11c
+  11: int R6=2, int R1=0, halted
+  after cycle 3, 24 in flight
+    pc: 108 stop null
+    queue:
+      {row:12,pc:108}
+      {row:13,pc:104}
+      {row:14,pc:108}
+      {row:15,pc:104}
+      {row:16,pc:108}
+      {row:17,pc:104}
+      {row:18,pc:108}
+      {row:19,pc:104}
+      {row:20,pc:108}
+      {row:21,pc:104}
+      {row:22,pc:108}
+      {row:23,pc:104}
+    window int:
+      {row:2,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:1,side:int,slot:1}],waiting:operands}
+      {row:3,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:1,side:int,slot:1}],waiting:operands}
+      {row:4,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:3,side:int,slot:3}],waiting:operands}
+      {row:5,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:3,side:int,slot:3}],waiting:operands}
+      {row:6,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:5,side:int,slot:5}],waiting:operands}
+      {row:7,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:5,side:int,slot:5}],waiting:operands}
+      {row:8,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:7,side:int,slot:7}],waiting:operands}
+      {row:9,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:7,side:int,slot:7}],waiting:operands}
+      {row:10,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:9,side:int,slot:9}],waiting:operands}
+      {row:11,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:9,side:int,slot:9}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000003}
+      {row:1,pc:104,slot:1,dest:R1,state:executing}
+      {row:2,pc:108,slot:2,dest:,state:window,predicted:true}
+      {row:3,pc:104,slot:3,dest:R1,state:window}
+      {row:4,pc:108,slot:4,dest:,state:window,predicted:true}
+      {row:5,pc:104,slot:5,dest:R1,state:window}
+      {row:6,pc:108,slot:6,dest:,state:window,predicted:true}
+      {row:7,pc:104,slot:7,dest:R1,state:window}
+      {row:8,pc:108,slot:8,dest:,state:window,predicted:true}
+      {row:9,pc:104,slot:9,dest:R1,state:window}
+      {row:10,pc:108,slot:10,dest:,state:window,predicted:true}
+      {row:11,pc:104,slot:11,dest:R1,state:window}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:1,pc:104,left:1},null,null,null]}
+    btb:
+      {index:66,pc:108,target:104,state:2}
+    rename:
+      {register:R1,row:11,side:int,slot:11,ready:false}
+  after cycle 6, 3 in flight
+    pc: 10c stop recovery
+    rob int, head 4:
+      {row:4,pc:108,slot:4,dest:,state:done,predicted:true,mispredicted:false}
+      {row:5,pc:104,slot:5,dest:R1,state:done,value:0x00000000}
+      {row:6,pc:108,slot:6,dest:,state:executing,predicted:true,mispredicted:true}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:6,pc:108,left:1}]}
+    btb:
+      {index:66,pc:108,target:104,state:2}
+    rename:
+      {register:R1,row:5,side:int,slot:5,ready:true}
+  after cycle 7, 4 in flight
+    pc: 11c stop null
+    queue:
+      {row:36,pc:10c}
+      {row:37,pc:114}
+      {row:38,pc:118}
+    rob int, head 6:
+      {row:6,pc:108,slot:6,dest:,state:done,predicted:true,mispredicted:true}
+    btb:
+      {index:66,pc:108,target:104,state:2}
+      {index:67,pc:10c,target:114,state:2}
+  cycles 12
+  instructions 10
+  fetched 39
+  dispatched 23
+  issued 10
+  squashed 29
+  recoveries 1
+  branches 4
+  taken 3
+  mispredicted 1
+  btbMisses 2
+  traps 1
+  byPool int.alu=5 int.branch=4
+  fetchHistogram 4 0 0 1 0 0 6
+  dispatchHistogram 5 0 0 1 5
+  issueHistogram 5 3 2 1
+  commitHistogram 6 3 2 1 0 0 0 0 0
+  fetchStalls halt=3 recovery=1
+  dispatchStalls queueEmpty=5
+  commitStalls notDone=4
+  waitOperands 27
+  unitBusy int.alu=5 int.branch=4
+  occupancy queue=69 robInt=70 windowInt=50
+
+── a branch that is never taken, until its counter says so
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 SUBI: F0 D1 I3 W4 C5 (committed)
+  2 108 BNEZ: F1 D2 I3 W4 C5 (mispredicted, committed)
+  3 118 TRAP: F1 D2 X3 (squashed)
+  4 10c MULT: F4 D5 I6 W11 C12 (committed)
+  5 110 MULT: F4 D5 I11 W16 C17 (committed)
+  6 114 BNEZ: F5 D6 I7 W8 C17 (taken, committed)
+  7 104 SUBI: F5 D6 I7 W8 C17 (committed)
+  8 108 BNEZ: F6 D7 I8 W9 C17 (committed)
+  9 10c MULT: F6 D7 I8 W13 C18 (committed)
+  10 110 MULT: F7 D8 I13 W18 C19 (committed)
+  11 114 BNEZ: F7 D8 I9 W10 C19 (taken, committed)
+  12 104 SUBI: F8 D9 I10 W11 C19 (committed)
+  13 108 BNEZ: F8 D9 I10 W11 C19 (committed)
+  14 10c MULT: F9 D10 I11 W16 C20 (committed)
+  15 110 MULT: F9 D10 I16 W21 C22 (committed)
+  16 114 BNEZ: F10 D11 I12 W13 C22 (taken, committed)
+  17 104 SUBI: F10 D11 I12 W13 C22 (committed)
+  18 108 BNEZ: F11 D12 I13 W14 C22 (committed)
+  19 10c MULT: F11 D12 I13 W18 C23 (committed)
+  20 110 MULT: F12 D13 I18 W23 C24 (committed)
+  21 114 BNEZ: F12 D13 I14 W15 C24 (taken, committed)
+  22 104 SUBI: F13 D14 I15 W16 C24 (committed)
+  23 108 BNEZ: F13 D14 I15 W16 C24 (committed)
+  24 10c MULT: F14 D15 I16 W21 C25 (committed)
+  25 110 MULT: F14 D17 I21 W26 C27 (committed)
+  26 114 BNEZ: F15 D17 I18 W19 C27 (mispredicted, committed)
+  27 104 SUBI: F15 D17 X18 (squashed)
+  28 108 BNEZ: F16 D17 X18 (squashed)
+  29 10c MULT: F16 X18 (squashed)
+  30 110 MULT: F17 X18 (squashed)
+  31 114 BNEZ: F17 X18 (squashed)
+  32 118 TRAP: F19 D20 I21 W22 C27 (committed)
+  0: control PC=108
+  1: control PC=11c
+  3: control PC=10c
+  4: int R1=5, control PC=114
+  5: int R1=4, control PC=108
+  6: control PC=110
+  7: control PC=104
+  8: control PC=10c
+  9: control PC=114
+  10: control PC=108
+  11: control PC=110
+  12: int R3=10, control PC=104
+  13: control PC=10c
+  14: control PC=114
+  15: control PC=108
+  16: control PC=110
+  17: int R3=100, int R1=3, control PC=104
+  18: int R3=9, control PC=118
+  19: int R3=51, int R1=2, control PC=11c
+  20: int R3=4
+  22: int R3=10, int R1=1
+  23: int R3=1
+  24: int R3=1, int R1=0
+  25: int R3=0
+  27: int R3=0, int R1=0, halted
+  after cycle 6, 6 in flight
+    pc: 110 stop null
+    queue:
+      {row:8,pc:108}
+      {row:9,pc:10c}
+    window int:
+      {row:5,pc:110,pool:fp.mult,sources:[{name:R3,ready:false,row:4,side:int,slot:3},{name:R3,ready:false,row:4,side:int,slot:3}],waiting:operands}
+      {row:6,pc:114,pool:int.branch,sources:[{name:R1,ready:true}],waiting:null}
+      {row:7,pc:104,pool:int.alu,sources:[{name:R1,ready:true}],waiting:null}
+    rob int, head 3:
+      {row:4,pc:10c,slot:3,dest:R3,state:executing}
+      {row:5,pc:110,slot:4,dest:R3,state:window}
+      {row:6,pc:114,slot:5,dest:,state:window,predicted:true}
+      {row:7,pc:104,slot:6,dest:R1,state:window}
+    units:
+      {pool:fp.mult,latency:5,slots:[{row:4,pc:10c,left:5},null,null,null]}
+    btb:
+      {index:66,pc:108,target:118,state:1}
+      {index:69,pc:114,target:104,state:2}
+    rename:
+      {register:R3,row:5,side:int,slot:4,ready:false}
+      {register:R1,row:7,side:int,slot:6,ready:false}
+  after cycle 15, 23 in flight
+    pc: 108 stop null
+    queue:
+      {row:25,pc:110}
+      {row:26,pc:114}
+      {row:27,pc:104}
+    window int:
+      {row:15,pc:110,pool:fp.mult,sources:[{name:R3,ready:false,row:14,side:int,slot:13},{name:R3,ready:false,row:14,side:int,slot:13}],waiting:operands}
+      {row:20,pc:110,pool:fp.mult,sources:[{name:R3,ready:false,row:19,side:int,slot:18},{name:R3,ready:false,row:19,side:int,slot:18}],waiting:operands}
+      {row:24,pc:10c,pool:fp.mult,sources:[{name:R1,ready:false,row:22,side:int,slot:1},{name:R1,ready:false,row:22,side:int,slot:1}],waiting:operands}
+    rob int, head 4:
+      {row:5,pc:110,slot:4,dest:R3,state:executing}
+      {row:6,pc:114,slot:5,dest:,state:done,predicted:true,mispredicted:false}
+      {row:7,pc:104,slot:6,dest:R1,state:done,value:0x00000003}
+      {row:8,pc:108,slot:7,dest:,state:done,predicted:false,mispredicted:false}
+      {row:9,pc:10c,slot:8,dest:R3,state:done,value:0x00000009}
+      {row:10,pc:110,slot:9,dest:R3,state:executing}
+      {row:11,pc:114,slot:10,dest:,state:done,predicted:true,mispredicted:false}
+      {row:12,pc:104,slot:11,dest:R1,state:done,value:0x00000002}
+      {row:13,pc:108,slot:12,dest:,state:done,predicted:false,mispredicted:false}
+      {row:14,pc:10c,slot:13,dest:R3,state:executing}
+      {row:15,pc:110,slot:14,dest:R3,state:window}
+      {row:16,pc:114,slot:15,dest:,state:done,predicted:true,mispredicted:false}
+      {row:17,pc:104,slot:16,dest:R1,state:done,value:0x00000001}
+      {row:18,pc:108,slot:17,dest:,state:done,predicted:false,mispredicted:false}
+      {row:19,pc:10c,slot:18,dest:R3,state:executing}
+      {row:20,pc:110,slot:19,dest:R3,state:window}
+      {row:21,pc:114,slot:0,dest:,state:done,predicted:true,mispredicted:false}
+      {row:22,pc:104,slot:1,dest:R1,state:executing}
+      {row:23,pc:108,slot:2,dest:,state:executing,predicted:false,mispredicted:false}
+      {row:24,pc:10c,slot:3,dest:R3,state:window}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:22,pc:104,left:1},null,null,null]}
+      {pool:int.branch,latency:1,slots:[{row:23,pc:108,left:1}]}
+      {pool:fp.mult,latency:5,slots:[{row:5,pc:110,left:1},{row:10,pc:110,left:3},{row:14,pc:10c,left:1},{row:19,pc:10c,left:3}]}
+    btb:
+      {index:66,pc:108,target:118,state:0}
+      {index:69,pc:114,target:104,state:3}
+    rename:
+      {register:R3,row:24,side:int,slot:3,ready:false}
+      {register:R1,row:22,side:int,slot:1,ready:false}
+  after cycle 24, 4 in flight
+    pc: 11c stop halt
+    rob int, head 3:
+      {row:24,pc:10c,slot:3,dest:R3,state:done,value:0x00000000}
+      {row:25,pc:110,slot:4,dest:R3,state:executing}
+      {row:26,pc:114,slot:5,dest:,state:done,predicted:true,mispredicted:true}
+      {row:32,pc:118,slot:6,dest:R1,state:done}
+    units:
+      {pool:fp.mult,latency:5,slots:[{row:25,pc:110,left:2},null,null,null]}
+    btb:
+      {index:66,pc:108,target:118,state:0}
+      {index:69,pc:114,target:104,state:2}
+    rename:
+      {register:R3,row:25,side:int,slot:4,ready:false}
+      {register:R1,row:32,side:int,slot:6,ready:false}
+  cycles 28
+  instructions 27
+  fetched 33
+  dispatched 30
+  issued 27
+  squashed 6
+  recoveries 2
+  branches 10
+  taken 4
+  mispredicted 2
+  btbMisses 2
+  traps 1
+  byPool int.alu=6 int.branch=10 fp.mult=10
+  fetchHistogram 10 1 16
+  dispatchHistogram 12 2 12 0 1
+  issueHistogram 12 4 10 1
+  commitHistogram 16 6 1 1 4 0 0 0 0
+  fetchStalls halt=8 recovery=2
+  dispatchStalls queueEmpty=11 robInt=1
+  commitStalls notDone=14
+  waitOperands 22
+  unitBusy int.alu=6 int.branch=10 fp.mult=50
+  occupancy queue=38 robInt=261 windowInt=52
+
+── two branches in the same entry of the BTB
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 SUBI: F0 D1 I3 W4 C5 (committed)
+  2 108 BEQZ: F0 D1 I4 W5 C6 (mispredicted, committed)
+  3 110 TRAP: F0 D1 I2 W3 X4 (squashed)
+  4 10c BNEZ: F5 D6 I7 W8 C9 (taken, committed)
+  5 104 SUBI: F5 D6 I7 W8 C9 (committed)
+  6 108 BEQZ: F5 D6 I8 W9 C10 (mispredicted, committed)
+  7 110 TRAP: F5 D6 I7 W8 X8 (squashed)
+  8 10c BNEZ: F9 D10 I11 W12 C13 (taken, committed)
+  9 104 SUBI: F9 D10 I11 W12 C13 (committed)
+  10 108 BEQZ: F9 D10 I12 W13 C14 (taken, committed)
+  11 110 TRAP: F9 D10 I11 W12 C14 (committed)
+  0: control PC=114
+  4: int R1=3, control PC=10c
+  5: int R1=2, control PC=114
+  8: control PC=10c
+  9: int R1=1, control PC=114
+  13: int R1=0
+  14: int R1=0, halted
+  after cycle 2, 4 in flight
+    pc: 114 stop halt
+    window int:
+      {row:1,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:2,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:1,side:int,slot:1}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:1,pc:104,slot:1,dest:R1,state:window}
+      {row:2,pc:108,slot:2,dest:,state:window,predicted:true}
+      {row:3,pc:110,slot:3,dest:R1,state:executing}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:0,pc:100,left:1},null,null,null]}
+    btb:
+      {index:0,pc:108,target:110,state:2}
+    rename:
+      {register:R1,row:3,side:int,slot:3,ready:false}
+  cycles 15
+  instructions 10
+  fetched 12
+  dispatched 12
+  issued 12
+  squashed 2
+  recoveries 2
+  branches 5
+  taken 3
+  mispredicted 2
+  btbMisses 5
+  btbCollisions 2
+  traps 1
+  byPool int.alu=4 int.branch=5
+  fetchHistogram 11 0 0 0 3 0 0
+  dispatchHistogram 11 0 0 0 3
+  issueHistogram 7 4 1 2
+  commitHistogram 8 4 3 0 0 0 0 0 0
+  fetchStalls halt=9 recovery=2
+  dispatchStalls queueEmpty=11
+  commitStalls notDone=6
+  waitOperands 5
+  unitBusy int.alu=4 int.branch=5
+  occupancy queue=12 robInt=41 windowInt=17
+
+── a recovery with loads, stores and units in use
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 ADDI: F0 D1 I2 W3 C8 (committed)
+  2 108 BNEZ: F0 D1 I7 W8 C9 (mispredicted, committed)
+  3 118 DIVD: F0 D1 I2 X7 (squashed)
+  4 11c NOP: F0 X7 (squashed)
+  5 120 LW: F0 D2 I3 M4 W5 X7 (squashed)
+  6 124 SW: F1 D2 I3 W4 X7 (squashed)
+  7 128 SD: F1 D2 I3 W4 X7 (squashed)
+  8 12c J: F1 X7 (taken, squashed)
+  9 130 LW: F1 D2 X7 (squashed)
+  10 134 ?: F1 D3 W3 X7 (squashed)
+  11 138 NOP: F1 X7 (squashed)
+  12 13c NOP: F2 X7 (squashed)
+  13 140 NOP: F2 X7 (squashed)
+  14 144 NOP: F2 X7 (squashed)
+  15 148 NOP: F2 X7 (squashed)
+  16 14c NOP: F2 X7 (squashed)
+  17 150 NOP: F2 X7 (squashed)
+  18 154 NOP: F3 X7 (squashed)
+  19 158 NOP: F3 X7 (squashed)
+  20 15c NOP: F3 X7 (squashed)
+  21 160 NOP: F3 X7 (squashed)
+  22 164 NOP: F3 X7 (squashed)
+  23 168 NOP: F3 X7 (squashed)
+  24 16c NOP: F4 X7 (squashed)
+  25 170 NOP: F4 X7 (squashed)
+  26 174 NOP: F4 X7 (squashed)
+  27 178 NOP: F4 X7 (squashed)
+  28 17c NOP: F4 X7 (squashed)
+  29 180 NOP: F4 X7 (squashed)
+  30 184 NOP: F5 X7 (squashed)
+  31 188 NOP: F5 X7 (squashed)
+  32 18c NOP: F5 X7 (squashed)
+  33 190 NOP: F5 X7 (squashed)
+  34 194 NOP: F5 X7 (squashed)
+  35 198 NOP: F5 X7 (squashed)
+  36 19c NOP: F6 X7 (squashed)
+  37 1a0 NOP: F6 X7 (squashed)
+  38 1a4 NOP: F6 X7 (squashed)
+  39 1a8 NOP: F6 X7 (squashed)
+  40 1ac NOP: F6 X7 (squashed)
+  41 1b0 NOP: F6 X7 (squashed)
+  42 10c MULT: F8 D9 I10 W15 C16 (committed)
+  43 110 MULT: F8 D9 I15 W20 C21 (committed)
+  44 114 TRAP: F8 D9 I10 W11 C21 (committed)
+  0: control PC=124
+  1: control PC=13c
+  2: control PC=154
+  3: control PC=16c
+  4: control PC=184, reads 4 at 1000
+  5: control PC=19c
+  6: control PC=1b4
+  7: control PC=10c
+  8: int R1=0, int R2=1, control PC=118
+  16: int R9=1
+  21: int R9=1, int R1=0, halted
+  after cycle 5, 36 in flight
+    pc: 19c stop null
+    window int:
+      {row:2,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:9,pc:130,pool:int.address,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:1,pc:104,slot:1,dest:R2,state:done,value:0x00000001}
+      {row:2,pc:108,slot:2,dest:,state:window,predicted:true}
+      {row:5,pc:120,slot:3,dest:R3,state:done,value:0x00000007}
+      {row:6,pc:124,slot:4,dest:,state:done}
+      {row:9,pc:130,slot:5,dest:R4,state:window}
+      {row:10,pc:134,slot:6,dest:,state:done,error:Invalid instruction 0xFC000000 at 0x00000134}
+    rob fp, head 0:
+      {row:3,pc:118,slot:0,dest:F2-F3,state:executing}
+      {row:7,pc:128,slot:1,dest:,state:done}
+    loads:
+      {row:9,pc:130,state:address}
+    stores:
+      {row:6,pc:124,state:ready,address:1000,bytes:4,data:true}
+      {row:7,pc:128,state:ready,address:100c,bytes:8,data:false}
+    units:
+      {pool:fp.mult,latency:5,slots:[{row:0,pc:100,left:2},null,null,null]}
+      {pool:fp.div,latency:10,slots:[{row:3,pc:118,left:7},null]}
+    btb:
+      {index:66,pc:108,target:118,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:true}
+      {register:R3,row:5,side:int,slot:3,ready:true}
+      {register:R4,row:9,side:int,slot:5,ready:false}
+      {register:F2,row:3,side:fp,slot:0,ready:false}
+      {register:F3,row:3,side:fp,slot:0,ready:false}
+  after cycle 7, 3 in flight
+    pc: 10c stop recovery
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000000}
+      {row:1,pc:104,slot:1,dest:R2,state:done,value:0x00000001}
+      {row:2,pc:108,slot:2,dest:,state:executing,predicted:true,mispredicted:true}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:2,pc:108,left:1}]}
+    btb:
+      {index:66,pc:108,target:118,state:1}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:true}
+      {register:R2,row:1,side:int,slot:1,ready:true}
+  cycles 22
+  instructions 6
+  fetched 45
+  dispatched 12
+  issued 10
+  squashed 39
+  recoveries 1
+  branches 1
+  mispredicted 1
+  btbMisses 1
+  traps 1
+  byPool int.alu=1 int.branch=1 fp.mult=3
+  fetchHistogram 13 0 0 1 0 0 7
+  dispatchHistogram 17 1 0 1 2
+  issueHistogram 16 2 1 2
+  commitHistogram 18 2 2 0 0 0 0 0 0
+  fetchStalls halt=12 recovery=1
+  dispatchStalls queueEmpty=17
+  commitStalls notDone=16
+  waitOperands 14
+  unitBusy int.alu=1 int.address=2 int.branch=1 fp.mult=15 fp.div=5 fp.address=1
+  occupancy queue=14 robInt=72 robFp=11 windowInt=23 windowFp=2 loadBuffer=7 storeBuffer=10
+
+── without prediction
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 SUBI: F0 D1 I3 W4 C5 (committed)
+  2 108 BNEZ: F0 D1 I4 W5 C6 (taken, committed)
+  3 104 SUBI: F5 D6 I7 W8 C9 (committed)
+  4 108 BNEZ: F5 D6 I8 W9 C10 (committed)
+  5 10c TRAP: F9 D10 I11 W12 C13 (committed)
+  0: control PC=10c
+  4: int R1=2, control PC=104
+  5: int R1=1, control PC=10c
+  9: int R1=0, control PC=110
+  13: int R1=0, halted
+  after cycle 1, 3 in flight
+    pc: 10c stop branch
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+      {row:1,pc:104,pool:int.alu,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:2,pc:108,pool:int.branch,sources:[{name:R1,ready:false,row:1,side:int,slot:1}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+      {row:1,pc:104,slot:1,dest:R1,state:window}
+      {row:2,pc:108,slot:2,dest:,state:window}
+    rename:
+      {register:R1,row:1,side:int,slot:1,ready:false}
+  after cycle 4, 2 in flight
+    pc: 104 stop branch
+    rob int, head 1:
+      {row:1,pc:104,slot:1,dest:R1,state:done,value:0x00000001}
+      {row:2,pc:108,slot:2,dest:,state:executing}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:2,pc:108,left:1}]}
+    rename:
+      {register:R1,row:1,side:int,slot:1,ready:true}
+  cycles 14
+  instructions 6
+  fetched 6
+  dispatched 6
+  issued 6
+  branches 2
+  taken 1
+  traps 1
+  byPool int.alu=3 int.branch=2
+  fetchHistogram 10 1 1 1 0 0 0
+  dispatchHistogram 10 1 1 1 0
+  issueHistogram 7 6
+  commitHistogram 8 6 0 0 0 0 0 0 0
+  fetchStalls branch=7 halt=3
+  dispatchStalls queueEmpty=10
+  commitStalls notDone=6
+  waitOperands 4
+  unitBusy int.alu=3 int.branch=2
+  occupancy queue=6 robInt=22 windowInt=10
+
+── the jumps to a register
+  0 100 JAL: F0 D1 I2 W3 C4 (taken, committed)
+  1 110 ADDI: F0 D1 I2 W3 C4 (committed)
+  2 114 JR: F0 D1 I3 W4 C5 (taken, committed)
+  3 104 ADDI: F4 D5 I6 W7 C8 (committed)
+  4 108 JALR: F4 D5 I7 W8 C9 (taken, committed)
+  5 110 ADDI: F8 D9 I10 W11 C12 (committed)
+  6 114 JR: F8 D9 W9 C12 (taken, committed)
+  7 10c TRAP: F9 D10 I11 W12 C13 (committed)
+  0: control PC=118
+  3: control PC=104
+  4: int R31=104, int R3=1, control PC=10c
+  7: control PC=110
+  8: int R2=110, control PC=118
+  9: int R31=10c, control PC=110
+  12: int R3=2
+  13: int R1=0, halted
+  after cycle 1, 3 in flight
+    pc: 118 stop jreg
+    window int:
+      {row:0,pc:100,pool:int.branch,sources:[],waiting:null}
+      {row:1,pc:110,pool:int.alu,sources:[{name:R3,ready:true}],waiting:null}
+      {row:2,pc:114,pool:int.branch,sources:[{name:R31,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R31,state:window}
+      {row:1,pc:110,slot:1,dest:R3,state:window}
+      {row:2,pc:114,slot:2,dest:,state:window}
+    rename:
+      {register:R31,row:0,side:int,slot:0,ready:false}
+      {register:R3,row:1,side:int,slot:1,ready:false}
+  after cycle 3, 3 in flight
+    pc: 104 stop jreg
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R31,state:done,value:0x00000104}
+      {row:1,pc:110,slot:1,dest:R3,state:done,value:0x00000001}
+      {row:2,pc:114,slot:2,dest:,state:executing}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:2,pc:114,left:1}]}
+    rename:
+      {register:R31,row:0,side:int,slot:0,ready:true}
+      {register:R3,row:1,side:int,slot:1,ready:true}
+  cycles 14
+  instructions 8
+  fetched 8
+  dispatched 8
+  issued 7
+  jumps 4
+  traps 1
+  byPool int.alu=3 int.branch=4
+  fetchHistogram 9 1 2 1 0 0 0
+  dispatchHistogram 9 1 2 1 0
+  issueHistogram 7 5 1
+  commitHistogram 8 4 2 0 0 0 0 0 0
+  fetchStalls jreg=6 halt=3
+  dispatchStalls queueEmpty=9
+  commitStalls notDone=6
+  waitOperands 2
+  unitBusy int.alu=3 int.branch=3
+  occupancy queue=8 robInt=26 windowInt=9
+
+── the traps run alone, in order
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 SW: F0 D1 I2 W3 C4 M4 (committed)
+  2 108 ADDI: F0 D1 I2 W3 C4 (committed)
+  3 10c SW: F0 D1 I2 W3 C4 M4 (committed)
+  4 110 TRAP: F0 D2 I3 W4 C6 (committed)
+  5 114 ADD: F0 D2 I5 W6 C7 (committed)
+  6 118 ADDI: F1 D2 I3 W4 C7 (committed)
+  7 11c TRAP: F1 D2 I3 W4 C8 (committed)
+  8 120 LB: F1 D3 I4 M7 W8 C9 (blocked, committed)
+  9 124 TRAP: F1 D3 I4 W5 C9 (committed)
+  0: control PC=118
+  1: control PC=128
+  4: int R14=1004, int R5=1, writes 1004 (4) at 100c, writes 1 (4) at 100c
+  5: trap 4 [1] "H", output "H"
+  6: int R1=1
+  7: int R6=1, int R14=1010, reads 1 at 1000, trap 3 [0] "xyz\n"
+  8: int R1=4
+  9: int R7=78, int R1=4, halted
+  after cycle 3, 10 in flight
+    pc: 128 stop halt
+    window int:
+      {row:5,pc:114,pool:int.alu,sources:[{name:R1,ready:false,row:4,side:int,slot:4}],waiting:operands}
+      {row:8,pc:120,pool:int.address,sources:[],waiting:null}
+      {row:9,pc:124,pool:null,sources:[],waiting:null}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R14,state:done,value:0x00001004}
+      {row:1,pc:104,slot:1,dest:,state:done}
+      {row:2,pc:108,slot:2,dest:R5,state:done,value:0x00000001}
+      {row:3,pc:10c,slot:3,dest:,state:done}
+      {row:4,pc:110,slot:4,dest:R1,state:executing}
+      {row:5,pc:114,slot:5,dest:R6,state:window}
+      {row:6,pc:118,slot:6,dest:R14,state:executing}
+      {row:7,pc:11c,slot:7,dest:R1,state:executing}
+      {row:8,pc:120,slot:8,dest:R7,state:window}
+      {row:9,pc:124,slot:9,dest:R1,state:window}
+    loads:
+      {row:8,pc:120,state:address}
+    stores:
+      {row:1,pc:104,state:ready,address:100c,bytes:4,data:true}
+      {row:3,pc:10c,state:ready,address:100c,bytes:4,data:true}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:6,pc:118,left:1},null,null,null]}
+    rename:
+      {register:R14,row:6,side:int,slot:6,ready:false}
+      {register:R5,row:2,side:int,slot:2,ready:true}
+      {register:R1,row:9,side:int,slot:9,ready:false}
+      {register:R6,row:5,side:int,slot:5,ready:false}
+      {register:R7,row:8,side:int,slot:8,ready:false}
+  after cycle 4, 6 in flight
+    pc: 128 stop halt
+    window int:
+      {row:5,pc:114,pool:int.alu,sources:[{name:R1,ready:false,row:4,side:int,slot:4}],waiting:operands}
+    rob int, head 4:
+      {row:4,pc:110,slot:4,dest:R1,state:done}
+      {row:5,pc:114,slot:5,dest:R6,state:window}
+      {row:6,pc:118,slot:6,dest:R14,state:done,value:0x00001010}
+      {row:7,pc:11c,slot:7,dest:R1,state:done}
+      {row:8,pc:120,slot:8,dest:R7,state:executing}
+      {row:9,pc:124,slot:9,dest:R1,state:executing}
+    loads:
+      {row:8,pc:120,state:address}
+    units:
+      {pool:int.address,latency:1,slots:[{row:8,pc:120,left:1},null,null,null]}
+    rename:
+      {register:R1,row:9,side:int,slot:9,ready:false}
+      {register:R6,row:5,side:int,slot:5,ready:false}
+      {register:R14,row:6,side:int,slot:6,ready:true}
+      {register:R7,row:8,side:int,slot:8,ready:false}
+  after cycle 5, 6 in flight
+    pc: 128 stop halt
+    rob int, head 4:
+      {row:4,pc:110,slot:4,dest:R1,state:done,value:0x00000001}
+      {row:5,pc:114,slot:5,dest:R6,state:executing}
+      {row:6,pc:118,slot:6,dest:R14,state:done,value:0x00001010}
+      {row:7,pc:11c,slot:7,dest:R1,state:done}
+      {row:8,pc:120,slot:8,dest:R7,state:address}
+      {row:9,pc:124,slot:9,dest:R1,state:done}
+    loads:
+      {row:8,pc:120,state:blocked,address:1000,bytes:1}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:5,pc:114,left:1},null,null,null]}
+    rename:
+      {register:R1,row:9,side:int,slot:9,ready:false}
+      {register:R6,row:5,side:int,slot:5,ready:false}
+      {register:R14,row:6,side:int,slot:6,ready:true}
+      {register:R7,row:8,side:int,slot:8,ready:false}
+  cycles 10
+  instructions 10
+  fetched 10
+  dispatched 10
+  issued 10
+  loads 1
+  stores 2
+  blockedLoads 1
+  traps 3
+  byPool int.alu=4 int.address=3
+  fetchHistogram 7 0 0 0 1 0 1
+  dispatchHistogram 6 0 1 0 2
+  issueHistogram 5 1 1 1 1
+  commitHistogram 5 2 2 0 1 0 0 0 0
+  fetchStalls halt=7
+  dispatchStalls queueEmpty=6
+  commitStalls notDone=2
+  waitOperands 2
+  unitBusy int.alu=4 int.address=3
+  occupancy queue=14 robInt=44 windowInt=12 loadBuffer=4 storeBuffer=6
+
+── a trap waits for its input
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 TRAP: F0 D1 I2 W3 (done)
+  2 108 TRAP: F0 D1 I2 W3 (done)
+  0: control PC=10c
+  4: int R14=1000, waits for input
+  5: waits for input
+  6: waits for input
+  7: waits for input
+  8: waits for input
+  cycles 9
+  instructions 1
+  fetched 3
+  dispatched 3
+  issued 3
+  byPool int.alu=1
+  fetchHistogram 8 0 0 1 0 0 0
+  dispatchHistogram 8 0 0 1 0
+  issueHistogram 8 0 0 1
+  commitHistogram 8 1 0 0 0 0 0 0 0
+  fetchStalls halt=8
+  dispatchStalls queueEmpty=8
+  commitStalls notDone=2 input=4
+  unitBusy int.alu=1
+  occupancy queue=3 robInt=19 windowInt=3
+
+── a trap after floating point instructions and stores
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 MULTD: F0 D1 I2 W7 C8 (committed)
+  2 108 SD: F0 D1 I2 W3 C8 M8 (committed)
+  3 10c SW: F0 D1 I2 W3 C4 M9 (committed)
+  4 110 SW: F0 D2 I3 W4 C5 M10 (committed)
+  5 114 TRAP: F0 D2 I3 W4 C12 (committed)
+  6 118 TRAP: F1 D2 I3 W4 C12 (committed)
+  0: control PC=118
+  1: control PC=11c
+  4: int R14=1000
+  8: fp F2=0, fp F3=0, writes fp 0,0 (8) at 100c
+  9: writes 0 (4) at 1000
+  10: writes 0 (4) at 1004
+  12: int R1=0, halted
+  cycles 13
+  instructions 7
+  fetched 7
+  dispatched 7
+  issued 7
+  stores 3
+  traps 2
+  byPool int.alu=1 int.address=2 fp.mult=1 fp.address=1
+  fetchHistogram 10 1 0 0 0 0 1
+  dispatchHistogram 10 0 0 1 1
+  issueHistogram 10 0 0 1 1
+  commitHistogram 9 1 3 0 0 0 0 0 0
+  fetchStalls halt=10
+  dispatchStalls queueEmpty=10
+  commitStalls notDone=2 trap=4
+  unitBusy int.alu=1 int.address=2 fp.mult=5 fp.address=1
+  occupancy queue=9 robInt=29 robFp=14 windowInt=5 windowFp=2 storeBuffer=23
+
+── a jump to a bad address
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 JR: F0 D1 I3 W4 C5 (taken, committed)
+  0: control PC=108
+  3: control PC=1
+  4: int R1=1
+  5: error: Address 0x00000001 is not aligned to 4 bytes
+  after cycle 3, 2 in flight
+    pc: 1 stop jreg
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:1,pc:104,slot:1,dest:,state:executing}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:1,pc:104,left:1}]}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:true}
+  cycles 6
+  instructions 2
+  fetched 2
+  dispatched 2
+  issued 2
+  jumps 1
+  byPool int.alu=1 int.branch=1
+  fetchHistogram 5 0 1 0 0 0 0
+  dispatchHistogram 5 0 1 0 0
+  issueHistogram 4 2
+  commitHistogram 4 2 0 0 0 0 0 0 0
+  fetchStalls jreg=3 fault=2
+  dispatchStalls queueEmpty=5
+  commitStalls notDone=2
+  waitOperands 1
+  unitBusy int.alu=1 int.branch=1
+  occupancy queue=2 robInt=7 windowInt=3
+
+── a fault in the wrong path
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 BEQZ: F0 D1 I3 W4 C5 (mispredicted, committed)
+  2 10c LW: F0 D1 I2 W3 X3 (squashed)
+  3 110 J: F0 X3 (taken, squashed)
+  4 1ffc NOP: F0 X3 (squashed)
+  5 108 TRAP: F4 D5 I6 W7 C8 (committed)
+  0: control PC=2000
+  3: control PC=108
+  4: int R1=1, control PC=10c
+  8: int R1=1, halted
+  after cycle 1, 5 in flight
+    pc: 2000 stop fault
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+      {row:1,pc:104,pool:int.branch,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:2,pc:10c,pool:int.address,sources:[],waiting:null}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+      {row:1,pc:104,slot:1,dest:,state:window,predicted:true}
+      {row:2,pc:10c,slot:2,dest:R2,state:window}
+    loads:
+      {row:2,pc:10c,state:address}
+    btb:
+      {index:65,pc:104,target:10c,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R2,row:2,side:int,slot:2,ready:false}
+  after cycle 3, 2 in flight
+    pc: 108 stop recovery
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:1,pc:104,slot:1,dest:,state:executing,predicted:true,mispredicted:true}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:1,pc:104,left:1}]}
+    btb:
+      {index:65,pc:104,target:10c,state:1}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:true}
+  cycles 9
+  instructions 3
+  fetched 6
+  dispatched 4
+  issued 4
+  squashed 3
+  recoveries 1
+  branches 1
+  mispredicted 1
+  btbMisses 1
+  traps 1
+  byPool int.alu=1 int.branch=1
+  fetchHistogram 6 1 0 0 0 1 0
+  dispatchHistogram 6 1 0 1 0
+  issueHistogram 5 2 1
+  commitHistogram 6 3 0 0 0 0 0 0 0
+  fetchStalls halt=3 fault=2 recovery=1
+  dispatchStalls queueEmpty=6
+  commitStalls notDone=4
+  waitOperands 1
+  unitBusy int.alu=1 int.address=1 int.branch=1
+  occupancy queue=4 robInt=12 windowInt=5 loadBuffer=2
+
+── an instruction that does not exist
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 ?: F0 D1 W1 (done)
+  2 108 TRAP: F0 D1 I2 W3 (done)
+  0: control PC=10c
+  4: int R1=1, error: Invalid instruction 0xFC000000 at 0x00000104
+  after cycle 1, 3 in flight
+    pc: 10c stop halt
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+      {row:2,pc:108,pool:null,sources:[],waiting:null}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+      {row:1,pc:104,slot:1,dest:,state:done,error:Invalid instruction 0xFC000000 at 0x00000104}
+      {row:2,pc:108,slot:2,dest:R1,state:window}
+    rename:
+      {register:R1,row:2,side:int,slot:2,ready:false}
+  cycles 5
+  instructions 1
+  fetched 3
+  dispatched 3
+  issued 2
+  byPool int.alu=1
+  fetchHistogram 3 0 0 1 0 0 0
+  dispatchHistogram 3 0 0 1 0
+  issueHistogram 3 0 1
+  commitHistogram 4 0 0 0 0 0 0 0 0
+  fetchStalls halt=3
+  dispatchStalls queueEmpty=3
+  commitStalls notDone=2
+  unitBusy int.alu=1
+  occupancy queue=3 robInt=11 windowInt=2
+
+── a load with a bad address
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 LW: F0 D1 I3 W4 (done)
+  2 108 LW: F0 D1 I2 W3 (done)
+  3 10c TRAP: F0 D1 I2 W3 (done)
+  0: control PC=110
+  4: int R1=1
+  5: error: Address 0x00000002 is not aligned to 4 bytes
+  after cycle 3, 4 in flight
+    pc: 110 stop halt
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:1,pc:104,slot:1,dest:R2,state:executing}
+      {row:2,pc:108,slot:2,dest:R3,state:done,error:Address 0x00000001 is not aligned to 4 bytes}
+      {row:3,pc:10c,slot:3,dest:R1,state:done}
+    loads:
+      {row:1,pc:104,state:address}
+      {row:2,pc:108,state:waiting,address:1,bytes:4}
+    units:
+      {pool:int.address,latency:1,slots:[{row:1,pc:104,left:1},null,null,null]}
+    rename:
+      {register:R1,row:3,side:int,slot:3,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:R3,row:2,side:int,slot:2,ready:true}
+  cycles 6
+  instructions 1
+  fetched 4
+  dispatched 4
+  issued 4
+  byPool int.alu=1
+  fetchHistogram 4 0 0 0 1 0 0
+  dispatchHistogram 4 0 0 0 1
+  issueHistogram 3 1 0 1
+  commitHistogram 4 1 0 0 0 0 0 0 0
+  fetchStalls halt=4
+  dispatchStalls queueEmpty=4
+  commitStalls notDone=2
+  waitOperands 1
+  unitBusy int.alu=1 int.address=2
+  occupancy queue=4 robInt=18 windowInt=5 loadBuffer=10
+
+── a store with a bad address
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 SW: F0 D1 I2 W3 (done)
+  2 108 TRAP: F0 D1 I2 W3 (done)
+  0: control PC=10c
+  4: int R1=1, error: Address 0x00000001 is not aligned to 4 bytes
+  cycles 5
+  instructions 1
+  fetched 3
+  dispatched 3
+  issued 3
+  byPool int.alu=1
+  fetchHistogram 3 0 0 1 0 0 0
+  dispatchHistogram 3 0 0 1 0
+  issueHistogram 3 0 0 1
+  commitHistogram 4 0 0 0 0 0 0 0 0
+  fetchStalls halt=3
+  dispatchStalls queueEmpty=3
+  commitStalls notDone=2
+  unitBusy int.alu=1 int.address=1
+  occupancy queue=3 robInt=11 windowInt=3 storeBuffer=4
+
+── a division by zero
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 DIV: F0 D1 I3 W13 (done)
+  2 108 ADDI: F0 D1 I2 W3 (done)
+  3 10c TRAP: F0 D1 I2 W3 (done)
+  0: control PC=110
+  4: int R1=1
+  14: error: Division by zero
+  after cycle 3, 4 in flight
+    pc: 110 stop halt
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:1,pc:104,slot:1,dest:R2,state:executing}
+      {row:2,pc:108,slot:2,dest:R3,state:done,value:0x00000001}
+      {row:3,pc:10c,slot:3,dest:R1,state:done}
+    units:
+      {pool:fp.div,latency:10,slots:[{row:1,pc:104,left:10},null]}
+    rename:
+      {register:R1,row:3,side:int,slot:3,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:R3,row:2,side:int,slot:2,ready:true}
+  cycles 15
+  instructions 1
+  fetched 4
+  dispatched 4
+  issued 4
+  byPool int.alu=1
+  fetchHistogram 13 0 0 0 1 0 0
+  dispatchHistogram 13 0 0 0 1
+  issueHistogram 12 1 0 1
+  commitHistogram 13 1 0 0 0 0 0 0 0
+  fetchStalls halt=13
+  dispatchStalls queueEmpty=13
+  commitStalls notDone=11
+  waitOperands 1
+  unitBusy int.alu=2 fp.div=10
+  occupancy queue=4 robInt=45 windowInt=5
+
+── the floating point ROB is full
+  0 100 DIVD: F0 D1 I2 W12 C13 (committed)
+  1 104 ADDD: F0 D1 I2 W4 C13 (committed)
+  2 108 ADDD: F0 D13 I14 W16 C17 (committed)
+  3 10c TRAP: F0 D13 I14 W15 C18 (committed)
+  0: control PC=110
+  13: fp F2=NaN, fp F3=0, fp F8=0, fp F9=0
+  17: fp F10=0, fp F11=0
+  18: int R1=0, halted
+  after cycle 13, 2 in flight
+    pc: 110 stop halt
+    window int:
+      {row:3,pc:10c,pool:null,sources:[],waiting:null}
+    window fp:
+      {row:2,pc:108,pool:fp.add,sources:[{name:F4-F5,ready:true},{name:F6-F7,ready:true}],waiting:null}
+    rob int, head 0:
+      {row:3,pc:10c,slot:0,dest:R1,state:window}
+    rob fp, head 0:
+      {row:2,pc:108,slot:0,dest:F10-F11,state:window}
+    rename:
+      {register:R1,row:3,side:int,slot:0,ready:false}
+      {register:F10,row:2,side:fp,slot:0,ready:false}
+      {register:F11,row:2,side:fp,slot:0,ready:false}
+  cycles 19
+  instructions 4
+  fetched 4
+  dispatched 4
+  issued 4
+  traps 1
+  byPool fp.add=2 fp.div=1
+  fetchHistogram 17 0 0 0 1 0 0
+  dispatchHistogram 16 0 2 0 0
+  issueHistogram 16 0 2
+  commitHistogram 16 2 1 0 0 0 0 0 0
+  fetchStalls halt=17
+  dispatchStalls queueEmpty=5 robFp=11
+  commitStalls notDone=13 trap=1
+  unitBusy fp.add=4 fp.div=10
+  occupancy queue=28 robInt=5 robFp=28 windowInt=1 windowFp=3
+
+── the integer ROB is full
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 ADDI: F0 D1 I2 W3 C8 (committed)
+  2 108 ADDI: F0 D8 I9 W10 C11 (committed)
+  3 10c TRAP: F0 D8 I9 W10 C11 (committed)
+  0: control PC=110
+  8: int R2=0, int R4=1
+  11: int R5=1, int R1=0, halted
+  after cycle 9, 2 in flight
+    pc: 110 stop halt
+    rob int, head 0:
+      {row:2,pc:108,slot:0,dest:R5,state:executing}
+      {row:3,pc:10c,slot:1,dest:R1,state:executing}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:2,pc:108,left:1},null,null,null]}
+    rename:
+      {register:R5,row:2,side:int,slot:0,ready:false}
+      {register:R1,row:3,side:int,slot:1,ready:false}
+  cycles 12
+  instructions 4
+  fetched 4
+  dispatched 4
+  issued 4
+  traps 1
+  byPool int.alu=2 fp.mult=1
+  fetchHistogram 10 0 0 0 1 0 0
+  dispatchHistogram 9 0 2 0 0
+  issueHistogram 9 0 2
+  commitHistogram 10 0 2 0 0 0 0 0 0
+  fetchStalls halt=10
+  dispatchStalls queueEmpty=3 robInt=6
+  commitStalls notDone=8
+  unitBusy int.alu=2 fp.mult=5
+  occupancy queue=18 robInt=20 windowInt=4
+
+── the windows are full
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 ADD: F0 D2 I7 W8 C9 (committed)
+  2 108 ADD: F0 D7 I8 W9 C10 (committed)
+  3 10c MULTD: F0 D7 I8 W13 C14 (committed)
+  4 110 ADDD: F0 D8 I13 W15 C16 (committed)
+  5 114 ADDD: F0 D13 I14 W16 C17 (committed)
+  6 118 TRAP: F1 D13 I14 W15 C18 (committed)
+  0: control PC=118
+  1: control PC=11c
+  8: int R2=0
+  9: int R4=0
+  10: int R5=0
+  14: fp F2=0, fp F3=0
+  16: fp F8=0, fp F9=0
+  17: fp F10=0, fp F11=0
+  18: int R1=0, halted
+  cycles 19
+  instructions 7
+  fetched 7
+  dispatched 7
+  issued 7
+  traps 1
+  byPool int.alu=2 fp.add=2 fp.mult=2
+  fetchHistogram 16 1 0 0 0 0 1
+  dispatchHistogram 13 3 2 0 0
+  issueHistogram 13 3 2
+  commitHistogram 12 7 0 0 0 0 0 0 0
+  fetchStalls halt=16
+  dispatchStalls queueEmpty=5 windowInt=4 windowFp=4
+  commitStalls notDone=10
+  waitOperands 8
+  unitBusy int.alu=2 fp.add=4 fp.mult=10
+  occupancy queue=50 robInt=22 robFp=19 windowInt=8 windowFp=7
+
+── the load and store buffers are full
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 LW: F0 D1 I7 M8 W9 C10 (committed)
+  2 108 LW: F0 D8 I9 M10 W11 C12 (committed)
+  3 10c SW: F0 D8 I9 W10 C12 M12 (committed)
+  4 110 SW: F0 D12 I13 W14 C15 M15 (committed)
+  5 114 TRAP: F0 D12 I13 W14 C16 (committed)
+  0: control PC=118
+  8: int R2=0, reads 4 at 1000
+  10: int R1=7, reads 4 at 1000
+  12: int R3=7, writes 0 (4) at 1000
+  15: writes 0 (4) at 1000
+  16: int R1=7, halted
+  cycles 17
+  instructions 6
+  fetched 6
+  dispatched 6
+  issued 6
+  loads 2
+  stores 2
+  traps 1
+  byPool int.address=4 fp.mult=1
+  fetchHistogram 15 0 0 0 0 0 1
+  dispatchHistogram 13 0 3 0 0
+  issueHistogram 12 2 2
+  commitHistogram 12 4 1 0 0 0 0 0 0
+  fetchStalls halt=15
+  dispatchStalls queueEmpty=4 loadBuffer=6 storeBuffer=3
+  commitStalls notDone=10
+  waitOperands 5
+  unitBusy int.address=4 fp.mult=5
+  occupancy queue=42 robInt=31 windowInt=11 loadBuffer=9 storeBuffer=7
+
+── the queue is full
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 ADD: F0 D1 I7 W8 C9 (committed)
+  2 108 ADD: F1 D2 I7 W8 C9 (committed)
+  3 10c ADD: F1 D7 I8 W9 C10 (committed)
+  4 110 ADD: F2 D7 I8 W9 C10 (committed)
+  5 114 TRAP: F7 D8 I9 W10 C11 (committed)
+  0: control PC=108
+  1: control PC=110
+  2: control PC=114
+  7: control PC=118
+  8: int R2=0
+  9: int R1=0
+  10: int R1=0
+  11: int R1=0, halted
+  cycles 12
+  instructions 6
+  fetched 6
+  dispatched 6
+  issued 6
+  traps 1
+  byPool int.alu=4 fp.mult=1
+  fetchHistogram 7 2 2
+  dispatchHistogram 7 2 2 0 0
+  issueHistogram 7 2 2
+  commitHistogram 8 2 2 0 0 0 0 0 0
+  fetchStalls queueFull=4 halt=3
+  dispatchStalls queueEmpty=3 windowInt=4
+  commitStalls notDone=6
+  waitOperands 9
+  unitBusy int.alu=4 fp.mult=5
+  occupancy queue=15 robInt=31 windowInt=15
+
+── units that are not segmented
+  0 100 ADD: F0 D1 I2 W4 C5 (committed)
+  1 104 ADD: F0 D1 I4 W6 C7 (committed)
+  2 108 DIVD: F0 D1 I2 W6 C7 (committed)
+  3 10c DIVD: F0 D1 I6 W10 C11 (committed)
+  4 110 TRAP: F0 D2 I3 W4 C12 (committed)
+  0: control PC=114
+  5: int R1=0
+  7: int R2=0, fp F2=NaN, fp F3=0
+  11: fp F8=NaN, fp F9=0
+  12: int R1=0, halted
+  after cycle 2, 5 in flight
+    pc: 114 stop halt
+    window int:
+      {row:1,pc:104,pool:int.alu,sources:[],waiting:unit}
+      {row:4,pc:110,pool:null,sources:[],waiting:null}
+    window fp:
+      {row:3,pc:10c,pool:fp.div,sources:[{name:F4-F5,ready:true},{name:F6-F7,ready:true}],waiting:unit}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:1,pc:104,slot:1,dest:R2,state:window}
+      {row:4,pc:110,slot:2,dest:R1,state:window}
+    rob fp, head 0:
+      {row:2,pc:108,slot:0,dest:F2-F3,state:executing}
+      {row:3,pc:10c,slot:1,dest:F8-F9,state:window}
+    units:
+      {pool:int.alu,latency:2,slots:[{row:0,pc:100,left:2}]}
+      {pool:fp.div,latency:4,slots:[{row:2,pc:108,left:4}]}
+    rename:
+      {register:R1,row:4,side:int,slot:2,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:F2,row:2,side:fp,slot:0,ready:false}
+      {register:F3,row:2,side:fp,slot:0,ready:false}
+      {register:F8,row:3,side:fp,slot:1,ready:false}
+      {register:F9,row:3,side:fp,slot:1,ready:false}
+  after cycle 3, 5 in flight
+    pc: 114 stop halt
+    window int:
+      {row:1,pc:104,pool:int.alu,sources:[],waiting:unit}
+    window fp:
+      {row:3,pc:10c,pool:fp.div,sources:[{name:F4-F5,ready:true},{name:F6-F7,ready:true}],waiting:unit}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:1,pc:104,slot:1,dest:R2,state:window}
+      {row:4,pc:110,slot:2,dest:R1,state:executing}
+    rob fp, head 0:
+      {row:2,pc:108,slot:0,dest:F2-F3,state:executing}
+      {row:3,pc:10c,slot:1,dest:F8-F9,state:window}
+    units:
+      {pool:int.alu,latency:2,slots:[{row:0,pc:100,left:1}]}
+      {pool:fp.div,latency:4,slots:[{row:2,pc:108,left:3}]}
+    rename:
+      {register:R1,row:4,side:int,slot:2,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:F2,row:2,side:fp,slot:0,ready:false}
+      {register:F3,row:2,side:fp,slot:0,ready:false}
+      {register:F8,row:3,side:fp,slot:1,ready:false}
+      {register:F9,row:3,side:fp,slot:1,ready:false}
+  cycles 13
+  instructions 5
+  fetched 5
+  dispatched 5
+  issued 5
+  traps 1
+  byPool int.alu=2 fp.div=2
+  fetchHistogram 11 0 0 0 0 1 0
+  dispatchHistogram 10 1 0 0 1
+  issueHistogram 8 3 1
+  commitHistogram 9 3 1 0 0 0 0 0 0
+  fetchStalls halt=11
+  dispatchStalls queueEmpty=10
+  commitStalls notDone=4 trap=3
+  waitUnit 6
+  unitBusy int.alu=4 fp.div=8
+  occupancy queue=6 robInt=20 robFp=16 windowInt=5 windowFp=6
+
+── the commit takes one of each half
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 ADDI: F0 D1 I2 W3 C5 (committed)
+  2 108 ADDF: F0 D1 I2 W4 C5 (committed)
+  3 10c ADDF: F0 D1 I2 W4 C6 (committed)
+  4 110 TRAP: F0 D2 I3 W4 C7 (committed)
+  0: control PC=114
+  4: int R1=1
+  5: int R2=2, fp F2=0
+  6: fp F3=0
+  7: int R1=1, halted
+  after cycle 1, 5 in flight
+    pc: 114 stop halt
+    queue:
+      {row:4,pc:110}
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+      {row:1,pc:104,pool:int.alu,sources:[],waiting:null}
+    window fp:
+      {row:2,pc:108,pool:fp.add,sources:[{name:F4,ready:true},{name:F6,ready:true}],waiting:null}
+      {row:3,pc:10c,pool:fp.add,sources:[{name:F4,ready:true},{name:F6,ready:true}],waiting:null}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+      {row:1,pc:104,slot:1,dest:R2,state:window}
+    rob fp, head 0:
+      {row:2,pc:108,slot:0,dest:F2,state:window}
+      {row:3,pc:10c,slot:1,dest:F3,state:window}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R2,row:1,side:int,slot:1,ready:false}
+      {register:F2,row:2,side:fp,slot:0,ready:false}
+      {register:F3,row:3,side:fp,slot:1,ready:false}
+  cycles 8
+  instructions 5
+  fetched 5
+  dispatched 5
+  issued 5
+  traps 1
+  byPool int.alu=2 fp.add=2
+  fetchHistogram 6 0 0 0 0 1 0
+  dispatchHistogram 5 1 0 0 1
+  issueHistogram 5 1 0 0 1
+  commitHistogram 4 3 1
+  fetchStalls halt=6
+  dispatchStalls queueEmpty=5
+  commitStalls notDone=2
+  unitBusy int.alu=2 fp.add=4
+  occupancy queue=6 robInt=12 robFp=9 windowInt=3 windowFp=2
+
+── the integer half waits for an older floating point branch
+  0 100 DIVD: F0 D1 I2 W12 C13 (committed)
+  1 104 EQD: F0 D1 I12 W13 C14 (committed)
+  2 108 BFPF: F0 D1 I13 W14 C15 (taken, committed)
+  3 10c ADDI: F0 D1 I2 W3 C14 (committed)
+  4 110 ADDI: F0 D2 I3 W4 C14 (committed)
+  5 114 TRAP: F0 D2 I3 W4 C16 (committed)
+  0: control PC=118
+  13: fp F2=NaN, fp F3=0
+  14: int R1=1, int R2=2, control FPSR=0
+  16: int R1=1, halted
+  after cycle 5, 6 in flight
+    pc: 118 stop halt
+    window fp:
+      {row:1,pc:104,pool:fp.comp,sources:[{name:F2-F3,ready:false,row:0,side:fp,slot:0},{name:F4-F5,ready:true}],waiting:operands}
+      {row:2,pc:108,pool:fp.branch,sources:[{name:FPSR,ready:false,row:1,side:fp,slot:1}],waiting:operands}
+    rob int, head 0:
+      {row:3,pc:10c,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:4,pc:110,slot:1,dest:R2,state:done,value:0x00000002}
+      {row:5,pc:114,slot:2,dest:R1,state:done}
+    rob fp, head 0:
+      {row:0,pc:100,slot:0,dest:F2-F3,state:executing}
+      {row:1,pc:104,slot:1,dest:FPSR,state:window}
+      {row:2,pc:108,slot:2,dest:,state:window,predicted:true}
+    units:
+      {pool:fp.div,latency:10,slots:[{row:0,pc:100,left:7},null]}
+    btb:
+      {index:66,pc:108,target:10c,state:2}
+    rename:
+      {register:R1,row:5,side:int,slot:2,ready:false}
+      {register:R2,row:4,side:int,slot:1,ready:true}
+      {register:F2,row:0,side:fp,slot:0,ready:false}
+      {register:F3,row:0,side:fp,slot:0,ready:false}
+      {register:FPSR,row:1,side:fp,slot:1,ready:false}
+  cycles 17
+  instructions 6
+  fetched 6
+  dispatched 6
+  issued 6
+  branches 1
+  taken 1
+  btbMisses 1
+  traps 1
+  byPool int.alu=2 fp.div=1 fp.comp=1 fp.branch=1
+  fetchHistogram 15 0 0 0 0 0 1
+  dispatchHistogram 14 0 1 0 1
+  issueHistogram 12 2 2
+  commitHistogram 13 3 0 1 0 0 0 0 0
+  fetchStalls halt=15
+  dispatchStalls queueEmpty=14
+  commitStalls notDone=2 order=9
+  waitOperands 21
+  unitBusy int.alu=2 fp.div=10 fp.comp=1 fp.branch=1
+  occupancy queue=8 robInt=39 robFp=39 windowInt=3 windowFp=24
+
+── the floating point half waits for an older branch and an older trap
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 BEQZ: F0 D1 I7 W8 C9 (taken, committed)
+  2 108 ADDF: F0 D1 I2 W4 C8 (committed)
+  3 10c MULT: F0 D1 I7 W12 C13 (committed)
+  4 110 ADDI: F0 D2 I3 W4 C13 (committed)
+  5 114 TRAP: F0 D2 I3 W4 C14 (committed)
+  6 118 ADDF: F1 D2 I3 W5 C13 (committed)
+  7 11c TRAP: F1 D2 I3 W4 C14 (committed)
+  0: control PC=118
+  1: control PC=120
+  8: int R1=0, fp F2=0
+  13: int R2=0, int R14=1000, fp F3=0
+  14: int R1=ffffffff, halted
+  after cycle 6, 8 in flight
+    pc: 120 stop halt
+    window int:
+      {row:1,pc:104,pool:int.branch,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:3,pc:10c,pool:fp.mult,sources:[{name:R1,ready:false,row:0,side:int,slot:0},{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:1,pc:104,slot:1,dest:,state:window,predicted:true}
+      {row:3,pc:10c,slot:2,dest:R2,state:window}
+      {row:4,pc:110,slot:3,dest:R14,state:done,value:0x00001000}
+      {row:5,pc:114,slot:4,dest:R1,state:done}
+      {row:7,pc:11c,slot:5,dest:R1,state:done}
+    rob fp, head 0:
+      {row:2,pc:108,slot:0,dest:F2,state:done,value:0x00000000}
+      {row:6,pc:118,slot:1,dest:F3,state:done,value:0x00000000}
+    units:
+      {pool:fp.mult,latency:5,slots:[{row:0,pc:100,left:1},null,null,null]}
+    btb:
+      {index:65,pc:104,target:108,state:2}
+    rename:
+      {register:R1,row:7,side:int,slot:5,ready:false}
+      {register:R2,row:3,side:int,slot:2,ready:false}
+      {register:R14,row:4,side:int,slot:3,ready:true}
+      {register:F2,row:2,side:fp,slot:0,ready:true}
+      {register:F3,row:6,side:fp,slot:1,ready:true}
+  cycles 15
+  instructions 8
+  fetched 8
+  dispatched 8
+  issued 8
+  branches 1
+  taken 1
+  btbMisses 1
+  traps 2
+  byPool int.alu=1 int.branch=1 fp.add=2 fp.mult=2
+  fetchHistogram 12 0 1 0 0 0 1
+  dispatchHistogram 12 0 0 0 2
+  issueHistogram 11 0 2 0 1
+  commitHistogram 11 1 2 1 0 0 0 0 0
+  fetchStalls halt=12
+  dispatchStalls queueEmpty=12
+  commitStalls notDone=9
+  waitOperands 10
+  unitBusy int.alu=1 int.branch=1 fp.add=4 fp.mult=10
+  occupancy queue=10 robInt=62 robFp=18 windowInt=16 windowFp=2
+
+── the integer half waits for an older error of the other
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 LF: F0 D1 I2 W3 (done)
+  2 108 ADDI: F0 D1 I2 W3 (done)
+  3 10c TRAP: F0 D1 I2 W3 (done)
+  0: control PC=110
+  4: int R1=1, error: Address 0x00000001 is not aligned to 4 bytes
+  after cycle 3, 4 in flight
+    pc: 110 stop halt
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000001}
+      {row:2,pc:108,slot:1,dest:R2,state:done,value:0x00000001}
+      {row:3,pc:10c,slot:2,dest:R1,state:done}
+    rob fp, head 0:
+      {row:1,pc:104,slot:0,dest:F2,state:done,error:Address 0x00000001 is not aligned to 4 bytes}
+    loads:
+      {row:1,pc:104,state:waiting,address:1,bytes:4}
+    rename:
+      {register:R1,row:3,side:int,slot:2,ready:false}
+      {register:R2,row:2,side:int,slot:1,ready:true}
+      {register:F2,row:1,side:fp,slot:0,ready:true}
+  cycles 5
+  instructions 1
+  fetched 4
+  dispatched 4
+  issued 4
+  byPool int.alu=1
+  fetchHistogram 3 0 0 0 1 0 0
+  dispatchHistogram 3 0 0 0 1
+  issueHistogram 3 0 0 0 1
+  commitHistogram 4 0 0 0 0 0 0 0 0
+  fetchStalls halt=3
+  dispatchStalls queueEmpty=3
+  commitStalls notDone=2
+  unitBusy int.alu=2 fp.address=1
+  occupancy queue=4 robInt=11 robFp=4 windowInt=3 windowFp=1 loadBuffer=4
+
+── the values come from the registers when nothing in flight writes them
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 MOVI2FP: F0 D1 I3 W5 C6 (committed)
+  2 108 CVTI2F: F0 D6 I7 W9 C10 (committed)
+  3 10c MULTF: F0 D10 I11 W16 C17 (committed)
+  4 110 EQF: F0 D17 I18 W19 C20 (committed)
+  5 114 BFPT: F0 D20 I21 W22 C23 (taken, committed)
+  6 11c SF: F1 D23 I24 W25 C26 M26 (committed)
+  7 120 ADD: F1 D23 I24 W25 C26 (committed)
+  8 124 TRAP: F1 D23 I24 W25 C27 (committed)
+  0: control PC=11c
+  1: control PC=128
+  4: int R1=5
+  6: fp F2=5
+  10: fp F3=40a00000
+  17: fp F4=41c80000
+  20: control FPSR=1
+  26: int R2=a, writes fp 41c80000 (4) at 1000
+  27: int R1=5, halted
+  after cycle 1, 9 in flight
+    pc: 128 stop null
+    queue:
+      {row:2,pc:108}
+      {row:3,pc:10c}
+      {row:4,pc:110}
+      {row:5,pc:114}
+      {row:6,pc:11c}
+      {row:7,pc:120}
+      {row:8,pc:124}
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+    window fp:
+      {row:1,pc:104,pool:fp.add,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+    rob fp, head 0:
+      {row:1,pc:104,slot:0,dest:F2,state:window}
+    btb:
+      {index:69,pc:114,target:11c,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:F2,row:1,side:fp,slot:0,ready:false}
+  after cycle 6, 7 in flight
+    pc: 128 stop halt
+    queue:
+      {row:3,pc:10c}
+      {row:4,pc:110}
+      {row:5,pc:114}
+      {row:6,pc:11c}
+      {row:7,pc:120}
+      {row:8,pc:124}
+    window fp:
+      {row:2,pc:108,pool:fp.conv,sources:[{name:F2,ready:true}],waiting:null}
+    rob fp, head 0:
+      {row:2,pc:108,slot:0,dest:F3,state:window}
+    btb:
+      {index:69,pc:114,target:11c,state:2}
+    rename:
+      {register:F3,row:2,side:fp,slot:0,ready:false}
+  cycles 28
+  instructions 9
+  fetched 9
+  dispatched 9
+  issued 9
+  branches 1
+  taken 1
+  btbMisses 1
+  stores 1
+  traps 1
+  byPool int.alu=2 fp.add=1 fp.mult=1 fp.conv=1 fp.comp=1 fp.address=1 fp.branch=1
+  fetchHistogram 25 0 0 1 0 0 1
+  dispatchHistogram 21 4 1 1 0
+  issueHistogram 20 6 0 1
+  commitHistogram 20 7 1 0 0 0 0 0 0
+  fetchStalls halt=25
+  dispatchStalls queueEmpty=4 robFp=17
+  commitStalls notDone=18
+  waitOperands 1
+  unitBusy int.alu=2 fp.add=2 fp.mult=5 fp.conv=2 fp.comp=1 fp.address=1 fp.branch=1
+  occupancy queue=121 robInt=10 robFp=25 windowInt=3 windowFp=7 storeBuffer=3
+
+── a nop commits with nothing older in flight
+  0 100 NOP: F0 C1 (committed)
+  1 104 ADDF: F0 D1 I2 W4 C5 (committed)
+  2 108 NOP: F0 C5 (committed)
+  3 10c ADDI: F0 D1 I2 W3 C4 (committed)
+  4 110 NOP: F0 C5 (committed)
+  5 114 J: F0 C5 (taken, committed)
+  6 1ff8 NOP: F1 C5 (committed)
+  7 1ffc NOP: F1 C5 (committed)
+  0: control PC=1ff8
+  1: control PC=2000
+  4: int R1=1
+  5: fp F2=0, error: Address 0x00002000 is out of memory
+  cycles 6
+  instructions 8
+  fetched 8
+  dispatched 2
+  issued 2
+  jumps 1
+  byPool int.alu=1 int.branch=1 fp.add=1
+  fetchHistogram 4 0 1 0 0 0 1
+  dispatchHistogram 5 0 1 0 0
+  issueHistogram 5 0 1
+  commitHistogram 4 2 0 0 0 0 0 0 0
+  fetchStalls fault=4
+  dispatchStalls queueEmpty=5
+  commitStalls notDone=2
+  unitBusy int.alu=1 fp.add=2
+  occupancy queue=2 robInt=3 robFp=4 windowInt=1 windowFp=1
+
+── a recovery keeps what is older than the branch
+  0 100 MULT: F0 D1 I2 W7 C8 (committed)
+  1 104 NOP: F0 C8 (committed)
+  2 108 SW: F0 D1 I7 W8 C9 M9 (committed)
+  3 10c SW: F0 D1 I2 W3 C9 M9 (committed)
+  4 110 LW: F0 D1 I2 M10 W16 C17 (blocked, committed)
+  5 114 DIVF: F0 D2 I3 W13 C14 (committed)
+  6 118 BNEZ: F1 D2 I3 W4 C17 (mispredicted, committed)
+  7 12c LW: F1 D2 X3 (squashed)
+  8 130 DIVD: F1 D2 X3 (squashed)
+  9 134 NOP: F1 X3 (squashed)
+  10 138 SW: F1 X3 (squashed)
+  11 13c TRAP: F1 X3 (squashed)
+  12 11c MULT: F4 D5 I16 W21 C22 (committed)
+  13 120 MULT: F4 D5 I21 W26 C27 (committed)
+  14 124 LW: F4 D5 I6 M10 W16 C27 (blocked, committed)
+  15 128 TRAP: F4 D5 I6 W7 C27 (committed)
+  0: control PC=118
+  1: control PC=140
+  3: control PC=11c
+  4: control PC=12c
+  8: int R1=0
+  9: writes 0 (4) at 1000, writes 0 (4) at 1004
+  10: reads 4 at 1000, reads 4 at 1004
+  14: fp F2=NaN
+  17: int R5=0
+  22: int R8=0
+  27: int R9=0, int R6=0, int R1=0, halted
+  after cycle 2, 12 in flight
+    pc: 140 stop halt
+    queue:
+      {row:10,pc:138}
+      {row:11,pc:13c}
+    window int:
+      {row:2,pc:108,pool:int.address,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:6,pc:118,pool:int.branch,sources:[],waiting:null}
+      {row:7,pc:12c,pool:int.address,sources:[],waiting:null}
+    window fp:
+      {row:5,pc:114,pool:fp.div,sources:[{name:F4,ready:true},{name:F6,ready:true}],waiting:null}
+      {row:8,pc:130,pool:fp.div,sources:[{name:F4-F5,ready:true},{name:F6-F7,ready:true}],waiting:null}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:2,pc:108,slot:1,dest:,state:window}
+      {row:3,pc:10c,slot:2,dest:,state:executing}
+      {row:4,pc:110,slot:3,dest:R5,state:executing}
+      {row:6,pc:118,slot:4,dest:,state:window,predicted:true}
+      {row:7,pc:12c,slot:5,dest:R7,state:window}
+    rob fp, head 0:
+      {row:5,pc:114,slot:0,dest:F2,state:window}
+      {row:8,pc:130,slot:1,dest:F8-F9,state:window}
+    loads:
+      {row:4,pc:110,state:address}
+      {row:7,pc:12c,state:address}
+    stores:
+      {row:2,pc:108,state:address,data:true}
+      {row:3,pc:10c,state:address,data:true}
+    units:
+      {pool:int.address,latency:1,slots:[{row:3,pc:10c,left:1},{row:4,pc:110,left:1},null,null]}
+      {pool:fp.mult,latency:5,slots:[{row:0,pc:100,left:5},null,null,null]}
+    btb:
+      {index:70,pc:118,target:12c,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R5,row:4,side:int,slot:3,ready:false}
+      {register:R7,row:7,side:int,slot:5,ready:false}
+      {register:F2,row:5,side:fp,slot:0,ready:false}
+      {register:F8,row:8,side:fp,slot:1,ready:false}
+      {register:F9,row:8,side:fp,slot:1,ready:false}
+  after cycle 3, 7 in flight
+    pc: 11c stop recovery
+    window int:
+      {row:2,pc:108,pool:int.address,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:2,pc:108,slot:1,dest:,state:window}
+      {row:3,pc:10c,slot:2,dest:,state:done}
+      {row:4,pc:110,slot:3,dest:R5,state:address}
+      {row:6,pc:118,slot:4,dest:,state:executing,predicted:true,mispredicted:true}
+    rob fp, head 0:
+      {row:5,pc:114,slot:0,dest:F2,state:executing}
+    loads:
+      {row:4,pc:110,state:blocked,address:1000,bytes:4}
+    stores:
+      {row:2,pc:108,state:address,data:true}
+      {row:3,pc:10c,state:ready,address:1004,bytes:4,data:true}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:6,pc:118,left:1}]}
+      {pool:fp.mult,latency:5,slots:[{row:0,pc:100,left:4},null,null,null]}
+      {pool:fp.div,latency:10,slots:[{row:5,pc:114,left:10},null]}
+    btb:
+      {index:70,pc:118,target:12c,state:1}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R5,row:4,side:int,slot:3,ready:false}
+      {register:F2,row:5,side:fp,slot:0,ready:false}
+  after cycle 4, 11 in flight
+    pc: 12c stop null
+    queue:
+      {row:12,pc:11c}
+      {row:13,pc:120}
+      {row:14,pc:124}
+      {row:15,pc:128}
+    window int:
+      {row:2,pc:108,pool:int.address,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:2,pc:108,slot:1,dest:,state:window}
+      {row:3,pc:10c,slot:2,dest:,state:done}
+      {row:4,pc:110,slot:3,dest:R5,state:address}
+      {row:6,pc:118,slot:4,dest:,state:done,predicted:true,mispredicted:true}
+    rob fp, head 0:
+      {row:5,pc:114,slot:0,dest:F2,state:executing}
+    loads:
+      {row:4,pc:110,state:blocked,address:1000,bytes:4}
+    stores:
+      {row:2,pc:108,state:address,data:true}
+      {row:3,pc:10c,state:ready,address:1004,bytes:4,data:true}
+    units:
+      {pool:fp.mult,latency:5,slots:[{row:0,pc:100,left:3},null,null,null]}
+      {pool:fp.div,latency:10,slots:[{row:5,pc:114,left:9},null]}
+    btb:
+      {index:70,pc:118,target:12c,state:1}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R5,row:4,side:int,slot:3,ready:false}
+      {register:F2,row:5,side:fp,slot:0,ready:false}
+  cycles 28
+  instructions 11
+  fetched 16
+  dispatched 12
+  issued 10
+  squashed 5
+  recoveries 1
+  branches 1
+  mispredicted 1
+  btbMisses 1
+  loads 2
+  stores 2
+  blockedLoads 2
+  traps 1
+  byPool int.address=4 int.branch=1 fp.mult=3 fp.div=1
+  fetchHistogram 24 0 0 0 1 0 2
+  dispatchHistogram 24 0 0 0 3
+  issueHistogram 21 3 2 1
+  commitHistogram 22 3 2 1 0 0 0 0 0
+  fetchStalls halt=23 recovery=1
+  dispatchStalls queueEmpty=24
+  commitStalls notDone=20
+  waitOperands 30
+  unitBusy int.address=4 int.branch=1 fp.mult=15 fp.div=10
+  occupancy queue=17 robInt=138 robFp=13 windowInt=40 windowFp=2 loadBuffer=15 storeBuffer=16
+
+── a jalr whose register is known at decode
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 ADDI: F1 D2 I3 W4 C5 (committed)
+  2 108 NOP: F2 C5 (committed)
+  3 10c BEQZ: F3 D4 I5 W6 C7 (taken, committed)
+  4 11c ADD: F4 D5 I6 W7 C8 (committed)
+  5 120 JALR: F5 D6 W6 C8 (taken, committed)
+  6 114 ADDI: F6 D7 I8 W9 C10 (committed)
+  7 118 TRAP: F7 D8 I9 W10 C11 (committed)
+  0: control PC=104
+  1: control PC=108
+  2: control PC=10c
+  3: control PC=11c
+  4: int R2=114, control PC=120
+  5: control PC=124
+  6: control PC=118
+  7: control PC=11c
+  8: int R4=0, int R31=124
+  10: int R3=124
+  11: int R1=0, halted
+  cycles 12
+  instructions 8
+  fetched 8
+  dispatched 7
+  issued 6
+  branches 1
+  taken 1
+  btbMisses 1
+  jumps 1
+  traps 1
+  byPool int.alu=4 int.branch=2
+  fetchHistogram 3 8
+  dispatchHistogram 4 7 0 0 0
+  issueHistogram 5 6
+  commitHistogram 6 5 1 0 0 0 0 0 0
+  fetchStalls halt=3
+  dispatchStalls queueEmpty=4
+  commitStalls notDone=4
+  unitBusy int.alu=4 int.branch=1
+  occupancy queue=7 robInt=20 windowInt=6
+
+── a jump below the first address
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 JR: F0 D1 I3 W4 C5 (taken, committed)
+  0: control PC=108
+  3: control PC=fffffffc
+  4: int R1=fffffffc
+  5: error: Address 0xFFFFFFFC is out of memory
+  after cycle 3, 2 in flight
+    pc: fffffffc stop jreg
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0xFFFFFFFC}
+      {row:1,pc:104,slot:1,dest:,state:executing}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:1,pc:104,left:1}]}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:true}
+  cycles 6
+  instructions 2
+  fetched 2
+  dispatched 2
+  issued 2
+  jumps 1
+  byPool int.alu=1 int.branch=1
+  fetchHistogram 5 0 1 0 0 0 0
+  dispatchHistogram 5 0 1 0 0
+  issueHistogram 4 2
+  commitHistogram 4 2 0 0 0 0 0 0 0
+  fetchStalls jreg=3 fault=2
+  dispatchStalls queueEmpty=5
+  commitStalls notDone=2
+  waitOperands 1
+  unitBusy int.alu=1 int.branch=1
+  occupancy queue=2 robInt=7 windowInt=3
+
+── a branch below the first address
+  0 100 BEQZ: F0 D1 I2 W3 C4 (taken, committed)
+  0: control PC=fffffe00
+  4: error: Address 0xFFFFFE00 is out of memory
+  after cycle 0, 1 in flight
+    pc: fffffe00 stop null
+    queue:
+      {row:0,pc:100}
+    btb:
+      {index:64,pc:100,target:fffffe00,state:2}
+  after cycle 2, 1 in flight
+    pc: fffffe00 stop fault
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:,state:executing,predicted:true,mispredicted:false}
+    units:
+      {pool:int.branch,latency:1,slots:[{row:0,pc:100,left:1}]}
+    btb:
+      {index:64,pc:100,target:fffffe00,state:3}
+  cycles 5
+  instructions 1
+  fetched 1
+  dispatched 1
+  issued 1
+  branches 1
+  taken 1
+  btbMisses 1
+  byPool int.branch=1
+  fetchHistogram 4 1 0 0 0 0 0
+  dispatchHistogram 4 1 0 0 0
+  issueHistogram 4 1
+  commitHistogram 4 1 0 0 0 0 0 0 0
+  fetchStalls fault=4
+  dispatchStalls queueEmpty=4
+  commitStalls notDone=2
+  unitBusy int.branch=1
+  occupancy queue=1 robInt=3 windowInt=1
+
+── a j below the first address
+  0 100 J: F0 C1 (taken, committed)
+  0: control PC=fffffe00
+  1: error: Address 0xFFFFFE00 is out of memory
+  cycles 2
+  instructions 1
+  fetched 1
+  jumps 1
+  byPool int.branch=1
+  fetchHistogram 1 1 0 0 0 0 0
+  dispatchHistogram 2 0 0 0 0
+  issueHistogram 2
+  commitHistogram 2 0 0 0 0 0 0 0 0
+  fetchStalls fault=1
+  dispatchStalls queueEmpty=2
+
+── FPSR, and the moves between both halves
+  0 100 ADDI: F0 D1 I2 W3 C4 (committed)
+  1 104 MOVI2FP: F0 D1 I3 W5 C6 (committed)
+  2 108 EQD: F0 D1 I2 W3 C6 (committed)
+  3 10c BFPT: F0 D1 I3 W4 C6 (taken, committed)
+  4 114 CVTI2D: F0 D2 I5 W7 C8 (committed)
+  5 118 MOVFP2I: F0 D2 I5 W6 C7 (committed)
+  6 11c MOVD: F1 D2 I7 W9 C10 (committed)
+  7 120 SD: F1 D2 I3 W4 C10 M10 (committed)
+  8 124 LF: F1 D3 I4 M11 W12 C13 (blocked, committed)
+  9 128 MOVF: F1 D3 I12 W14 C15 (committed)
+  10 12c NED: F1 D3 I14 W15 C16 (committed)
+  11 130 BFPT: F1 D3 I15 W16 C17 (committed)
+  12 134 TRAP: F2 D4 I5 W6 C18 (committed)
+  0: control PC=11c
+  1: control PC=134
+  2: control PC=138
+  4: int R1=5
+  6: fp F2=5, control FPSR=1
+  7: int R3=5
+  8: fp F6=40140000, fp F7=0
+  10: fp F10=40140000, fp F11=0, writes fp 40140000,0 (8) at 1000
+  11: reads 4 at 1000
+  13: fp F9=40140000
+  15: fp F1=40140000
+  16: control FPSR=0
+  18: int R1=5, halted
+  after cycle 1, 12 in flight
+    pc: 134 stop null
+    queue:
+      {row:4,pc:114}
+      {row:5,pc:118}
+      {row:6,pc:11c}
+      {row:7,pc:120}
+      {row:8,pc:124}
+      {row:9,pc:128}
+      {row:10,pc:12c}
+      {row:11,pc:130}
+    window int:
+      {row:0,pc:100,pool:int.alu,sources:[],waiting:null}
+    window fp:
+      {row:1,pc:104,pool:fp.add,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:2,pc:108,pool:fp.comp,sources:[{name:F0-F1,ready:true},{name:F8-F9,ready:true}],waiting:null}
+      {row:3,pc:10c,pool:fp.branch,sources:[{name:FPSR,ready:false,row:2,side:fp,slot:1}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:window}
+    rob fp, head 0:
+      {row:1,pc:104,slot:0,dest:F2,state:window}
+      {row:2,pc:108,slot:1,dest:FPSR,state:window}
+      {row:3,pc:10c,slot:2,dest:,state:window,predicted:true}
+    btb:
+      {index:67,pc:10c,target:114,state:2}
+      {index:76,pc:130,target:134,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:F2,row:1,side:fp,slot:0,ready:false}
+      {register:FPSR,row:2,side:fp,slot:1,ready:false}
+  after cycle 2, 13 in flight
+    pc: 138 stop null
+    queue:
+      {row:8,pc:124}
+      {row:9,pc:128}
+      {row:10,pc:12c}
+      {row:11,pc:130}
+      {row:12,pc:134}
+    window int:
+      {row:5,pc:118,pool:int.alu,sources:[{name:F2,ready:false,row:1,side:fp,slot:0}],waiting:operands}
+    window fp:
+      {row:1,pc:104,pool:fp.add,sources:[{name:R1,ready:false,row:0,side:int,slot:0}],waiting:operands}
+      {row:3,pc:10c,pool:fp.branch,sources:[{name:FPSR,ready:false,row:2,side:fp,slot:1}],waiting:operands}
+      {row:4,pc:114,pool:fp.conv,sources:[{name:F2,ready:false,row:1,side:fp,slot:0}],waiting:operands}
+      {row:6,pc:11c,pool:fp.add,sources:[{name:F6-F7,ready:false,row:4,side:fp,slot:3}],waiting:operands}
+      {row:7,pc:120,pool:fp.address,sources:[{name:F10-F11,ready:false,row:6,side:fp,slot:4}],waiting:null}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:executing}
+      {row:5,pc:118,slot:1,dest:R3,state:window}
+    rob fp, head 0:
+      {row:1,pc:104,slot:0,dest:F2,state:window}
+      {row:2,pc:108,slot:1,dest:FPSR,state:executing}
+      {row:3,pc:10c,slot:2,dest:,state:window,predicted:true}
+      {row:4,pc:114,slot:3,dest:F6-F7,state:window}
+      {row:6,pc:11c,slot:4,dest:F10-F11,state:window}
+      {row:7,pc:120,slot:5,dest:,state:window}
+    stores:
+      {row:7,pc:120,state:address,data:false}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:0,pc:100,left:1},null,null,null]}
+      {pool:fp.comp,latency:1,slots:[{row:2,pc:108,left:1}]}
+    btb:
+      {index:67,pc:10c,target:114,state:2}
+      {index:76,pc:130,target:134,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:false}
+      {register:R3,row:5,side:int,slot:1,ready:false}
+      {register:F2,row:1,side:fp,slot:0,ready:false}
+      {register:FPSR,row:2,side:fp,slot:1,ready:false}
+      {register:F6,row:4,side:fp,slot:3,ready:false}
+      {register:F7,row:4,side:fp,slot:3,ready:false}
+      {register:F10,row:6,side:fp,slot:4,ready:false}
+      {register:F11,row:6,side:fp,slot:4,ready:false}
+  after cycle 3, 13 in flight
+    pc: 138 stop halt
+    queue:
+      {row:12,pc:134}
+    window int:
+      {row:5,pc:118,pool:int.alu,sources:[{name:F2,ready:false,row:1,side:fp,slot:0}],waiting:operands}
+    window fp:
+      {row:4,pc:114,pool:fp.conv,sources:[{name:F2,ready:false,row:1,side:fp,slot:0}],waiting:operands}
+      {row:6,pc:11c,pool:fp.add,sources:[{name:F6-F7,ready:false,row:4,side:fp,slot:3}],waiting:operands}
+      {row:8,pc:124,pool:fp.address,sources:[],waiting:null}
+      {row:9,pc:128,pool:fp.add,sources:[{name:F9,ready:false,row:8,side:fp,slot:6}],waiting:operands}
+      {row:10,pc:12c,pool:fp.comp,sources:[{name:F0,ready:true},{name:F1,ready:false,row:9,side:fp,slot:7},{name:F8,ready:true},{name:F9,ready:false,row:8,side:fp,slot:6}],waiting:operands}
+      {row:11,pc:130,pool:fp.branch,sources:[{name:FPSR,ready:false,row:10,side:fp,slot:8}],waiting:operands}
+    rob int, head 0:
+      {row:0,pc:100,slot:0,dest:R1,state:done,value:0x00000005}
+      {row:5,pc:118,slot:1,dest:R3,state:window}
+    rob fp, head 0:
+      {row:1,pc:104,slot:0,dest:F2,state:executing}
+      {row:2,pc:108,slot:1,dest:FPSR,state:done,value:1}
+      {row:3,pc:10c,slot:2,dest:,state:executing,predicted:true,mispredicted:false}
+      {row:4,pc:114,slot:3,dest:F6-F7,state:window}
+      {row:6,pc:11c,slot:4,dest:F10-F11,state:window}
+      {row:7,pc:120,slot:5,dest:,state:executing}
+      {row:8,pc:124,slot:6,dest:F9,state:window}
+      {row:9,pc:128,slot:7,dest:F1,state:window}
+      {row:10,pc:12c,slot:8,dest:FPSR,state:window}
+      {row:11,pc:130,slot:9,dest:,state:window,predicted:true}
+    loads:
+      {row:8,pc:124,state:address}
+    stores:
+      {row:7,pc:120,state:address,data:false}
+    units:
+      {pool:fp.add,latency:2,slots:[{row:1,pc:104,left:2},null,null,null]}
+      {pool:fp.address,latency:1,slots:[{row:7,pc:120,left:1},null,null,null]}
+      {pool:fp.branch,latency:1,slots:[{row:3,pc:10c,left:1}]}
+    btb:
+      {index:67,pc:10c,target:114,state:3}
+      {index:76,pc:130,target:134,state:2}
+    rename:
+      {register:R1,row:0,side:int,slot:0,ready:true}
+      {register:R3,row:5,side:int,slot:1,ready:false}
+      {register:F2,row:1,side:fp,slot:0,ready:false}
+      {register:FPSR,row:10,side:fp,slot:8,ready:false}
+      {register:F6,row:4,side:fp,slot:3,ready:false}
+      {register:F7,row:4,side:fp,slot:3,ready:false}
+      {register:F10,row:6,side:fp,slot:4,ready:false}
+      {register:F11,row:6,side:fp,slot:4,ready:false}
+      {register:F9,row:8,side:fp,slot:6,ready:false}
+      {register:F1,row:9,side:fp,slot:7,ready:false}
+  after cycle 5, 12 in flight
+    pc: 138 stop halt
+    window fp:
+      {row:6,pc:11c,pool:fp.add,sources:[{name:F6-F7,ready:false,row:4,side:fp,slot:3}],waiting:operands}
+      {row:9,pc:128,pool:fp.add,sources:[{name:F9,ready:false,row:8,side:fp,slot:6}],waiting:operands}
+      {row:10,pc:12c,pool:fp.comp,sources:[{name:F0,ready:true},{name:F1,ready:false,row:9,side:fp,slot:7},{name:F8,ready:true},{name:F9,ready:false,row:8,side:fp,slot:6}],waiting:operands}
+      {row:11,pc:130,pool:fp.branch,sources:[{name:FPSR,ready:false,row:10,side:fp,slot:8}],waiting:operands}
+    rob int, head 1:
+      {row:5,pc:118,slot:1,dest:R3,state:executing}
+      {row:12,pc:134,slot:2,dest:R1,state:executing}
+    rob fp, head 0:
+      {row:1,pc:104,slot:0,dest:F2,state:done,value:0x00000005}
+      {row:2,pc:108,slot:1,dest:FPSR,state:done,value:1}
+      {row:3,pc:10c,slot:2,dest:,state:done,predicted:true,mispredicted:false}
+      {row:4,pc:114,slot:3,dest:F6-F7,state:executing}
+      {row:6,pc:11c,slot:4,dest:F10-F11,state:window}
+      {row:7,pc:120,slot:5,dest:,state:done}
+      {row:8,pc:124,slot:6,dest:F9,state:address}
+      {row:9,pc:128,slot:7,dest:F1,state:window}
+      {row:10,pc:12c,slot:8,dest:FPSR,state:window}
+      {row:11,pc:130,slot:9,dest:,state:window,predicted:true}
+    loads:
+      {row:8,pc:124,state:blocked,address:1000,bytes:4}
+    stores:
+      {row:7,pc:120,state:ready,address:1000,bytes:8,data:false}
+    units:
+      {pool:int.alu,latency:1,slots:[{row:5,pc:118,left:1},null,null,null]}
+      {pool:fp.conv,latency:2,slots:[{row:4,pc:114,left:2},null]}
+    btb:
+      {index:67,pc:10c,target:114,state:3}
+      {index:76,pc:130,target:134,state:2}
+    rename:
+      {register:R3,row:5,side:int,slot:1,ready:false}
+      {register:R1,row:12,side:int,slot:2,ready:false}
+      {register:F2,row:1,side:fp,slot:0,ready:true}
+      {register:FPSR,row:10,side:fp,slot:8,ready:false}
+      {register:F6,row:4,side:fp,slot:3,ready:false}
+      {register:F7,row:4,side:fp,slot:3,ready:false}
+      {register:F10,row:6,side:fp,slot:4,ready:false}
+      {register:F11,row:6,side:fp,slot:4,ready:false}
+      {register:F9,row:8,side:fp,slot:6,ready:false}
+      {register:F1,row:9,side:fp,slot:7,ready:false}
+  cycles 19
+  instructions 13
+  fetched 13
+  dispatched 13
+  issued 13
+  branches 2
+  taken 1
+  btbMisses 2
+  loads 1
+  stores 1
+  blockedLoads 1
+  traps 1
+  byPool int.alu=2 fp.add=3 fp.conv=1 fp.comp=2 fp.address=2 fp.branch=2
+  fetchHistogram 15 1 0 0 0 0 2
+  dispatchHistogram 14 1 0 0 3
+  issueHistogram 10 5 1 2
+  commitHistogram 9 8 1 1 0 0 0 0 0
+  fetchStalls halt=15
+  dispatchStalls queueEmpty=14
+  commitStalls notDone=3 order=4
+  waitOperands 39
+  unitBusy int.alu=2 fp.add=6 fp.conv=2 fp.comp=2 fp.address=2 fp.branch=2
+  occupancy queue=20 robInt=22 robFp=86 windowInt=5 windowFp=47 loadBuffer=8 storeBuffer=8
